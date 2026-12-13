@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hiroshi57.github.io/R-325-games-zen/sitemap.xml
