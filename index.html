@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Zen Games</title>
+<meta name="theme-color" content="#14102b">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
+    background: radial-gradient(120% 90% at 50% 0%, #2b1b5e 0%, #14102b 55%, #0b0820 100%);
+    color:#fff; min-height:100dvh; padding: 20px 16px 90px;
+    touch-action: manipulation;
+  }
+  header { text-align:center; margin: 10px 0 22px; }
+  h1 {
+    font-size: clamp(28px, 8vw, 42px); font-weight:900; letter-spacing:.04em;
+    background: linear-gradient(90deg,#b388ff,#ff80ab,#ffd180);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter: drop-shadow(0 2px 10px rgba(179,136,255,.35));
+  }
+  .sub { color:#bdb4e8; font-size:13px; margin-top:6px; }
+  .grid {
+    display:grid; grid-template-columns: repeat(2, 1fr); gap:14px;
+    max-width:640px; margin:0 auto;
+  }
+  @media (min-width:560px){ .grid{ grid-template-columns: repeat(3,1fr);} }
+  .card {
+    position:relative; display:block; text-decoration:none; color:#fff;
+    border-radius:20px; padding:18px 14px 14px; overflow:hidden;
+    box-shadow: 0 10px 24px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.25);
+    transition: transform .12s ease, box-shadow .12s ease;
+  }
+  .card:active { transform: scale(.96); }
+  .card::after{
+    content:""; position:absolute; inset:0;
+    background: linear-gradient(160deg, rgba(255,255,255,.22), rgba(255,255,255,0) 45%);
+    pointer-events:none;
+  }
+  .icon {
+    width:56px; height:56px; border-radius:16px; margin-bottom:10px;
+    display:flex; align-items:center; justify-content:center;
+    background: rgba(255,255,255,.18); box-shadow: inset 0 0 0 1px rgba(255,255,255,.25);
+  }
+  .icon svg { width:38px; height:38px; }
+  .name { font-size:16px; font-weight:800; line-height:1.3; }
+  .desc { font-size:11.5px; color:rgba(255,255,255,.85); margin-top:4px; line-height:1.45; min-height:2.9em; }
+  .best {
+    margin-top:10px; display:inline-block; font-size:11px; font-weight:700;
+    background:rgba(0,0,0,.28); padding:4px 10px; border-radius:999px;
+  }
+  .best b { color:#ffd180; }
+  footer { text-align:center; color:#8d83c4; font-size:11px; margin-top:26px; line-height:1.7; }
+  #supportBtn {
+    display:none; position:fixed; right:16px; bottom:calc(16px + env(safe-area-inset-bottom));
+    z-index:10; border:none; cursor:pointer;
+    background: linear-gradient(135deg,#ff4081,#ff9100); color:#fff;
+    font-size:14px; font-weight:800; padding:13px 20px; border-radius:999px;
+    box-shadow: 0 8px 22px rgba(255,64,129,.5);
+  }
+  #supportBtn:active { transform: scale(.95); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Zen Games</h1>
+  <p class="sub">スマホでサクッと遊べるミニゲーム 10本</p>
+</header>
+
+<main class="grid" id="grid"></main>
+
+<footer>
+  ホーム画面に追加するとアプリのように遊べます<br>
+  スコアはこの端末に保存されます
+</footer>
+
+<button id="supportBtn">応援する</button>
+<p style="text-align:center;margin:18px 0"><a href="shop.html" style="color:#ffd166;font-weight:700;text-decoration:none">Zen Store（ツール＆ゲーム販売）→</a></p>
+
+<script src="config.js"></script>
+<script>
+(function(){
+  "use strict";
+  var GAMES = [
+    { file:"merge2048.html",    name:"Zen マージ2048",         desc:"スワイプで同じ数字を合体。2048を目指せ", key:"mg_best_merge2048", unit:"点",
+      grad:"linear-gradient(145deg,#ff9100,#ff3d00)",
+      icon:'<rect x="6" y="6" width="24" height="24" rx="6" fill="#ffe0b2"/><rect x="34" y="6" width="24" height="24" rx="6" fill="#ffcc80"/><rect x="6" y="34" width="24" height="24" rx="6" fill="#ffb74d"/><rect x="34" y="34" width="24" height="24" rx="6" fill="#fff3e0"/><text x="18" y="23" font-size="13" font-weight="bold" fill="#e65100" text-anchor="middle">2</text><text x="46" y="23" font-size="13" font-weight="bold" fill="#e65100" text-anchor="middle">4</text><text x="18" y="51" font-size="13" font-weight="bold" fill="#bf360c" text-anchor="middle">8</text><text x="46" y="51" font-size="11" font-weight="bold" fill="#e65100" text-anchor="middle">16</text>' },
+    { file:"fruit-merge.html",  name:"Zen フルーツマージ",     desc:"落として合体、どんどん大きく育てよう", key:"mg_best_fruit", unit:"点",
+      grad:"linear-gradient(145deg,#00c853,#009688)",
+      icon:'<circle cx="32" cy="38" r="20" fill="#69f0ae"/><path d="M32 18 Q36 6 48 6 Q46 18 34 20 Z" fill="#00e676"/><circle cx="25" cy="36" r="3" fill="#004d40"/><circle cx="39" cy="36" r="3" fill="#004d40"/><path d="M26 45 Q32 50 38 45" stroke="#004d40" stroke-width="3" fill="none" stroke-linecap="round"/>' },
+    { file:"flap.html",         name:"Zen ぴよぴよフライト",   desc:"タップで羽ばたき、柱のすき間をくぐれ", key:"mg_best_flap", unit:"点",
+      grad:"linear-gradient(145deg,#29b6f6,#1565c0)",
+      icon:'<ellipse cx="30" cy="34" rx="18" ry="14" fill="#fff176"/><circle cx="42" cy="28" r="10" fill="#ffee58"/><circle cx="45" cy="26" r="3" fill="#263238"/><path d="M51 29 L62 32 L51 36 Z" fill="#ff9100"/><ellipse cx="24" cy="36" rx="10" ry="6" fill="#fdd835" transform="rotate(-20 24 36)"/>' },
+    { file:"snake.html",        name:"Zen スネークラッシュ",   desc:"餌を食べて成長。自分の体にぶつかるな", key:"mg_best_snake", unit:"点",
+      grad:"linear-gradient(145deg,#7cb342,#33691e)",
+      icon:'<path d="M10 48 Q10 30 28 30 L44 30 Q54 30 54 20" stroke="#aed581" stroke-width="11" fill="none" stroke-linecap="round"/><circle cx="54" cy="18" r="8" fill="#c5e1a5"/><circle cx="57" cy="16" r="2.4" fill="#263238"/><circle cx="16" cy="14" r="6" fill="#ff5252"/><path d="M16 8 Q18 3 23 3" stroke="#558b2f" stroke-width="3" fill="none" stroke-linecap="round"/>' },
+    { file:"block-drop.html",   name:"Zen ブロックドロップ",   desc:"落ち物パズル。ラインを消してレベルアップ", key:"mg_best_blockdrop", unit:"点",
+      grad:"linear-gradient(145deg,#7e57c2,#4527a0)",
+      icon:'<rect x="8" y="8" width="14" height="14" rx="3" fill="#4fc3f7"/><rect x="24" y="8" width="14" height="14" rx="3" fill="#4fc3f7"/><rect x="40" y="8" width="14" height="14" rx="3" fill="#ba68c8"/><rect x="24" y="24" width="14" height="14" rx="3" fill="#ba68c8"/><rect x="8" y="40" width="14" height="14" rx="3" fill="#ffd54f"/><rect x="24" y="40" width="14" height="14" rx="3" fill="#ffd54f"/><rect x="40" y="40" width="14" height="14" rx="3" fill="#81c784"/>' },
+    { file:"match3.html",       name:"Zen ジュエルマッチ",     desc:"宝石を入れ替えて3つ揃え。連鎖が気持ちいい", key:"mg_best_match3", unit:"点",
+      grad:"linear-gradient(145deg,#ec407a,#880e4f)",
+      icon:'<path d="M32 6 L50 24 L32 58 L14 24 Z" fill="#f8bbd0"/><path d="M14 24 H50 M32 6 L24 24 L32 58 L40 24 L32 6" stroke="#ec407a" stroke-width="3" fill="none"/>' },
+    { file:"idle-clicker.html", name:"Zen ほしあつめ工房",     desc:"タップと放置で星を集める育成クリッカー", key:"mg_best_clicker", unit:"個",
+      grad:"linear-gradient(145deg,#ffb300,#e65100)",
+      icon:'<path d="M32 6 L39 24 L58 25 L43 37 L48 56 L32 45 L16 56 L21 37 L6 25 L25 24 Z" fill="#ffe082" stroke="#ff8f00" stroke-width="3" stroke-linejoin="round"/>' },
+    { file:"breakout.html",     name:"Zen ブロックバスター",   desc:"パドルで跳ね返してブロックを全消し", key:"mg_best_breakout", unit:"点",
+      grad:"linear-gradient(145deg,#26a69a,#004d40)",
+      icon:'<rect x="6" y="8" width="24" height="10" rx="3" fill="#ef5350"/><rect x="34" y="8" width="24" height="10" rx="3" fill="#ffa726"/><rect x="6" y="22" width="24" height="10" rx="3" fill="#ffee58"/><rect x="34" y="22" width="24" height="10" rx="3" fill="#66bb6a"/><circle cx="40" cy="44" r="6" fill="#ffffff"/><rect x="18" y="54" width="30" height="7" rx="3.5" fill="#4fc3f7"/>' },
+    { file:"mines.html",        name:"Zen マインスイープ",     desc:"地雷を避けてマスを開く推理パズル", key:"mg_best_mines", unit:"秒", lower:true,
+      grad:"linear-gradient(145deg,#78909c,#263238)",
+      icon:'<circle cx="30" cy="36" r="16" fill="#37474f"/><g stroke="#37474f" stroke-width="5" stroke-linecap="round"><path d="M30 12 V20"/><path d="M30 52 V60"/><path d="M6 36 H14"/><path d="M46 36 H54"/><path d="M13 19 L19 25"/><path d="M41 47 L47 53"/><path d="M47 19 L41 25"/><path d="M19 47 L13 53"/></g><circle cx="24" cy="30" r="4" fill="#90a4ae"/>' },
+    { file:"stack-tower.html",  name:"Zen タワースタック",     desc:"動くブロックを積み上げろ。ズレると削れる", key:"mg_best_stack", unit:"段",
+      grad:"linear-gradient(145deg,#5c6bc0,#1a237e)",
+      icon:'<rect x="14" y="48" width="36" height="10" rx="2" fill="#7986cb"/><rect x="18" y="36" width="32" height="10" rx="2" fill="#9fa8da"/><rect x="16" y="24" width="28" height="10" rx="2" fill="#c5cae9"/><rect x="22" y="12" width="24" height="10" rx="2" fill="#e8eaf6"/>' }
+  ];
+
+  var grid = document.getElementById("grid");
+  GAMES.forEach(function(g){
+    var best = null;
+    try { best = localStorage.getItem(g.key); } catch(e){}
+    var bestText = (best === null || best === "" || isNaN(Number(best)))
+      ? "ベスト —"
+      : "ベスト <b>" + Number(best).toLocaleString() + g.unit + "</b>";
+    var a = document.createElement("a");
+    a.className = "card";
+    a.href = g.file;
+    a.style.background = g.grad;
+    a.innerHTML =
+      '<div class="icon"><svg viewBox="0 0 64 64" aria-hidden="true">' + g.icon + '</svg></div>' +
+      '<div class="name">' + g.name + '</div>' +
+      '<div class="desc">' + g.desc + '</div>' +
+      '<span class="best">' + bestText + '</span>';
+    grid.appendChild(a);
+  });
+
+  var url = window.PAYMENT_LINK_URL;
+  if (url) {
+    var btn = document.getElementById("supportBtn");
+    btn.style.display = "block";
+    btn.addEventListener("click", function(){ location.href = url; });
+  }
+
+  if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
+    navigator.serviceWorker.register("sw.js").catch(function(){});
+  }
+})();
+</script>
+</body>
+</html>

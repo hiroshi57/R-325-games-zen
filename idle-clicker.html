@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Zen ほしあつめ工房 | 放置クリッカー</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+  html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+  body{
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
+    background:radial-gradient(120% 90% at 50% 0%,#2b1b5e 0%,#160b38 45%,#07031c 100%);
+    color:#fff;touch-action:none;position:fixed;inset:0;
+  }
+  /* 星空 */
+  #stars{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+  .star{position:absolute;border-radius:50%;background:#fff;animation:twinkle var(--d) ease-in-out infinite alternate}
+  @keyframes twinkle{from{opacity:.15;transform:scale(.7)}to{opacity:.95;transform:scale(1.25)}}
+  #app{position:relative;height:100%;max-width:480px;margin:0 auto;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 14px calc(10px + env(safe-area-inset-bottom))}
+  header{display:flex;align-items:center;justify-content:space-between;padding:10px 2px 4px;z-index:5}
+  .back{color:#cfc6ff;text-decoration:none;font-size:14px;font-weight:700;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);padding:6px 12px;border-radius:999px}
+  .back:active{background:rgba(255,255,255,.2)}
+  h1{font-size:19px;letter-spacing:.12em;text-shadow:0 2px 14px rgba(255,205,90,.55)}
+  h1 .gold{color:#ffd76a}
+  .icon-btn{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.09);color:#fff;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .icon-btn:active{transform:scale(.92)}
+  /* ステータス */
+  #status{text-align:center;padding:2px 0 0;z-index:2}
+  #shards{font-size:clamp(34px,10vw,46px);font-weight:900;line-height:1.1;background:linear-gradient(180deg,#fff7d6,#ffd76a 55%,#ff9d3c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 10px rgba(255,180,60,.35))}
+  #shards small{font-size:15px;-webkit-text-fill-color:#ffe9a8}
+  #perSec{font-size:13px;color:#bdb2ff;font-weight:700;margin-top:2px}
+  #subStats{font-size:11px;color:#8f84c9;margin-top:2px}
+  /* レベル */
+  #levelRow{display:flex;align-items:center;gap:8px;margin:8px 4px 0}
+  #levelBadge{flex:none;font-size:12px;font-weight:900;color:#2a1a00;background:linear-gradient(180deg,#ffe9a8,#ffb84d);padding:3px 10px;border-radius:999px;box-shadow:0 2px 10px rgba(255,180,60,.45)}
+  #levelBarWrap{flex:1;height:10px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden;border:1px solid rgba(255,255,255,.14)}
+  #levelBar{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#7ee0ff,#b18cff,#ffd76a);transition:width .35s ease}
+  /* オーブ */
+  #orbZone{position:relative;flex:none;height:min(34vh,300px);display:flex;align-items:center;justify-content:center}
+  .ring{position:absolute;border-radius:50%;border:2px dashed rgba(255,215,106,.35);pointer-events:none}
+  .ring.r1{width:min(62vw,258px);height:min(62vw,258px);animation:spin 26s linear infinite}
+  .ring.r2{width:min(74vw,306px);height:min(74vw,306px);border-color:rgba(140,190,255,.22);animation:spinR 40s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes spinR{to{transform:rotate(-360deg)}}
+  #orb{
+    position:relative;width:min(52vw,216px);height:min(52vw,216px);border-radius:50%;border:none;cursor:pointer;touch-action:none;
+    background:radial-gradient(circle at 34% 28%,#fffbe8 0%,#ffe9a8 22%,#ffc94d 48%,#ff8a3c 74%,#e85d8a 100%);
+    box-shadow:0 0 0 6px rgba(255,215,106,.18),0 0 55px 12px rgba(255,180,60,.45),0 18px 40px rgba(0,0,0,.5),inset 0 -18px 34px rgba(160,60,0,.35),inset 0 14px 26px rgba(255,255,255,.55);
+    animation:floaty 3.2s ease-in-out infinite;transition:transform .07s ease;
+    display:flex;align-items:center;justify-content:center;
+  }
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  #orb.pressed{transform:scale(.93)!important;animation:none}
+  #orb .core{font-size:min(20vw,84px);color:#fff8dc;text-shadow:0 0 22px #fff,0 4px 14px rgba(200,110,0,.6);line-height:1;pointer-events:none}
+  #tapHint{position:absolute;bottom:2px;left:0;right:0;text-align:center;font-size:12px;color:#a99be8;font-weight:700;letter-spacing:.2em;pointer-events:none}
+  .float-num{position:absolute;font-weight:900;pointer-events:none;z-index:6;text-shadow:0 2px 8px rgba(0,0,0,.55);white-space:nowrap}
+  .particle{position:absolute;border-radius:50%;pointer-events:none;z-index:5}
+  /* コンボ */
+  #comboRow{height:30px;display:flex;align-items:center;justify-content:center;gap:10px}
+  #comboText{font-size:17px;font-weight:900;color:#7ee0ff;opacity:0;transform:scale(.8);transition:opacity .15s,transform .15s;text-shadow:0 0 14px rgba(80,200,255,.8)}
+  #comboText.on{opacity:1;transform:scale(1)}
+  #comboText.hot{color:#ffd76a;text-shadow:0 0 16px rgba(255,190,60,.95)}
+  #comboBarWrap{width:110px;height:7px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden;opacity:0;transition:opacity .15s}
+  #comboBarWrap.on{opacity:1}
+  #comboBar{height:100%;width:100%;background:linear-gradient(90deg,#7ee0ff,#ffd76a)}
+  /* ショップ */
+  #shop{flex:1;min-height:0;display:flex;flex-direction:column;background:rgba(18,10,48,.62);border:1px solid rgba(255,255,255,.13);border-radius:20px;backdrop-filter:blur(8px);overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.4)}
+  #tabs{display:flex;flex:none}
+  .tab{flex:1;padding:11px 0;text-align:center;font-size:14px;font-weight:900;color:#9d90dd;background:rgba(255,255,255,.04);border:none;cursor:pointer;letter-spacing:.1em}
+  .tab.active{color:#ffd76a;background:rgba(255,215,106,.1);box-shadow:inset 0 -3px 0 #ffd76a}
+  #shopList{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:10px;display:flex;flex-direction:column;gap:8px;scrollbar-width:none}
+  #shopList::-webkit-scrollbar{display:none}
+  .item{display:flex;align-items:center;gap:11px;width:100%;text-align:left;border:1px solid rgba(255,255,255,.14);background:linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border-radius:15px;padding:10px 12px;color:#fff;cursor:pointer;transition:transform .08s,opacity .15s;font-family:inherit}
+  .item:active{transform:scale(.98)}
+  .item.cant{opacity:.45}
+  .item.owned{opacity:.55;border-color:rgba(126,224,255,.4)}
+  .item .ico{flex:none;width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:900;color:#fff;box-shadow:inset 0 2px 6px rgba(255,255,255,.45),0 4px 12px rgba(0,0,0,.35)}
+  .item .info{flex:1;min-width:0}
+  .item .name{font-size:14px;font-weight:900}
+  .item .desc{font-size:11px;color:#bdb2ff;margin-top:1px}
+  .item .right{flex:none;text-align:right}
+  .item .cost{font-size:14px;font-weight:900;color:#ffd76a}
+  .item.cant .cost{color:#ff9d9d}
+  .item .count{font-size:20px;font-weight:900;color:#fff;line-height:1}
+  .item .count small{font-size:10px;color:#9d90dd}
+  .empty-note{text-align:center;color:#9d90dd;font-size:13px;padding:22px 10px;line-height:1.7}
+  footer{flex:none;display:flex;align-items:center;justify-content:space-between;padding:9px 2px 0}
+  #resetBtn{background:none;border:1px solid rgba(255,255,255,.2);color:#a99be8;font-size:12px;font-weight:700;padding:6px 13px;border-radius:999px;cursor:pointer;font-family:inherit}
+  #resetBtn:active{background:rgba(255,90,90,.2);color:#ffb3b3}
+  #bestText{font-size:11px;color:#8f84c9;font-weight:700}
+  /* 応援ボタン */
+  #supportBtn{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:none;background:linear-gradient(135deg,#ff8fb2,#e85d8a);color:#fff;border:none;font-size:12px;font-weight:900;padding:9px 15px;border-radius:999px;box-shadow:0 6px 18px rgba(232,93,138,.55);cursor:pointer;font-family:inherit}
+  #supportBtn:active{transform:scale(.94)}
+  /* モーダル・演出 */
+  .overlay{position:fixed;inset:0;z-index:50;background:rgba(5,2,24,.72);display:none;align-items:center;justify-content:center;padding:22px;backdrop-filter:blur(4px)}
+  .overlay.show{display:flex}
+  .modal{width:100%;max-width:340px;background:linear-gradient(165deg,#33206e,#1a0f45);border:1px solid rgba(255,215,106,.4);border-radius:24px;padding:26px 22px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.6);animation:pop .35s cubic-bezier(.2,1.6,.4,1)}
+  @keyframes pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+  .modal h2{font-size:20px;margin-bottom:10px;color:#ffd76a}
+  .modal p{font-size:14px;line-height:1.8;color:#ddd6ff}
+  .modal .big{font-size:30px;font-weight:900;color:#ffd76a;margin:8px 0}
+  .modal button{margin-top:16px;width:100%;padding:14px;border:none;border-radius:14px;font-size:16px;font-weight:900;color:#3a2400;background:linear-gradient(180deg,#ffe9a8,#ffb84d);box-shadow:0 8px 22px rgba(255,180,60,.45);cursor:pointer;font-family:inherit}
+  .modal button:active{transform:scale(.97)}
+  .modal button.sub{background:rgba(255,255,255,.1);color:#cfc6ff;box-shadow:none;margin-top:9px}
+  #toast{position:fixed;left:50%;top:16%;transform:translate(-50%,-16px) scale(.9);z-index:60;background:linear-gradient(135deg,#ffd76a,#ff9d3c);color:#3a2400;font-weight:900;font-size:16px;padding:12px 24px;border-radius:999px;box-shadow:0 12px 32px rgba(255,170,50,.55);opacity:0;pointer-events:none;transition:all .3s cubic-bezier(.2,1.5,.4,1);white-space:nowrap}
+  #toast.show{opacity:1;transform:translate(-50%,0) scale(1)}
+  .crit-flash{position:fixed;inset:0;z-index:30;pointer-events:none;background:radial-gradient(circle at 50% 42%,rgba(255,230,150,.55),transparent 62%);opacity:0}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<div class="crit-flash" id="critFlash"></div>
+
+<div id="app">
+  <header>
+    <a class="back" href="index.html">← 一覧</a>
+    <h1>Zen ほしあつめ<span class="gold">工房</span></h1>
+    <button class="icon-btn" id="soundBtn" aria-label="効果音の切り替え">♪</button>
+  </header>
+
+  <section id="status">
+    <div id="shards">0 <small>ほしくず</small></div>
+    <div id="perSec">毎秒 0</div>
+    <div id="subStats">タップ +1 / 累計 0</div>
+  </section>
+
+  <div id="levelRow">
+    <div id="levelBadge">Lv.1</div>
+    <div id="levelBarWrap"><div id="levelBar"></div></div>
+  </div>
+
+  <div id="orbZone">
+    <div class="ring r2"></div>
+    <div class="ring r1"></div>
+    <button id="orb" aria-label="星をタップしてほしくずを集める"><span class="core">★</span></button>
+    <div id="tapHint">タップで ほしくず を集めよう</div>
+  </div>
+
+  <div id="comboRow">
+    <div id="comboText">0 コンボ</div>
+    <div id="comboBarWrap"><div id="comboBar"></div></div>
+  </div>
+
+  <section id="shop">
+    <div id="tabs">
+      <button class="tab active" id="tabFac">生産施設</button>
+      <button class="tab" id="tabUp">アップグレード</button>
+    </div>
+    <div id="shopList"></div>
+  </section>
+
+  <footer>
+    <button id="resetBtn">リセット</button>
+    <div id="bestText">ベスト累計 0</div>
+  </footer>
+</div>
+
+<button id="supportBtn">応援する</button>
+
+<div class="overlay" id="offlineOverlay">
+  <div class="modal">
+    <h2>おかえりなさい</h2>
+    <p>留守のあいだに工房が<br>ほしくずを集めてくれました</p>
+    <div class="big" id="offlineGain">+0</div>
+    <p id="offlineTime"></p>
+    <button id="offlineClaim">受け取る</button>
+  </div>
+</div>
+
+<div class="overlay" id="resetOverlay">
+  <div class="modal">
+    <h2>リセットしますか？</h2>
+    <p>ほしくず・施設・アップグレードが<br>すべて消えて最初からになります。<br>ベスト累計は残ります。</p>
+    <button id="resetYes">リセットする</button>
+    <button class="sub" id="resetNo">やめる</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script src="config.js"></script>
+<script>
+(function(){
+  "use strict";
+  /* ---------- 応援ボタン ---------- */
+  var supportBtn = document.getElementById("supportBtn");
+  if (window.PAYMENT_LINK_URL) {
+    supportBtn.style.display = "block";
+    supportBtn.addEventListener("click", function(){ location.href = window.PAYMENT_LINK_URL; });
+  }
+
+  /* ---------- 星空 ---------- */
+  var starsEl = document.getElementById("stars");
+  for (var i = 0; i < 90; i++) {
+    var s = document.createElement("div");
+    s.className = "star";
+    var sz = Math.random() * 2.4 + 0.8;
+    s.style.width = sz + "px"; s.style.height = sz + "px";
+    s.style.left = Math.random() * 100 + "%";
+    s.style.top = Math.random() * 100 + "%";
+    s.style.setProperty("--d", (Math.random() * 2.4 + 1.2) + "s");
+    s.style.animationDelay = (Math.random() * 2) + "s";
+    starsEl.appendChild(s);
+  }
+
+  /* ---------- データ定義 ---------- */
+  var FACILITIES = [
+    { id:"robo",   name:"ほしあつめロボ",     desc:"ちいさなロボが星屑を拾う",   base:15,      rate:0.2,  icon:"R", color:"linear-gradient(135deg,#7ee0ff,#3c8aff)" },
+    { id:"conv",   name:"星屑コンベア",       desc:"流れる星屑を自動で回収",     base:100,     rate:1.2,  icon:"C", color:"linear-gradient(135deg,#9dffb0,#2fbf71)" },
+    { id:"lamp",   name:"月光ランプ工房",     desc:"月明かりを星屑に変換",       base:1100,    rate:8,    icon:"L", color:"linear-gradient(135deg,#ffe9a8,#ffb84d)" },
+    { id:"meteor", name:"流星キャッチャー",   desc:"流星を網で捕まえる",         base:12000,   rate:47,   icon:"M", color:"linear-gradient(135deg,#ffb3d9,#e85d8a)" },
+    { id:"drill",  name:"銀河ドリル",         desc:"小惑星を掘って星屑を採掘",   base:130000,  rate:260,  icon:"D", color:"linear-gradient(135deg,#c9a8ff,#7b4dff)" },
+    { id:"station",name:"宇宙ステーション",   desc:"銀河中から星屑を集める",     base:1400000, rate:1400, icon:"S", color:"linear-gradient(135deg,#ffd76a,#ff7a3c)" }
+  ];
+  var UPGRADES = [
+    { id:"glove",  name:"強化グローブ",       desc:"タップの力 ×2",             cost:500,     type:"tap",  mult:2, icon:"G", color:"linear-gradient(135deg,#7ee0ff,#3c8aff)" },
+    { id:"ring",   name:"星の指輪",           desc:"タップの力 ×2",             cost:5000,    type:"tap",  mult:2, icon:"O", color:"linear-gradient(135deg,#ffe9a8,#ffb84d)" },
+    { id:"manual", name:"自動化マニュアル",   desc:"全施設の生産 ×2",           cost:25000,   type:"prod", mult:2, icon:"B", color:"linear-gradient(135deg,#9dffb0,#2fbf71)" },
+    { id:"lens",   name:"重力レンズ",         desc:"タップの力 ×3",             cost:200000,  type:"tap",  mult:3, icon:"V", color:"linear-gradient(135deg,#ffb3d9,#e85d8a)" },
+    { id:"network",name:"銀河ネットワーク",   desc:"全施設の生産 ×2",           cost:1000000, type:"prod", mult:2, icon:"N", color:"linear-gradient(135deg,#c9a8ff,#7b4dff)" },
+    { id:"crown",  name:"星屑の王冠",         desc:"タップ ×3 / 生産 ×2",       cost:8000000, type:"both", mult:3, icon:"K", color:"linear-gradient(135deg,#ffd76a,#ff7a3c)" }
+  ];
+  var SAVE_KEY = "mg_clicker_save";
+  var BEST_KEY = "mg_best_clicker";
+
+  /* ---------- 状態 ---------- */
+  function freshState(){
+    return { shards:0, total:0, clicks:0, fac:{}, up:{}, muted:false, last:Date.now() };
+  }
+  var state = freshState();
+  try {
+    var raw = localStorage.getItem(SAVE_KEY);
+    if (raw) {
+      var parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object") {
+        state.shards = +parsed.shards || 0;
+        state.total = +parsed.total || 0;
+        state.clicks = +parsed.clicks || 0;
+        state.fac = parsed.fac || {};
+        state.up = parsed.up || {};
+        state.muted = !!parsed.muted;
+        state.last = +parsed.last || Date.now();
+      }
+    }
+  } catch(e) {}
+  var best = 0;
+  try { best = +localStorage.getItem(BEST_KEY) || 0; } catch(e) {}
+  if (state.total > best) best = state.total;
+
+  /* ---------- 派生値 ---------- */
+  function tapPower(){
+    var p = 1;
+    UPGRADES.forEach(function(u){
+      if (!state.up[u.id]) return;
+      if (u.type === "tap") p *= u.mult;
+      if (u.type === "both") p *= 3;
+    });
+    return p;
+  }
+  function perSecond(){
+    var sum = 0;
+    FACILITIES.forEach(function(f){ sum += f.rate * (state.fac[f.id] || 0); });
+    UPGRADES.forEach(function(u){
+      if (!state.up[u.id]) return;
+      if (u.type === "prod") sum *= u.mult;
+      if (u.type === "both") sum *= 2;
+    });
+    return sum;
+  }
+  function facCost(f){ return Math.ceil(f.base * Math.pow(1.15, state.fac[f.id] || 0)); }
+  function levelOf(total){ return Math.floor(Math.sqrt(total / 120)) + 1; }
+  function levelThreshold(lv){ return Math.pow(lv - 1, 2) * 120; }
+
+  /* ---------- 数値フォーマット ---------- */
+  function fmt(n){
+    if (!isFinite(n)) return "∞";
+    if (n < 10000) return (Math.floor(n * 10) / 10).toLocaleString("ja-JP", { maximumFractionDigits: (n < 100 && n % 1 !== 0) ? 1 : 0 });
+    var units = ["万","億","兆","京","垓"];
+    var v = n, u = -1;
+    while (v >= 10000 && u < units.length - 1) { v /= 10000; u++; }
+    return (Math.floor(v * 100) / 100).toLocaleString("ja-JP", { maximumFractionDigits: 2 }) + units[u];
+  }
+
+  /* ---------- サウンド ---------- */
+  var audioCtx = null;
+  function beep(freq, dur, type, vol, slideTo){
+    if (state.muted) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      var t = audioCtx.currentTime;
+      var osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+      osc.type = type || "sine"; osc.frequency.setValueAtTime(freq, t);
+      if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+      g.gain.setValueAtTime(vol || 0.12, t);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      osc.connect(g); g.connect(audioCtx.destination);
+      osc.start(t); osc.stop(t + dur);
+    } catch(e) {}
+  }
+  function sndTap(combo){ beep(620 + Math.min(combo, 40) * 14, 0.09, "sine", 0.1, 980 + Math.min(combo, 40) * 18); }
+  function sndCrit(){ beep(1180, 0.22, "triangle", 0.16, 1980); setTimeout(function(){ beep(1560, 0.25, "sine", 0.12, 2340); }, 60); }
+  function sndBuy(){ beep(523, 0.12, "triangle", 0.13); setTimeout(function(){ beep(784, 0.16, "triangle", 0.13); }, 80); }
+  function sndLevel(){ [523,659,784,1046].forEach(function(f, idx){ setTimeout(function(){ beep(f, 0.22, "triangle", 0.14); }, idx * 95); }); }
+  function sndBest(){ [784,988,1175,1568].forEach(function(f, idx){ setTimeout(function(){ beep(f, 0.24, "sine", 0.13); }, idx * 90); }); }
+
+  var soundBtn = document.getElementById("soundBtn");
+  function renderSound(){ soundBtn.textContent = state.muted ? "×" : "♪"; soundBtn.style.opacity = state.muted ? "0.55" : "1"; }
+  soundBtn.addEventListener("click", function(){
+    state.muted = !state.muted; renderSound(); save();
+    if (!state.muted) beep(880, 0.1, "sine", 0.1);
+  });
+  renderSound();
+
+  /* ---------- DOM ---------- */
+  var shardsEl = document.getElementById("shards");
+  var perSecEl = document.getElementById("perSec");
+  var subStatsEl = document.getElementById("subStats");
+  var levelBadge = document.getElementById("levelBadge");
+  var levelBar = document.getElementById("levelBar");
+  var orb = document.getElementById("orb");
+  var orbZone = document.getElementById("orbZone");
+  var comboText = document.getElementById("comboText");
+  var comboBarWrap = document.getElementById("comboBarWrap");
+  var comboBar = document.getElementById("comboBar");
+  var shopList = document.getElementById("shopList");
+  var bestText = document.getElementById("bestText");
+  var toast = document.getElementById("toast");
+  var critFlash = document.getElementById("critFlash");
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 2100);
+  }
+
+  var currentLevel = levelOf(state.total);
+  var bestAnnounced = false;
+
+  function renderStatus(){
+    shardsEl.innerHTML = fmt(Math.floor(state.shards)) + " <small>ほしくず</small>";
+    perSecEl.textContent = "毎秒 " + fmt(perSecond()) + " ほしくず";
+    subStatsEl.textContent = "タップ +" + fmt(tapPower()) + " / 累計 " + fmt(Math.floor(state.total));
+    var lv = levelOf(state.total);
+    levelBadge.textContent = "Lv." + lv;
+    var cur = levelThreshold(lv), next = levelThreshold(lv + 1);
+    var pct = next > cur ? Math.min(100, Math.max(0, (state.total - cur) / (next - cur) * 100)) : 100;
+    levelBar.style.width = pct + "%";
+    bestText.textContent = "ベスト累計 " + fmt(Math.floor(best));
+    if (lv > currentLevel) {
+      currentLevel = lv;
+      showToast("レベルアップ！ Lv." + lv);
+      sndLevel();
+      burstAtOrb(26, ["#ffd76a","#7ee0ff","#ffb3d9","#ffffff"]);
+    }
+  }
+
+  /* ---------- ショップ ---------- */
+  var activeTab = "fac";
+  var tabFac = document.getElementById("tabFac");
+  var tabUp = document.getElementById("tabUp");
+  tabFac.addEventListener("click", function(){ activeTab = "fac"; tabFac.classList.add("active"); tabUp.classList.remove("active"); renderShop(); });
+  tabUp.addEventListener("click", function(){ activeTab = "up"; tabUp.classList.add("active"); tabFac.classList.remove("active"); renderShop(); });
+
+  function renderShop(){
+    shopList.innerHTML = "";
+    if (activeTab === "fac") {
+      FACILITIES.forEach(function(f){
+        var count = state.fac[f.id] || 0;
+        var cost = facCost(f);
+        var btn = document.createElement("button");
+        btn.className = "item" + (state.shards >= cost ? "" : " cant");
+        btn.innerHTML =
+          '<span class="ico" style="background:' + f.color + '">' + f.icon + "</span>" +
+          '<span class="info"><span class="name">' + f.name + '</span><br><span class="desc">' + f.desc + "（毎秒 +" + fmt(f.rate) + "）</span></span>" +
+          '<span class="right"><span class="count">' + count + "<small> 台</small></span><br><span class=\"cost\">★ " + fmt(cost) + "</span></span>";
+        btn.addEventListener("click", function(){
+          var c = facCost(f);
+          if (state.shards < c) { beep(180, 0.12, "square", 0.05); return; }
+          state.shards -= c;
+          state.fac[f.id] = (state.fac[f.id] || 0) + 1;
+          sndBuy(); renderStatus(); renderShop(); save();
+        });
+        shopList.appendChild(btn);
+      });
+    } else {
+      var any = false;
+      UPGRADES.forEach(function(u){
+        var owned = !!state.up[u.id];
+        if (owned) return;
+        any = true;
+        var btn = document.createElement("button");
+        btn.className = "item" + (state.shards >= u.cost ? "" : " cant");
+        btn.innerHTML =
+          '<span class="ico" style="background:' + u.color + '">' + u.icon + "</span>" +
+          '<span class="info"><span class="name">' + u.name + '</span><br><span class="desc">' + u.desc + "</span></span>" +
+          '<span class="right"><span class="cost">★ ' + fmt(u.cost) + "</span></span>";
+        btn.addEventListener("click", function(){
+          if (state.shards < u.cost) { beep(180, 0.12, "square", 0.05); return; }
+          state.shards -= u.cost;
+          state.up[u.id] = true;
+          sndBuy(); showToast(u.name + " を手に入れた！");
+          renderStatus(); renderShop(); save();
+        });
+        shopList.appendChild(btn);
+      });
+      UPGRADES.forEach(function(u){
+        if (!state.up[u.id]) return;
+        var div = document.createElement("div");
+        div.className = "item owned";
+        div.innerHTML =
+          '<span class="ico" style="background:' + u.color + '">' + u.icon + "</span>" +
+          '<span class="info"><span class="name">' + u.name + '</span><br><span class="desc">' + u.desc + "</span></span>" +
+          '<span class="right"><span class="cost" style="color:#7ee0ff">取得済み</span></span>';
+        shopList.appendChild(div);
+      });
+      if (!any && !UPGRADES.some(function(u){ return state.up[u.id]; })) {
+        shopList.innerHTML = '<div class="empty-note">アップグレードはまだありません</div>';
+      }
+    }
+  }
+  /* 購入可否だけを軽く更新（スクロール位置を保つ） */
+  function refreshShopAfford(){
+    var items = shopList.querySelectorAll(".item");
+    var idx = 0;
+    if (activeTab === "fac") {
+      FACILITIES.forEach(function(f){
+        var el = items[idx++];
+        if (!el) return;
+        var cost = facCost(f);
+        el.classList.toggle("cant", state.shards < cost);
+        var costEl = el.querySelector(".cost");
+        if (costEl) costEl.textContent = "★ " + fmt(cost);
+      });
+    } else {
+      UPGRADES.forEach(function(u){
+        if (state.up[u.id]) return;
+        var el = items[idx++];
+        if (!el) return;
+        el.classList.toggle("cant", state.shards < u.cost);
+      });
+    }
+  }
+
+  /* ---------- パーティクル / 浮遊数字 ---------- */
+  function burst(x, y, n, colors){
+    for (var i = 0; i < n; i++) {
+      var p = document.createElement("div");
+      p.className = "particle";
+      var sz = Math.random() * 7 + 3;
+      p.style.width = sz + "px"; p.style.height = sz + "px";
+      p.style.left = x + "px"; p.style.top = y + "px";
+      p.style.background = colors[Math.floor(Math.random() * colors.length)];
+      p.style.boxShadow = "0 0 8px " + p.style.background;
+      orbZone.appendChild(p);
+      var ang = Math.random() * Math.PI * 2;
+      var dist = Math.random() * 110 + 40;
+      var dx = Math.cos(ang) * dist, dy = Math.sin(ang) * dist - 34;
+      var anim = p.animate([
+        { transform: "translate(-50%,-50%) scale(1)", opacity: 1 },
+        { transform: "translate(calc(-50% + " + dx + "px), calc(-50% + " + dy + "px)) scale(0)", opacity: 0 }
+      ], { duration: 620 + Math.random() * 380, easing: "cubic-bezier(.17,.84,.44,1)" });
+      (function(el, a){ a.onfinish = function(){ el.remove(); }; })(p, anim);
+    }
+  }
+  function burstAtOrb(n, colors){
+    var zr = orbZone.getBoundingClientRect(), or = orb.getBoundingClientRect();
+    burst(or.left - zr.left + or.width / 2, or.top - zr.top + or.height / 2, n, colors);
+  }
+  function floatNum(x, y, text, crit){
+    var el = document.createElement("div");
+    el.className = "float-num";
+    el.textContent = text;
+    el.style.left = x + "px"; el.style.top = y + "px";
+    el.style.fontSize = crit ? "30px" : (19 + Math.min(combo, 30) * 0.35) + "px";
+    el.style.color = crit ? "#ffd76a" : "#ffffff";
+    orbZone.appendChild(el);
+    var drift = (Math.random() - 0.5) * 56;
+    var anim = el.animate([
+      { transform: "translate(-50%,-50%) scale(" + (crit ? 1.35 : 1) + ")", opacity: 1 },
+      { transform: "translate(calc(-50% + " + drift + "px), calc(-50% - 96px)) scale(1)", opacity: 0 }
+    ], { duration: crit ? 1050 : 820, easing: "ease-out" });
+    anim.onfinish = function(){ el.remove(); };
+  }
+
+  /* ---------- コンボ & タップ ---------- */
+  var combo = 0, comboDeadline = 0;
+  var COMBO_WINDOW = 1600;
+  function gain(amount){
+    state.shards += amount;
+    state.total += amount;
+    if (state.total > best) {
+      var wasBest = best > 0;
+      best = state.total;
+      try { localStorage.setItem(BEST_KEY, String(Math.floor(best))); } catch(e) {}
+      if (wasBest && !bestAnnounced && state.clicks > 5) {
+        bestAnnounced = true;
+        showToast("ベスト累計を更新中！");
+        sndBest();
+      }
+    }
+  }
+  function doTap(clientX, clientY){
+    var now = performance.now();
+    combo = (now < comboDeadline) ? combo + 1 : 1;
+    comboDeadline = now + COMBO_WINDOW;
+    var comboMult = 1 + Math.min(combo - 1, 60) * 0.02;
+    var crit = Math.random() < 0.08;
+    var amount = tapPower() * comboMult * (crit ? 7 : 1);
+    amount = Math.round(amount * 10) / 10;
+    state.clicks++;
+    gain(amount);
+
+    var zr = orbZone.getBoundingClientRect();
+    var x = clientX - zr.left, y = clientY - zr.top;
+    floatNum(x, y - 14, (crit ? "クリティカル +" : "+") + fmt(amount), crit);
+    burst(x, y, crit ? 22 : 7, crit ? ["#ffd76a","#fff3c4","#ff9d3c"] : ["#ffd76a","#7ee0ff","#ffffff","#ffb3d9"]);
+    if (crit) {
+      sndCrit();
+      critFlash.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, easing: "ease-out" });
+      if (navigator.vibrate) navigator.vibrate(35);
+    } else {
+      sndTap(combo);
+    }
+    orb.classList.add("pressed");
+    setTimeout(function(){ orb.classList.remove("pressed"); }, 80);
+    renderStatus(); refreshShopAfford();
+  }
+  orb.addEventListener("pointerdown", function(e){
+    e.preventDefault();
+    doTap(e.clientX, e.clientY);
+  });
+  orb.addEventListener("contextmenu", function(e){ e.preventDefault(); });
+
+  /* コンボ表示の更新 */
+  setInterval(function(){
+    var now = performance.now();
+    if (combo > 0 && now >= comboDeadline) combo = 0;
+    if (combo >= 2) {
+      comboText.textContent = combo + " コンボ（+" + Math.round(Math.min(combo - 1, 60) * 2) + "%）";
+      comboText.classList.add("on");
+      comboText.classList.toggle("hot", combo >= 20);
+      comboBarWrap.classList.add("on");
+      comboBar.style.width = Math.max(0, (comboDeadline - now) / COMBO_WINDOW * 100) + "%";
+    } else {
+      comboText.classList.remove("on");
+      comboBarWrap.classList.remove("on");
+    }
+  }, 50);
+
+  /* ---------- メインループ（自動生産） ---------- */
+  var lastTick = performance.now();
+  var uiCounter = 0;
+  setInterval(function(){
+    var now = performance.now();
+    var dt = (now - lastTick) / 1000;
+    lastTick = now;
+    var ps = perSecond();
+    if (ps > 0) gain(ps * dt);
+    uiCounter++;
+    renderStatus();
+    if (uiCounter % 5 === 0) refreshShopAfford();
+  }, 100);
+
+  /* ---------- セーブ ---------- */
+  function save(){
+    state.last = Date.now();
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch(e) {}
+  }
+  setInterval(save, 2500);
+  document.addEventListener("visibilitychange", function(){ if (document.hidden) save(); });
+  window.addEventListener("pagehide", save);
+
+  /* ---------- オフライン収益 ---------- */
+  (function offline(){
+    var elapsedSec = (Date.now() - state.last) / 1000;
+    var ps = perSecond();
+    if (elapsedSec > 90 && ps > 0) {
+      var capped = Math.min(elapsedSec, 8 * 3600);
+      var earned = Math.floor(ps * capped * 0.5);
+      if (earned > 0) {
+        var h = Math.floor(elapsedSec / 3600), m = Math.floor((elapsedSec % 3600) / 60);
+        document.getElementById("offlineGain").textContent = "+" + fmt(earned) + " ほしくず";
+        document.getElementById("offlineTime").textContent =
+          "不在 " + (h > 0 ? h + "時間" : "") + m + "分（効率50%・最大8時間分）";
+        var overlay = document.getElementById("offlineOverlay");
+        overlay.classList.add("show");
+        document.getElementById("offlineClaim").addEventListener("click", function(){
+          gain(earned);
+          overlay.classList.remove("show");
+          sndLevel(); burstAtOrb(30, ["#ffd76a","#7ee0ff","#ffffff"]);
+          renderStatus(); renderShop(); save();
+        });
+      }
+    }
+  })();
+
+  /* ---------- リセット ---------- */
+  var resetOverlay = document.getElementById("resetOverlay");
+  document.getElementById("resetBtn").addEventListener("click", function(){ resetOverlay.classList.add("show"); });
+  document.getElementById("resetNo").addEventListener("click", function(){ resetOverlay.classList.remove("show"); });
+  document.getElementById("resetYes").addEventListener("click", function(){
+    var muted = state.muted;
+    state = freshState();
+    state.muted = muted;
+    combo = 0; currentLevel = 1; bestAnnounced = false;
+    resetOverlay.classList.remove("show");
+    renderStatus(); renderShop(); save();
+    showToast("工房をリセットしました");
+  });
+
+  /* スクロール・ズーム抑止 */
+  document.addEventListener("touchmove", function(e){
+    if (!e.target.closest || !e.target.closest("#shopList")) e.preventDefault();
+  }, { passive: false });
+  document.addEventListener("gesturestart", function(e){ e.preventDefault(); });
+  document.addEventListener("dblclick", function(e){ e.preventDefault(); });
+
+  renderStatus();
+  renderShop();
+})();
+</script>
+</body>
+</html>

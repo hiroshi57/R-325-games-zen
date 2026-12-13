@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Zen マージ2048</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+  body{
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
+    background:linear-gradient(160deg,#1a1b4b 0%,#3b1d6e 45%,#7b2d8b 80%,#c94b7c 130%);
+    color:#fff;touch-action:none;user-select:none;-webkit-user-select:none;
+    display:flex;flex-direction:column;align-items:center;
+    padding:calc(env(safe-area-inset-top) + 8px) 14px calc(env(safe-area-inset-bottom) + 10px);
+    position:relative;
+  }
+  .blob{position:absolute;border-radius:50%;filter:blur(50px);opacity:.45;pointer-events:none;animation:drift 11s ease-in-out infinite alternate}
+  .blob.a{width:260px;height:260px;background:#ff7ab6;top:-90px;left:-70px}
+  .blob.b{width:220px;height:220px;background:#4cc9f0;bottom:-60px;right:-60px;animation-delay:-5s}
+  @keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(40px,30px) scale(1.15)}}
+  header{width:min(430px,100%);display:flex;align-items:center;gap:8px;z-index:2}
+  .back{color:#fff;text-decoration:none;font-size:13px;font-weight:700;background:rgba(255,255,255,.16);
+    padding:7px 12px;border-radius:999px;backdrop-filter:blur(6px);white-space:nowrap}
+  .back:active{transform:scale(.95)}
+  h1{font-size:clamp(22px,6.4vw,30px);font-weight:900;letter-spacing:.02em;flex:1;text-align:center;
+    text-shadow:0 3px 14px rgba(0,0,0,.35)}
+  h1 .num{background:linear-gradient(90deg,#ffd166,#ff7ab6,#4cc9f0);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .icon-btn{width:38px;height:38px;border:none;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;
+    font-size:17px;cursor:pointer;backdrop-filter:blur(6px);flex:none;display:grid;place-items:center}
+  .icon-btn:active{transform:scale(.92)}
+  .scores{width:min(430px,100%);display:flex;gap:10px;margin:12px 0 8px;z-index:2}
+  .card{flex:1;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:16px;
+    padding:7px 6px 8px;text-align:center;backdrop-filter:blur(8px);box-shadow:0 8px 22px rgba(0,0,0,.22);position:relative}
+  .card .label{font-size:11px;font-weight:700;letter-spacing:.18em;opacity:.85}
+  .card .value{font-size:clamp(20px,6vw,27px);font-weight:900;line-height:1.15;font-variant-numeric:tabular-nums}
+  .card.best .value{color:#ffd166}
+  .gain{position:absolute;right:10px;top:2px;font-weight:900;color:#8affc1;font-size:16px;pointer-events:none;
+    animation:gainUp .8s ease-out forwards;text-shadow:0 2px 6px rgba(0,0,0,.4)}
+  @keyframes gainUp{from{opacity:1;transform:translateY(6px)}to{opacity:0;transform:translateY(-24px)}}
+  .toolbar{width:min(430px,100%);display:flex;align-items:center;gap:8px;margin-bottom:10px;z-index:2;min-height:38px}
+  .hint{flex:1;font-size:12px;opacity:.88;line-height:1.45}
+  .btn{border:none;cursor:pointer;font-family:inherit;font-weight:800;font-size:13px;color:#fff;
+    padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.25)}
+  .btn:active{transform:scale(.94)}
+  .btn:disabled{opacity:.35}
+  .btn.primary{background:linear-gradient(135deg,#ff9a3d,#ff5e7a);border:none;box-shadow:0 6px 16px rgba(255,94,122,.45)}
+  #combo{position:absolute;left:50%;top:6%;transform:translateX(-50%) scale(.6);z-index:30;pointer-events:none;
+    font-size:clamp(26px,8vw,40px);font-weight:900;letter-spacing:.04em;opacity:0;
+    background:linear-gradient(90deg,#ffd166,#ff5e7a,#c77dff);-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 3px 8px rgba(0,0,0,.45))}
+  #combo.show{animation:comboPop 1s cubic-bezier(.2,1.6,.4,1) forwards}
+  @keyframes comboPop{0%{opacity:0;transform:translateX(-50%) scale(.5) rotate(-4deg)}
+    25%{opacity:1;transform:translateX(-50%) scale(1.15) rotate(2deg)}
+    45%{transform:translateX(-50%) scale(1)}75%{opacity:1}
+    100%{opacity:0;transform:translateX(-50%) scale(1) translateY(-18px)}}
+  #record{position:absolute;left:50%;top:15%;transform:translateX(-50%);z-index:30;pointer-events:none;
+    background:linear-gradient(135deg,#ffd166,#ff9a3d);color:#5b2c00;font-weight:900;font-size:15px;
+    padding:8px 18px;border-radius:999px;box-shadow:0 10px 24px rgba(255,170,0,.5);opacity:0;white-space:nowrap}
+  #record.show{animation:recordPop 2.2s ease forwards}
+  @keyframes recordPop{0%{opacity:0;transform:translateX(-50%) translateY(14px) scale(.8)}
+    15%{opacity:1;transform:translateX(-50%) translateY(0) scale(1.06)}
+    25%{transform:translateX(-50%) scale(1)}80%{opacity:1}
+    100%{opacity:0;transform:translateX(-50%) translateY(-14px)}}
+  .board-wrap{width:min(430px,100%,calc(100dvh - 235px));min-width:260px;z-index:2;position:relative}
+  #board{position:relative;width:100%;aspect-ratio:1;border-radius:20px;
+    background:rgba(20,16,60,.55);border:1px solid rgba(255,255,255,.2);
+    box-shadow:0 22px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.25);backdrop-filter:blur(8px)}
+  .cell{position:absolute;width:calc((100% - 50px)/4);height:calc((100% - 50px)/4);border-radius:14px;
+    background:rgba(255,255,255,.09);box-shadow:inset 0 2px 6px rgba(0,0,0,.25)}
+  .tile{position:absolute;left:10px;top:10px;width:calc((100% - 50px)/4);height:calc((100% - 50px)/4);
+    border-radius:14px;display:grid;place-items:center;font-weight:900;z-index:5;
+    transition:transform .13s ease-in-out;will-change:transform;
+    box-shadow:0 6px 14px rgba(0,0,0,.32),inset 0 -4px 0 rgba(0,0,0,.18),inset 0 2px 0 rgba(255,255,255,.35)}
+  .tile span{pointer-events:none;text-shadow:0 2px 4px rgba(0,0,0,.18)}
+  .tile.new{animation:tileNew .22s cubic-bezier(.2,1.8,.4,1)}
+  .tile.merged{animation:tilePop .26s cubic-bezier(.2,2,.4,1);z-index:8}
+  @keyframes tileNew{from{scale:.2;opacity:0}to{scale:1;opacity:1}}
+  @keyframes tilePop{0%{scale:1}40%{scale:1.22}100%{scale:1}}
+  .particle{position:absolute;width:9px;height:9px;border-radius:50%;z-index:20;pointer-events:none}
+  .overlay{position:absolute;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:12px;text-align:center;padding:24px;border-radius:20px;background:rgba(18,12,52,.72);backdrop-filter:blur(7px);
+    opacity:1;transition:opacity .3s}
+  .overlay.hidden{opacity:0;pointer-events:none}
+  .overlay h2{font-size:clamp(26px,8vw,38px);font-weight:900;text-shadow:0 4px 16px rgba(0,0,0,.5)}
+  .overlay p{font-size:14px;line-height:1.7;opacity:.94}
+  .overlay .final{font-size:17px;font-weight:800}
+  .overlay .final b{color:#ffd166;font-size:24px}
+  .big-btn{border:none;cursor:pointer;font-family:inherit;font-size:18px;font-weight:900;color:#fff;
+    padding:14px 42px;border-radius:999px;background:linear-gradient(135deg,#ff9a3d,#ff5e7a);
+    box-shadow:0 12px 28px rgba(255,94,122,.55);animation:pulse 1.6s ease-in-out infinite}
+  .big-btn:active{transform:scale(.95)}
+  @keyframes pulse{0%,100%{scale:1}50%{scale:1.05}}
+  .ghost-btn{border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;cursor:pointer;
+    font-family:inherit;font-weight:700;font-size:14px;padding:10px 26px;border-radius:999px}
+  .goal{margin-top:10px;font-size:12px;opacity:.85;z-index:2;text-align:center}
+  .goal b{color:#ffd166}
+  #support{position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom) + 12px);z-index:60;display:none;
+    border:none;cursor:pointer;font-family:inherit;font-size:12px;font-weight:800;color:#5b2c00;
+    background:linear-gradient(135deg,#ffe29a,#ffb347);padding:8px 14px;border-radius:999px;
+    box-shadow:0 6px 16px rgba(0,0,0,.35)}
+  #support:active{transform:scale(.94)}
+</style>
+</head>
+<body>
+<div class="blob a"></div><div class="blob b"></div>
+
+<header>
+  <a class="back" href="index.html">&#8592; 一覧</a>
+  <h1>Zen マージ<span class="num">2048</span></h1>
+  <button class="icon-btn" id="soundBtn" aria-label="効果音の切り替え">&#128266;</button>
+</header>
+
+<div class="scores">
+  <div class="card" id="scoreCard"><div class="label">スコア</div><div class="value" id="score">0</div></div>
+  <div class="card best"><div class="label">ベスト</div><div class="value" id="best">0</div></div>
+</div>
+
+<div class="toolbar">
+  <div class="hint">スワイプ（または矢印キー）でタイルを動かし、同じ数字を合体させよう</div>
+  <button class="btn" id="undoBtn" disabled>戻す</button>
+  <button class="btn primary" id="newBtn">最初から</button>
+</div>
+
+<div class="board-wrap">
+  <div id="board">
+    <div id="combo"></div>
+    <div id="record">ハイスコア更新！</div>
+    <div class="overlay" id="overlay">
+      <h2 id="ovTitle">Zen マージ2048</h2>
+      <p id="ovText">同じ数字同士をぶつけて合体！<br>2048のタイルを目指そう。</p>
+      <div class="final" id="ovFinal" style="display:none"></div>
+      <button class="big-btn" id="ovBtn">スタート</button>
+      <button class="ghost-btn" id="ovSub" style="display:none">このまま続ける</button>
+    </div>
+  </div>
+</div>
+<div class="goal">目標：<b>2048</b> タイルを作る ／ 連続合体でコンボボーナス</div>
+
+<button id="support">応援する</button>
+
+<script src="config.js"></script>
+<script>
+(function(){
+  "use strict";
+  var SIZE=4, GAP=10;
+  var board=document.getElementById("board");
+  var scoreEl=document.getElementById("score"), bestEl=document.getElementById("best");
+  var scoreCard=document.getElementById("scoreCard");
+  var comboEl=document.getElementById("combo"), recordEl=document.getElementById("record");
+  var overlay=document.getElementById("overlay"), ovTitle=document.getElementById("ovTitle");
+  var ovText=document.getElementById("ovText"), ovFinal=document.getElementById("ovFinal");
+  var ovBtn=document.getElementById("ovBtn"), ovSub=document.getElementById("ovSub");
+  var undoBtn=document.getElementById("undoBtn"), soundBtn=document.getElementById("soundBtn");
+
+  var COLORS={
+    2:["#eee4da","#776e65"],4:["#ede0c8","#776e65"],8:["#f2b179","#fff"],
+    16:["#f59563","#fff"],32:["#f67c5f","#fff"],64:["#f65e3b","#fff"],
+    128:["#edcf72","#fff"],256:["#edcc61","#fff"],512:["#edc850","#fff"],
+    1024:["#edc53f","#fff"],2048:["#edc22e","#fff"]
+  };
+  function tileStyle(v){
+    if(COLORS[v])return COLORS[v];
+    return ["linear-gradient(135deg,#c77dff,#ff5e7a)","#fff"];
+  }
+
+  var grid=[], tiles=[], nextId=1;
+  var score=0, best=parseInt(localStorage.getItem("mg_best_merge2048")||"0",10)||0;
+  var bestAtStart=best, recordShown=false;
+  var playing=false, locked=false, won=false, streak=0, snapshot=null;
+  bestEl.textContent=best;
+
+  /* ---------- 効果音 ---------- */
+  var audioCtx=null, soundOn=true;
+  function ensureAudio(){
+    if(!audioCtx){
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if(AC)audioCtx=new AC();
+    }
+    if(audioCtx&&audioCtx.state==="suspended")audioCtx.resume();
+  }
+  function tone(freq,dur,type,vol,delay){
+    if(!soundOn||!audioCtx)return;
+    var t=audioCtx.currentTime+(delay||0);
+    var o=audioCtx.createOscillator(), g=audioCtx.createGain();
+    o.type=type||"sine"; o.frequency.setValueAtTime(freq,t);
+    g.gain.setValueAtTime(vol||0.15,t);
+    g.gain.exponentialRampToValueAtTime(0.001,t+dur);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(t); o.stop(t+dur+0.02);
+  }
+  function sMove(){tone(220,0.08,"triangle",0.06);}
+  function sMerge(v,combo){
+    var base=330+Math.log2(v)*55+(combo||0)*40;
+    tone(base,0.16,"sine",0.2); tone(base*1.5,0.2,"sine",0.14,0.05);
+  }
+  function sSpawn(){tone(520,0.07,"triangle",0.05);}
+  function sOver(){[392,330,262,196].forEach(function(f,i){tone(f,0.28,"triangle",0.16,i*0.16);});}
+  function sWin(){[523,659,784,1047,1319].forEach(function(f,i){tone(f,0.3,"sine",0.18,i*0.11);});}
+  soundBtn.addEventListener("click",function(){
+    soundOn=!soundOn; ensureAudio();
+    soundBtn.innerHTML=soundOn?"&#128266;":"&#128263;";
+    if(soundOn)tone(660,0.12,"sine",0.15);
+  });
+
+  /* ---------- 盤面 ---------- */
+  for(var r=0;r<SIZE;r++)for(var c=0;c<SIZE;c++){
+    var cell=document.createElement("div"); cell.className="cell";
+    cell.style.left="calc(10px + "+c+" * ((100% - 50px)/4 + 10px))";
+    cell.style.top="calc(10px + "+r+" * ((100% - 50px)/4 + 10px))";
+    board.appendChild(cell);
+  }
+  function posTransform(row,col){
+    return "translate(calc("+col+" * (100% + "+GAP+"px)),calc("+row+" * (100% + "+GAP+"px)))";
+  }
+  function renderTile(t,cls){
+    var cs=tileStyle(t.value);
+    t.el.style.background=cs[0]; t.el.style.color=cs[1];
+    var len=String(t.value).length;
+    t.el.style.fontSize=len<=2?"clamp(30px,9vw,44px)":len===3?"clamp(24px,7.4vw,36px)":"clamp(19px,6vw,29px)";
+    t.el.firstChild.textContent=t.value;
+    t.el.style.transform=posTransform(t.row,t.col);
+    if(cls){t.el.classList.remove(cls); void t.el.offsetWidth; t.el.classList.add(cls);}
+  }
+  function makeTile(row,col,value,isNew){
+    var el=document.createElement("div"); el.className="tile";
+    el.appendChild(document.createElement("span"));
+    board.appendChild(el);
+    var t={id:nextId++,row:row,col:col,value:value,el:el,merged:false};
+    renderTile(t,isNew?"new":null);
+    tiles.push(t); grid[row][col]=t;
+    return t;
+  }
+  function emptyCells(){
+    var list=[];
+    for(var r=0;r<SIZE;r++)for(var c=0;c<SIZE;c++)if(!grid[r][c])list.push([r,c]);
+    return list;
+  }
+  function spawn(){
+    var empties=emptyCells(); if(!empties.length)return;
+    var p=empties[Math.floor(Math.random()*empties.length)];
+    makeTile(p[0],p[1],Math.random()<0.9?2:4,true);
+  }
+  function clearTiles(){
+    tiles.forEach(function(t){t.el.remove();}); tiles=[];
+    grid=[]; for(var r=0;r<SIZE;r++){grid.push([null,null,null,null]);}
+  }
+  function newGame(){
+    clearTiles();
+    score=0; streak=0; won=false; snapshot=null; locked=false;
+    bestAtStart=best; recordShown=false;
+    scoreEl.textContent="0"; undoBtn.disabled=true;
+    spawn(); spawn();
+    playing=true; overlay.classList.add("hidden");
+  }
+  function saveSnapshot(){
+    var vals=grid.map(function(row){return row.map(function(t){return t?t.value:0;});});
+    snapshot={vals:vals,score:score,streak:streak};
+  }
+  undoBtn.addEventListener("click",function(){
+    if(!snapshot||locked)return;
+    ensureAudio(); tone(440,0.1,"triangle",0.1);
+    var s=snapshot; snapshot=null; undoBtn.disabled=true;
+    clearTiles(); score=s.score; streak=s.streak;
+    scoreEl.textContent=score;
+    for(var r=0;r<SIZE;r++)for(var c=0;c<SIZE;c++)
+      if(s.vals[r][c])makeTile(r,c,s.vals[r][c],false);
+    playing=true; overlay.classList.add("hidden");
+  });
+
+  /* ---------- 演出 ---------- */
+  function burst(row,col,value){
+    var bw=board.clientWidth, ts=(bw-50)/4;
+    var cx=GAP+col*(ts+GAP)+ts/2, cy=GAP+row*(ts+GAP)+ts/2;
+    var color=tileStyle(value)[0];
+    if(color.indexOf("gradient")>=0)color="#ff7ab6";
+    for(var i=0;i<14;i++){
+      var p=document.createElement("div"); p.className="particle";
+      p.style.background=i%3===0?"#ffd166":color;
+      p.style.left=cx+"px"; p.style.top=cy+"px";
+      board.appendChild(p);
+      var ang=Math.random()*Math.PI*2, dist=34+Math.random()*52;
+      var dx=Math.cos(ang)*dist, dy=Math.sin(ang)*dist-14;
+      var anim=p.animate([
+        {transform:"translate(-50%,-50%) scale(1)",opacity:1},
+        {transform:"translate(calc(-50% + "+dx+"px),calc(-50% + "+dy+"px)) scale(0.2)",opacity:0}
+      ],{duration:480+Math.random()*260,easing:"cubic-bezier(.2,.8,.4,1)"});
+      (function(el,a){a.onfinish=function(){el.remove();};})(p,anim);
+    }
+  }
+  function showCombo(n,label){
+    comboEl.textContent=label||(n+" コンボ！");
+    comboEl.classList.remove("show"); void comboEl.offsetWidth;
+    comboEl.classList.add("show");
+  }
+  function addScore(n){
+    score+=n; scoreEl.textContent=score;
+    var g=document.createElement("div"); g.className="gain"; g.textContent="+"+n;
+    scoreCard.appendChild(g);
+    setTimeout(function(){g.remove();},850);
+    if(score>best){
+      best=score; bestEl.textContent=best;
+      localStorage.setItem("mg_best_merge2048",String(best));
+      if(!recordShown&&bestAtStart>0){
+        recordShown=true;
+        recordEl.classList.remove("show"); void recordEl.offsetWidth;
+        recordEl.classList.add("show");
+        tone(880,0.18,"sine",0.16); tone(1175,0.24,"sine",0.16,0.1);
+      }
+    }
+  }
+
+  /* ---------- 移動ロジック ---------- */
+  var DIRS={up:[-1,0],down:[1,0],left:[0,-1],right:[0,1]};
+  function move(dir){
+    if(!playing||locked)return;
+    ensureAudio();
+    var d=DIRS[dir], dr=d[0], dc=d[1];
+    var rows=[0,1,2,3], cols=[0,1,2,3];
+    if(dr===1)rows.reverse(); if(dc===1)cols.reverse();
+    tiles.forEach(function(t){t.merged=false;});
+    saveSnapshot();
+    var moved=false, merges=0, gained=0, mergeEvents=[], dead=[];
+    rows.forEach(function(r){
+      cols.forEach(function(c){
+        var t=grid[r][c]; if(!t)return;
+        var nr=r, nc=c;
+        while(true){
+          var tr=nr+dr, tc=nc+dc;
+          if(tr<0||tr>=SIZE||tc<0||tc>=SIZE)break;
+          if(!grid[tr][tc]){nr=tr; nc=tc;}
+          else break;
+        }
+        var br=nr+dr, bc=nc+dc;
+        var target=(br>=0&&br<SIZE&&bc>=0&&bc<SIZE)?grid[br][bc]:null;
+        if(target&&target.value===t.value&&!target.merged){
+          grid[r][c]=null;
+          t.row=br; t.col=bc;
+          renderTile(t);
+          target.merged=true;
+          target.value*=2;
+          merges++; gained+=target.value;
+          mergeEvents.push({tile:target,value:target.value});
+          dead.push(t); moved=true;
+        }else if(nr!==r||nc!==c){
+          grid[r][c]=null; grid[nr][nc]=t;
+          t.row=nr; t.col=nc; renderTile(t); moved=true;
+        }
+      });
+    });
+    if(!moved){snapshot=null; return;}
+    locked=true; undoBtn.disabled=false;
+    if(merges===0){streak=0; sMove();}
+    else{
+      streak++;
+      var bonus=0;
+      if(merges>=2)bonus=(merges-1)*20;
+      if(streak>=3)bonus+=streak*10;
+      setTimeout(function(){
+        mergeEvents.forEach(function(ev,i){
+          renderTile(ev.tile,"merged");
+          burst(ev.tile.row,ev.tile.col,ev.value);
+          sMerge(ev.value,merges+i);
+          if(ev.value===2048&&!won){won=true; setTimeout(showWin,450);}
+        });
+        if(merges>=2)showCombo(merges);
+        else if(streak>=3)showCombo(streak,streak+" 連続合体！");
+      },125);
+      addScore(gained+bonus);
+    }
+    setTimeout(function(){
+      dead.forEach(function(t){
+        t.el.remove();
+        tiles.splice(tiles.indexOf(t),1);
+      });
+      spawn(); sSpawn();
+      locked=false;
+      if(!canMove())showGameOver();
+    },145);
+  }
+  function canMove(){
+    for(var r=0;r<SIZE;r++)for(var c=0;c<SIZE;c++){
+      var t=grid[r][c]; if(!t)return true;
+      if(c+1<SIZE&&grid[r][c+1]&&grid[r][c+1].value===t.value)return true;
+      if(r+1<SIZE&&grid[r+1][c]&&grid[r+1][c].value===t.value)return true;
+    }
+    return false;
+  }
+  function maxTile(){
+    var m=0; tiles.forEach(function(t){if(t.value>m)m=t.value;}); return m;
+  }
+  function showWin(){
+    sWin(); showCombo(0,"2048 達成！");
+    ovTitle.textContent="2048達成！";
+    ovText.innerHTML="おめでとう！このまま高みを目指すこともできます。";
+    ovFinal.style.display="block";
+    ovFinal.innerHTML="スコア <b>"+score+"</b>";
+    ovBtn.textContent="もう一度遊ぶ";
+    ovSub.style.display="block";
+    overlay.classList.remove("hidden");
+  }
+  function showGameOver(){
+    playing=false; sOver();
+    if(navigator.vibrate)navigator.vibrate(120);
+    var isRecord=score>=best&&score>0&&bestAtStart<score;
+    ovTitle.textContent="ゲームオーバー";
+    ovText.innerHTML=isRecord?"ハイスコア更新！すごい！":"動かせるタイルがなくなりました。";
+    ovFinal.style.display="block";
+    ovFinal.innerHTML="スコア <b>"+score+"</b>　最大タイル <b>"+maxTile()+"</b>";
+    ovBtn.textContent="もう一度遊ぶ";
+    ovSub.style.display="none";
+    overlay.classList.remove("hidden");
+  }
+  ovBtn.addEventListener("click",function(){ensureAudio(); tone(660,0.12,"sine",0.15); newGame();});
+  ovSub.addEventListener("click",function(){overlay.classList.add("hidden");});
+  document.getElementById("newBtn").addEventListener("click",function(){ensureAudio(); newGame();});
+
+  /* ---------- 入力 ---------- */
+  var startX=0,startY=0,tracking=false;
+  function pointerDown(x,y){startX=x; startY=y; tracking=true;}
+  function pointerUp(x,y){
+    if(!tracking)return; tracking=false;
+    var dx=x-startX, dy=y-startY;
+    if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;
+    if(Math.abs(dx)>Math.abs(dy))move(dx>0?"right":"left");
+    else move(dy>0?"down":"up");
+  }
+  board.addEventListener("touchstart",function(e){
+    var t=e.changedTouches[0]; pointerDown(t.clientX,t.clientY);
+  },{passive:true});
+  board.addEventListener("touchend",function(e){
+    var t=e.changedTouches[0]; pointerUp(t.clientX,t.clientY);
+  },{passive:true});
+  board.addEventListener("mousedown",function(e){pointerDown(e.clientX,e.clientY);});
+  window.addEventListener("mouseup",function(e){pointerUp(e.clientX,e.clientY);});
+  document.addEventListener("touchmove",function(e){e.preventDefault();},{passive:false});
+  document.addEventListener("gesturestart",function(e){e.preventDefault();});
+  document.addEventListener("dblclick",function(e){e.preventDefault();});
+  window.addEventListener("keydown",function(e){
+    var map={ArrowUp:"up",ArrowDown:"down",ArrowLeft:"left",ArrowRight:"right",
+      w:"up",s:"down",a:"left",d:"right",W:"up",S:"down",A:"left",D:"right"};
+    if(map[e.key]){e.preventDefault(); move(map[e.key]);}
+    if(e.key==="Enter"&&!overlay.classList.contains("hidden"))ovBtn.click();
+  });
+
+  /* ---------- 応援ボタン ---------- */
+  var support=document.getElementById("support");
+  if(window.PAYMENT_LINK_URL){
+    support.style.display="block";
+    support.addEventListener("click",function(){location.href=window.PAYMENT_LINK_URL;});
+  }
+
+  /* 初期盤面（スタート画面の背景） */
+  clearTiles(); spawn(); spawn();
+})();
+</script>
+</body>
+</html>

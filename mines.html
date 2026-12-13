@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Zen マインスイープ</title>
+<script src="config.js"></script>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+  body{
+    font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;
+    background:linear-gradient(160deg,#0f2027 0%,#203a43 45%,#2c5364 100%);
+    color:#eef6f8;touch-action:none;user-select:none;-webkit-user-select:none;
+    display:flex;flex-direction:column;align-items:center;
+    padding:calc(env(safe-area-inset-top) + 8px) 10px calc(env(safe-area-inset-bottom) + 8px);
+  }
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;
+    background:radial-gradient(60% 40% at 50% 0%,rgba(120,220,200,.18),transparent 70%)}
+  header{width:100%;max-width:540px;display:flex;align-items:center;gap:8px;z-index:2}
+  .back{color:#bfe3ea;text-decoration:none;font-size:14px;font-weight:700;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
+    padding:7px 12px;border-radius:999px;white-space:nowrap}
+  h1{flex:1;text-align:center;font-size:clamp(19px,5.4vw,26px);letter-spacing:.06em;
+    background:linear-gradient(90deg,#a8ffdb,#7fd8f7);-webkit-background-clip:text;
+    background-clip:text;color:transparent;text-shadow:none;white-space:nowrap}
+  .icon-btn{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
+    color:#eef6f8;border-radius:999px;padding:7px 11px;font-size:13px;font-weight:700;cursor:pointer}
+  .hud{width:100%;max-width:540px;display:flex;gap:8px;margin:10px 0 8px;z-index:2}
+  .stat{flex:1;background:rgba(8,24,32,.55);border:1px solid rgba(255,255,255,.12);
+    border-radius:14px;padding:6px 4px;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+  .stat .label{font-size:10px;letter-spacing:.18em;color:#9fc6d1}
+  .stat .value{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.15}
+  .controls{width:100%;max-width:540px;display:flex;gap:6px;z-index:2;margin-bottom:8px}
+  .controls button{flex:1;border:1px solid rgba(255,255,255,.16);cursor:pointer;
+    background:rgba(255,255,255,.07);color:#dceef3;border-radius:12px;
+    padding:9px 2px;font-size:14px;font-weight:700;font-family:inherit;transition:all .15s}
+  .controls button.active{background:linear-gradient(135deg,#19c2a6,#1d8fd1);color:#fff;
+    box-shadow:0 4px 14px rgba(25,194,166,.45);border-color:transparent}
+  .controls button:active{transform:scale(.96)}
+  #modeBtn{flex:1.35;background:linear-gradient(135deg,#f7b733,#fc4a1a);color:#fff;border:none;
+    box-shadow:0 4px 14px rgba(252,74,26,.4)}
+  #modeBtn.flag{background:linear-gradient(135deg,#7b5cff,#c44dff);box-shadow:0 4px 14px rgba(160,80,255,.45)}
+  #boardWrap{position:relative;z-index:1;width:min(96vw,540px);flex:1;min-height:0;
+    display:flex;align-items:flex-start;justify-content:center}
+  #board{display:grid;gap:2px;width:100%;padding:6px;border-radius:16px;
+    background:rgba(6,20,28,.6);border:1px solid rgba(255,255,255,.12);
+    box-shadow:0 18px 40px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08)}
+  #board.shake{animation:shake .45s}
+  @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}
+    40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+  .cell{aspect-ratio:1;border:none;border-radius:22%;cursor:pointer;padding:0;
+    font-family:inherit;font-weight:800;line-height:1;
+    display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(145deg,#3d7e94,#26586c);
+    box-shadow:inset 0 2px 3px rgba(255,255,255,.28),inset 0 -3px 5px rgba(0,0,0,.35),0 2px 4px rgba(0,0,0,.3);
+    transition:transform .08s,background .15s;color:#fff}
+  .cell:active{transform:scale(.9)}
+  .cell.open{background:linear-gradient(145deg,#d9edf2,#b8d6de);box-shadow:inset 0 2px 6px rgba(30,70,90,.35);
+    cursor:default;animation:pop .18s ease-out}
+  @keyframes pop{0%{transform:scale(.55)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+  .cell.flagged{background:linear-gradient(145deg,#8a6bff,#5f3fd6)}
+  .cell.mine{background:radial-gradient(circle at 38% 34%,#5a5a6e,#14141f 70%);color:#fff}
+  .cell.boom{background:radial-gradient(circle,#ffe29a,#ff7b39 55%,#d81f26);animation:boom .5s}
+  @keyframes boom{0%{transform:scale(1)}40%{transform:scale(1.45)}100%{transform:scale(1.1)}}
+  .cell.wrong{opacity:.55}
+  .n1{color:#1565d8}.n2{color:#1d9e57}.n3{color:#e0322d}.n4{color:#5b2ee5}
+  .n5{color:#c2570a}.n6{color:#0a8a9e}.n7{color:#222}.n8{color:#666}
+  .flagmark{width:62%;height:62%;pointer-events:none}
+  .minemark{width:72%;height:72%;pointer-events:none}
+  #popup{position:fixed;left:50%;top:34%;transform:translate(-50%,-50%) scale(.6);
+    font-size:clamp(26px,8vw,42px);font-weight:900;letter-spacing:.05em;z-index:30;
+    color:#ffe29a;text-shadow:0 3px 0 #c2570a,0 8px 24px rgba(0,0,0,.6);
+    opacity:0;pointer-events:none;white-space:nowrap}
+  #popup.show{animation:popupAnim 1.15s ease-out forwards}
+  @keyframes popupAnim{0%{opacity:0;transform:translate(-50%,-40%) scale(.6)}
+    18%{opacity:1;transform:translate(-50%,-55%) scale(1.12)}
+    30%{transform:translate(-50%,-58%) scale(1)}
+    75%{opacity:1}100%{opacity:0;transform:translate(-50%,-95%) scale(1)}}
+  #overlay{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;
+    background:rgba(4,14,20,.68);backdrop-filter:blur(4px);padding:20px}
+  #overlay.show{display:flex}
+  .panel{background:linear-gradient(160deg,#17394a,#0e2735);border:1px solid rgba(255,255,255,.18);
+    border-radius:24px;padding:28px 26px;text-align:center;max-width:360px;width:100%;
+    box-shadow:0 24px 60px rgba(0,0,0,.6);animation:panelIn .35s cubic-bezier(.2,1.6,.4,1)}
+  @keyframes panelIn{from{transform:scale(.7) translateY(30px);opacity:0}}
+  .panel h2{font-size:30px;margin-bottom:8px}
+  .panel p{color:#bfe3ea;font-size:15px;line-height:1.7}
+  .panel .big{font-size:40px;font-weight:900;color:#a8ffdb;margin:8px 0}
+  .newbest{display:none;margin:10px auto 0;width:fit-content;padding:5px 16px;border-radius:999px;
+    background:linear-gradient(90deg,#f7b733,#fc4a1a);font-weight:900;font-size:14px;
+    animation:pulse .6s infinite alternate}
+  @keyframes pulse{from{transform:scale(1)}to{transform:scale(1.1) rotate(-1.5deg)}}
+  .primary{margin-top:20px;width:100%;border:none;cursor:pointer;font-family:inherit;
+    background:linear-gradient(135deg,#19c2a6,#1d8fd1);color:#fff;font-size:18px;font-weight:900;
+    padding:15px;border-radius:16px;box-shadow:0 8px 22px rgba(25,194,166,.45)}
+  .primary:active{transform:scale(.97)}
+  .hint{margin-top:8px;font-size:12px;color:#8fb8c4;text-align:center;z-index:2}
+  #supportBtn{display:none;position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom) + 12px);
+    z-index:50;border:none;cursor:pointer;font-family:inherit;font-size:12px;font-weight:800;
+    color:#fff;background:linear-gradient(135deg,#ff7aa2,#ff4d6d);padding:8px 14px;border-radius:999px;
+    box-shadow:0 6px 18px rgba(255,77,109,.5)}
+  canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:35}
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="index.html">← 一覧</a>
+  <h1>Zen マインスイープ</h1>
+  <button class="icon-btn" id="soundBtn" aria-label="効果音切替">音 ON</button>
+</header>
+
+<div class="hud">
+  <div class="stat"><div class="label">残り地雷</div><div class="value" id="mineCount">10</div></div>
+  <div class="stat"><div class="label">タイム</div><div class="value" id="timer">0</div></div>
+  <div class="stat"><div class="label">ベスト</div><div class="value" id="best">--</div></div>
+</div>
+
+<div class="controls" id="diffBar">
+  <button data-diff="easy" class="active">初級</button>
+  <button data-diff="mid">中級</button>
+  <button data-diff="hard">上級</button>
+  <button id="modeBtn">掘るモード</button>
+</div>
+
+<div id="boardWrap"><div id="board"></div></div>
+<p class="hint">タップで開く ／ 長押しで旗 ／ 数字タップで周囲を一括オープン</p>
+
+<div id="popup"></div>
+<canvas id="fx"></canvas>
+
+<div id="overlay">
+  <div class="panel">
+    <h2 id="ovTitle">クリア！</h2>
+    <p id="ovText"></p>
+    <div class="big" id="ovScore"></div>
+    <div class="newbest" id="ovNewBest">ベスト更新！</div>
+    <button class="primary" id="restartBtn">もう一度プレイ</button>
+  </div>
+</div>
+
+<button id="supportBtn">応援する</button>
+
+<script>
+"use strict";
+/* ---------- 応援ボタン ---------- */
+(function(){
+  var url = window.PAYMENT_LINK_URL;
+  if (typeof url === "string" && url !== "") {
+    var b = document.getElementById("supportBtn");
+    b.style.display = "block";
+    b.addEventListener("click", function(){ location.href = url; });
+  }
+})();
+
+/* ---------- 効果音 (WebAudio) ---------- */
+var Sound = {
+  ctx:null, on: localStorage.getItem("mg_sound") !== "off",
+  ensure:function(){
+    if(!this.ctx){ try{ this.ctx = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} }
+    if(this.ctx && this.ctx.state === "suspended") this.ctx.resume();
+  },
+  tone:function(freq,dur,type,vol,delay,slideTo){
+    if(!this.on) return; this.ensure(); if(!this.ctx) return;
+    var t = this.ctx.currentTime + (delay||0);
+    var o = this.ctx.createOscillator(), g = this.ctx.createGain();
+    o.type = type||"sine"; o.frequency.setValueAtTime(freq,t);
+    if(slideTo) o.frequency.exponentialRampToValueAtTime(slideTo,t+dur);
+    g.gain.setValueAtTime(vol||0.15,t);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    o.connect(g); g.connect(this.ctx.destination);
+    o.start(t); o.stop(t+dur+0.02);
+  },
+  noise:function(dur,vol){
+    if(!this.on) return; this.ensure(); if(!this.ctx) return;
+    var n = Math.floor(this.ctx.sampleRate*dur);
+    var buf = this.ctx.createBuffer(1,n,this.ctx.sampleRate);
+    var d = buf.getChannelData(0);
+    for(var i=0;i<n;i++) d[i] = (Math.random()*2-1)*(1-i/n);
+    var src = this.ctx.createBufferSource(); src.buffer = buf;
+    var g = this.ctx.createGain(); g.gain.value = vol||0.3;
+    var f = this.ctx.createBiquadFilter(); f.type="lowpass"; f.frequency.value=900;
+    src.connect(f); f.connect(g); g.connect(this.ctx.destination); src.start();
+  },
+  open:function(chain){ this.tone(420+Math.min(chain,20)*22,0.09,"triangle",0.12); },
+  flag:function(){ this.tone(880,0.08,"square",0.06); this.tone(1320,0.1,"square",0.05,0.05); },
+  boom:function(){ this.noise(0.55,0.4); this.tone(140,0.5,"sawtooth",0.2,0,40); },
+  win:function(){ var s=this; [523,659,784,1047,1319].forEach(function(f,i){ s.tone(f,0.22,"triangle",0.16,i*0.11); }); },
+  near:function(){ this.tone(1175,0.14,"sine",0.14); this.tone(1568,0.18,"sine",0.12,0.08); }
+};
+var soundBtn = document.getElementById("soundBtn");
+function paintSound(){ soundBtn.textContent = Sound.on ? "音 ON" : "音 OFF"; }
+paintSound();
+soundBtn.addEventListener("click", function(){
+  Sound.on = !Sound.on;
+  localStorage.setItem("mg_sound", Sound.on ? "on" : "off");
+  paintSound(); if(Sound.on) Sound.flag();
+});
+
+/* ---------- パーティクル ---------- */
+var fx = document.getElementById("fx"), fctx = fx.getContext("2d"), parts = [];
+function sizeFx(){ fx.width = innerWidth; fx.height = innerHeight; }
+sizeFx(); addEventListener("resize", sizeFx);
+function burst(x,y,colors,count,power){
+  for(var i=0;i<(count||40);i++){
+    var a = Math.random()*Math.PI*2, v = (Math.random()*0.8+0.3)*(power||5);
+    parts.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2.4,
+      life:1,decay:0.012+Math.random()*0.02,size:2+Math.random()*4,
+      color:colors[(Math.random()*colors.length)|0]});
+  }
+}
+(function fxLoop(){
+  requestAnimationFrame(fxLoop);
+  fctx.clearRect(0,0,fx.width,fx.height);
+  parts = parts.filter(function(p){ return p.life > 0; });
+  parts.forEach(function(p){
+    p.x+=p.vx; p.y+=p.vy; p.vy+=0.14; p.life-=p.decay;
+    fctx.globalAlpha = Math.max(p.life,0); fctx.fillStyle = p.color;
+    fctx.beginPath(); fctx.arc(p.x,p.y,p.size*p.life,0,Math.PI*2); fctx.fill();
+  });
+  fctx.globalAlpha = 1;
+})();
+
+/* ---------- ゲーム本体 ---------- */
+var DIFFS = {
+  easy:{cols:9,  rows:9,  mines:10, label:"初級"},
+  mid: {cols:12, rows:16, mines:32, label:"中級"},
+  hard:{cols:16, rows:20, mines:64, label:"上級"}
+};
+var FLAG_SVG = '<svg class="flagmark" viewBox="0 0 24 24"><path d="M6 22V3" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M6 3.5 L19 7.5 L6 12 Z" fill="#ffd166"/></svg>';
+var MINE_SVG = '<svg class="minemark" viewBox="0 0 24 24"><g stroke="#cfd8e3" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/></g><circle cx="12" cy="12" r="5.4" fill="#23232f"/><circle cx="10" cy="10" r="1.7" fill="#9fb4c8"/></svg>';
+
+var boardEl = document.getElementById("board");
+var mineCountEl = document.getElementById("mineCount");
+var timerEl = document.getElementById("timer");
+var bestEl = document.getElementById("best");
+var modeBtn = document.getElementById("modeBtn");
+var overlay = document.getElementById("overlay");
+var popupEl = document.getElementById("popup");
+
+var diff = DIFFS.easy, cells = [], cellEls = [];
+var started = false, over = false, flagMode = false;
+var flags = 0, opened = 0, seconds = 0, timerId = null;
+var best = parseInt(localStorage.getItem("mg_best_mines"),10);
+if (isNaN(best)) best = null;
+bestEl.textContent = best === null ? "--" : best + "秒";
+
+function idx(r,c){ return r*diff.cols + c; }
+function inB(r,c){ return r>=0 && r<diff.rows && c>=0 && c<diff.cols; }
+function neighbors(r,c){
+  var out=[];
+  for(var dr=-1;dr<=1;dr++) for(var dc=-1;dc<=1;dc++){
+    if(!dr && !dc) continue;
+    if(inB(r+dr,c+dc)) out.push([r+dr,c+dc]);
+  }
+  return out;
+}
+
+function newGame(){
+  clearInterval(timerId); timerId = null;
+  started = false; over = false; flags = 0; opened = 0; seconds = 0;
+  timerEl.textContent = "0";
+  mineCountEl.textContent = diff.mines;
+  overlay.classList.remove("show");
+  boardEl.classList.remove("shake");
+  cells = []; cellEls = [];
+  boardEl.innerHTML = "";
+  boardEl.style.gridTemplateColumns = "repeat(" + diff.cols + ",1fr)";
+  /* 縦長盤面が画面に収まるよう幅を制限 */
+  var wrap = document.getElementById("boardWrap");
+  var maxW = Math.min(innerWidth*0.96, 540);
+  var availH = Math.max(wrap.clientHeight - 4, 200);
+  var wByH = availH * diff.cols / diff.rows;
+  boardEl.style.width = Math.min(maxW, wByH) + "px";
+  var fontPx = Math.max(11, Math.min(maxW, wByH) / diff.cols * 0.52);
+  for(var r=0;r<diff.rows;r++) for(var c=0;c<diff.cols;c++){
+    cells.push({r:r,c:c,mine:false,num:0,open:false,flag:false});
+    var b = document.createElement("button");
+    b.className = "cell"; b.style.fontSize = fontPx + "px";
+    b.dataset.r = r; b.dataset.c = c;
+    b.setAttribute("aria-label","マス");
+    boardEl.appendChild(b); cellEls.push(b);
+  }
+}
+
+function plantMines(safeR,safeC){
+  var safe = {};
+  safe[idx(safeR,safeC)] = true;
+  neighbors(safeR,safeC).forEach(function(p){ safe[idx(p[0],p[1])] = true; });
+  var pool = cells.filter(function(cell){ return !safe[idx(cell.r,cell.c)]; });
+  for(var i=pool.length-1;i>0;i--){
+    var j = (Math.random()*(i+1))|0, t = pool[i]; pool[i]=pool[j]; pool[j]=t;
+  }
+  pool.slice(0,diff.mines).forEach(function(cell){ cell.mine = true; });
+  cells.forEach(function(cell){
+    cell.num = neighbors(cell.r,cell.c).filter(function(p){ return cells[idx(p[0],p[1])].mine; }).length;
+  });
+}
+
+function paint(cell){
+  var el = cellEls[idx(cell.r,cell.c)];
+  el.className = "cell" + (cell.open ? " open" : "") + (cell.flag && !cell.open ? " flagged" : "");
+  if(cell.open && cell.mine){ el.classList.add("mine"); el.innerHTML = MINE_SVG; }
+  else if(cell.open && cell.num > 0){ el.textContent = cell.num; el.classList.add("n"+cell.num); }
+  else if(cell.flag && !cell.open){ el.innerHTML = FLAG_SVG; }
+  else el.textContent = "";
+}
+
+function showPopup(text){
+  popupEl.textContent = text;
+  popupEl.classList.remove("show");
+  void popupEl.offsetWidth;
+  popupEl.classList.add("show");
+}
+
+function startTimer(){
+  timerId = setInterval(function(){
+    seconds++; timerEl.textContent = seconds;
+  },1000);
+}
+
+function openCell(r,c){
+  var cell = cells[idx(r,c)];
+  if(cell.open || cell.flag || over) return 0;
+  if(!started){ started = true; plantMines(r,c); startTimer(); }
+  if(cell.mine){ explode(cell); return 0; }
+  var count = 0, maxNum = 0, stack = [cell];
+  while(stack.length){
+    var cur = stack.pop();
+    if(cur.open || cur.flag || cur.mine) continue;
+    cur.open = true; opened++; count++;
+    if(cur.num > maxNum) maxNum = cur.num;
+    paint(cur);
+    if(cur.num === 0){
+      neighbors(cur.r,cur.c).forEach(function(p){
+        var n = cells[idx(p[0],p[1])];
+        if(!n.open) stack.push(n);
+      });
+    }
+  }
+  Sound.open(count);
+  if(count >= 12) showPopup("連鎖オープン ×" + count);
+  else if(maxNum >= 5){ showPopup("ニアミス！"); Sound.near(); }
+  checkWin();
+  return count;
+}
+
+function chord(r,c){
+  var cell = cells[idx(r,c)];
+  if(!cell.open || cell.num === 0 || over) return;
+  var ns = neighbors(r,c);
+  var flagN = ns.filter(function(p){ return cells[idx(p[0],p[1])].flag; }).length;
+  if(flagN !== cell.num) return;
+  var total = 0;
+  for(var i=0;i<ns.length;i++){
+    var n = cells[idx(ns[i][0],ns[i][1])];
+    if(!n.open && !n.flag){
+      total += openCell(ns[i][0],ns[i][1]);
+      if(over) return;
+    }
+  }
+  if(total >= 8) showPopup("一括オープン ×" + total);
+}
+
+function toggleFlag(r,c){
+  var cell = cells[idx(r,c)];
+  if(cell.open || over) return;
+  cell.flag = !cell.flag;
+  flags += cell.flag ? 1 : -1;
+  mineCountEl.textContent = diff.mines - flags;
+  paint(cell); Sound.flag();
+  if(navigator.vibrate) navigator.vibrate(18);
+}
+
+function explode(hit){
+  over = true; clearInterval(timerId);
+  hit.open = true; paint(hit);
+  cellEls[idx(hit.r,hit.c)].classList.add("boom");
+  cells.forEach(function(cell){
+    if(cell.mine && !cell.flag){ cell.open = true; paint(cell); }
+    if(!cell.mine && cell.flag) cellEls[idx(cell.r,cell.c)].classList.add("wrong");
+  });
+  boardEl.classList.add("shake");
+  Sound.boom();
+  if(navigator.vibrate) navigator.vibrate([60,40,120]);
+  var rect = cellEls[idx(hit.r,hit.c)].getBoundingClientRect();
+  burst(rect.left+rect.width/2, rect.top+rect.height/2,
+        ["#ffe29a","#ff7b39","#d81f26","#9fb4c8"], 60, 7);
+  setTimeout(function(){
+    showOverlay(false);
+  }, 850);
+}
+
+function checkWin(){
+  if(over) return;
+  if(opened === diff.cols*diff.rows - diff.mines){
+    over = true; clearInterval(timerId);
+    cells.forEach(function(cell){ if(cell.mine && !cell.flag){ cell.flag = true; paint(cell); } });
+    flags = diff.mines; mineCountEl.textContent = "0";
+    Sound.win();
+    var isBest = best === null || seconds < best;
+    if(isBest){
+      best = seconds;
+      localStorage.setItem("mg_best_mines", String(best));
+      bestEl.textContent = best + "秒";
+    }
+    for(var i=0;i<4;i++){
+      (function(i){
+        setTimeout(function(){
+          burst(innerWidth*(0.2+0.2*i), innerHeight*0.35,
+                ["#a8ffdb","#7fd8f7","#ffd166","#ff7aa2"], 45, 6);
+        }, i*160);
+      })(i);
+    }
+    setTimeout(function(){ showOverlay(true, isBest); }, 700);
+  }
+}
+
+function showOverlay(won, isBest){
+  document.getElementById("ovTitle").textContent = won ? "クリア！" : "爆発…";
+  document.getElementById("ovText").textContent = won
+    ? diff.label + "を制覇しました。次の難易度にも挑戦してみましょう。"
+    : "地雷を踏んでしまいました。あと少しでした。";
+  document.getElementById("ovScore").textContent = won ? seconds + " 秒" : opened + " マス開拓";
+  document.getElementById("ovNewBest").style.display = (won && isBest) ? "block" : "none";
+  overlay.classList.add("show");
+}
+
+/* ---------- 入力: タップ / 長押し / 右クリック ---------- */
+var pressTimer = null, longPressed = false, pressTarget = null;
+function cellFromEvent(e){
+  var el = e.target.closest ? e.target.closest(".cell") : null;
+  if(!el) return null;
+  return {r:+el.dataset.r, c:+el.dataset.c};
+}
+boardEl.addEventListener("pointerdown", function(e){
+  Sound.ensure();
+  var pos = cellFromEvent(e); if(!pos || over) return;
+  if(e.button === 2){ toggleFlag(pos.r,pos.c); return; }
+  longPressed = false; pressTarget = pos;
+  pressTimer = setTimeout(function(){
+    longPressed = true;
+    toggleFlag(pos.r,pos.c);
+  }, 350);
+});
+boardEl.addEventListener("pointerup", function(e){
+  clearTimeout(pressTimer);
+  var pos = cellFromEvent(e);
+  if(!pos || over || longPressed) return;
+  if(!pressTarget || pressTarget.r !== pos.r || pressTarget.c !== pos.c) return;
+  var cell = cells[idx(pos.r,pos.c)];
+  if(cell.open){ chord(pos.r,pos.c); return; }
+  if(flagMode) toggleFlag(pos.r,pos.c);
+  else openCell(pos.r,pos.c);
+});
+boardEl.addEventListener("pointercancel", function(){ clearTimeout(pressTimer); });
+boardEl.addEventListener("pointerleave", function(){ clearTimeout(pressTimer); });
+boardEl.addEventListener("contextmenu", function(e){ e.preventDefault(); });
+
+/* ---------- コントロール ---------- */
+document.getElementById("diffBar").addEventListener("click", function(e){
+  var btn = e.target.closest ? e.target.closest("[data-diff]") : null;
+  if(!btn) return;
+  document.querySelectorAll("[data-diff]").forEach(function(b){ b.classList.remove("active"); });
+  btn.classList.add("active");
+  diff = DIFFS[btn.dataset.diff];
+  Sound.ensure(); Sound.open(3);
+  newGame();
+});
+modeBtn.addEventListener("click", function(){
+  flagMode = !flagMode;
+  modeBtn.textContent = flagMode ? "旗モード" : "掘るモード";
+  modeBtn.classList.toggle("flag", flagMode);
+  Sound.ensure(); Sound.flag();
+});
+document.getElementById("restartBtn").addEventListener("click", function(){
+  Sound.ensure(); Sound.open(3); newGame();
+});
+
+/* スクロール・ズーム抑止 */
+document.addEventListener("touchmove", function(e){ e.preventDefault(); }, {passive:false});
+document.addEventListener("gesturestart", function(e){ e.preventDefault(); });
+document.addEventListener("dblclick", function(e){ e.preventDefault(); });
+
+addEventListener("resize", function(){ if(!started && !over) newGame(); });
+newGame();
+</script>
+</body>
+</html>
