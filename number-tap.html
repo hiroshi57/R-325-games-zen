@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Zen 数字タップ</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;background:linear-gradient(160deg,#0f172a,#1e1b4b 55%,#3b0764);color:#fff;touch-action:none;user-select:none;-webkit-user-select:none;display:flex;flex-direction:column;align-items:center}
+#top{width:100%;max-width:520px;display:flex;justify-content:space-between;align-items:center;padding:10px 14px 6px;z-index:5}
+#top a{color:#c7d2fe;text-decoration:none;font-size:14px;background:rgba(255,255,255,.12);padding:6px 12px;border-radius:999px}
+#top .ttl{font-weight:800;letter-spacing:.04em;text-shadow:0 2px 10px rgba(0,0,0,.4)}
+#soundBtn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}
+#hud{width:min(100vw,520px);display:flex;justify-content:space-around;padding:2px 10px 6px;text-align:center}
+#hud .lab{font-size:11px;opacity:.75;letter-spacing:.1em}
+#hud .val{font-size:26px;font-weight:900;line-height:1.1;text-shadow:0 3px 10px rgba(0,0,0,.5);font-variant-numeric:tabular-nums}
+#nextVal{color:#ffe082}
+#progressWrap{width:min(96vw,480px);height:10px;background:rgba(255,255,255,.14);border-radius:999px;overflow:hidden;margin-bottom:9px}
+#progress{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#38bdf8,#a78bfa,#f472b6);transition:width .18s ease}
+#wrap{position:relative;width:min(96vw,480px,calc(100dvh - 215px));aspect-ratio:1}
+#board{position:absolute;inset:0;display:grid;gap:8px;padding:12px;border-radius:18px;background:linear-gradient(150deg,rgba(255,255,255,.10),rgba(255,255,255,.03));box-shadow:0 18px 44px rgba(0,0,0,.55),inset 0 0 0 2px rgba(255,255,255,.08)}
+#board.shake{animation:shake .32s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}45%{transform:translateX(7px)}70%{transform:translateX(-4px)}90%{transform:translateX(3px)}}
+.cell{border:none;border-radius:16px;cursor:pointer;color:#fff;font-weight:900;font-family:inherit;
+ background:linear-gradient(160deg,#334155,#1e293b);
+ box-shadow:0 5px 0 rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.22);
+ display:flex;align-items:center;justify-content:center;touch-action:none;position:relative;
+ transition:transform .08s ease,background .15s ease,opacity .2s ease}
+.cell:active{transform:scale(.93)}
+.cell.done{background:linear-gradient(160deg,#34d399,#059669);box-shadow:0 2px 0 rgba(0,0,0,.4);opacity:.34;transform:scale(.96);pointer-events:none}
+.cell.pop{animation:pop .34s ease}
+@keyframes pop{0%{transform:scale(1.22)}100%{transform:scale(.96)}}
+.cell.wrong{background:linear-gradient(160deg,#f87171,#dc2626)!important}
+.cell.hint{animation:hintPulse .7s ease-in-out infinite}
+@keyframes hintPulse{0%,100%{box-shadow:0 5px 0 rgba(0,0,0,.45),0 0 0 0 rgba(255,224,130,0)}50%{box-shadow:0 5px 0 rgba(0,0,0,.45),0 0 0 5px rgba(255,224,130,.75)}}
+#overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(8,6,32,.62);backdrop-filter:blur(3px);border-radius:18px;z-index:4;text-align:center;padding:18px;overflow-y:auto}
+#overlay.hidden{display:none}
+#overlay h1{font-size:clamp(27px,8vw,40px);line-height:1.2;text-shadow:0 4px 18px rgba(0,0,0,.5)}
+#overlay p{font-size:14px;line-height:1.75}
+#sizes{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.sizeBtn{background:rgba(255,255,255,.13);border:2px solid rgba(255,255,255,.28);color:#fff;font-weight:800;font-size:14px;padding:9px 15px;border-radius:999px;cursor:pointer;font-family:inherit}
+.sizeBtn.sel{background:linear-gradient(180deg,#fde68a,#f59e0b);color:#451a03;border-color:#fde68a}
+.btn{background:linear-gradient(180deg,#a78bfa,#7c3aed);border:none;color:#fff;font-weight:900;font-size:18px;padding:14px 38px;border-radius:999px;box-shadow:0 6px 0 #4c1d95,0 12px 24px rgba(0,0,0,.35);cursor:pointer;animation:pulse 1.4s ease-in-out infinite}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #4c1d95}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+#result{font-size:16px;font-weight:700;line-height:1.8}
+#newBest{color:#ffe082;font-weight:900;font-size:18px;animation:pulse .8s ease-in-out infinite}
+#countdown{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-size:110px;font-weight:900;text-shadow:0 8px 34px rgba(0,0,0,.6);z-index:6;pointer-events:none;color:#ffe082}
+#countdown.show{display:flex}
+#countdown span{animation:cdPop .55s ease}
+@keyframes cdPop{0%{transform:scale(1.7);opacity:0}35%{transform:scale(1);opacity:1}100%{transform:scale(.92);opacity:.95}}
+.floater{position:absolute;font-weight:900;pointer-events:none;z-index:7;text-shadow:0 3px 10px rgba(0,0,0,.55);animation:floatUp .85s ease-out forwards;transform:translate(-50%,-50%)}
+@keyframes floatUp{0%{opacity:1;margin-top:0}100%{opacity:0;margin-top:-52px}}
+.spark{position:absolute;border-radius:50%;pointer-events:none;z-index:7;animation:sparkFly .55s ease-out forwards}
+@keyframes sparkFly{0%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.3)}}
+#hint{font-size:12px;opacity:.75;margin-top:9px;text-align:center;padding:0 12px}
+</style>
+</head>
+<body>
+<div id="top"><a href="index.html">← トップ</a><div class="ttl">Zen 数字タップ</div><button id="soundBtn">音 ON</button></div>
+<div id="hud">
+<div><div class="lab">タイム</div><div class="val" id="time">0.00</div></div>
+<div><div class="lab">つぎは</div><div class="val" id="nextVal">1</div></div>
+<div><div class="lab">ミス</div><div class="val" id="miss">0</div></div>
+<div><div class="lab">ベスト</div><div class="val" id="best">-</div></div>
+</div>
+<div id="progressWrap"><div id="progress"></div></div>
+<div id="wrap">
+<div id="board"></div>
+<div id="countdown"></div>
+<div id="overlay">
+<h1>Zen<br>数字タップ</h1>
+<p>1 から順番に、できるだけ速くタップ！<br>まちがえると <b>+2秒</b> のペナルティ<br>5秒迷うと次の数字が光ってヒント<br>盤面サイズを選んでね</p>
+<div id="sizes">
+<button class="sizeBtn" data-size="3">3×3<br><small>かんたん</small></button>
+<button class="sizeBtn sel" data-size="4">4×4<br><small>ふつう</small></button>
+<button class="sizeBtn" data-size="5">5×5<br><small>むずかしい</small></button>
+<button class="sizeBtn" data-size="6">6×6<br><small>げきむず</small></button>
+</div>
+<div id="result"></div><div id="newBest"></div>
+<button class="btn" id="startBtn">スタート</button>
+</div>
+</div>
+<div id="hint">数字は毎回シャッフルされます。自己ベスト更新を目指そう！</div>
+<script>
+(function(){
+"use strict";
+var board=document.getElementById('board'),wrap=document.getElementById('wrap');
+var timeEl=document.getElementById('time'),nextEl=document.getElementById('nextVal'),
+missEl=document.getElementById('miss'),bestEl=document.getElementById('best'),
+progressEl=document.getElementById('progress');
+var overlay=document.getElementById('overlay'),resultEl=document.getElementById('result'),
+newBestEl=document.getElementById('newBest'),startBtn=document.getElementById('startBtn'),
+countdownEl=document.getElementById('countdown');
+
+/* ---- sound ---- */
+var AC=null,soundOn=true;
+function audio(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC;}
+function tone(f,d,type,vol,slide,delay){if(!soundOn)return;var ac=audio();if(!ac)return;var t0=ac.currentTime+(delay||0);
+ var o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t0);
+ if(slide)o.frequency.exponentialRampToValueAtTime(slide,t0+d);
+ g.gain.setValueAtTime(vol||.15,t0);g.gain.exponentialRampToValueAtTime(.001,t0+d);
+ o.connect(g);g.connect(ac.destination);o.start(t0);o.stop(t0+d);}
+var sTap=function(n,total){var f=520+620*(n/total);tone(f,.1,'triangle',.15,f*1.5);},
+sWrong=function(){tone(190,.22,'sawtooth',.14,110);},
+sCount=function(last){tone(last?1175:784,last?.34:.16,'triangle',.16);},
+sClear=function(){[659,784,988,1319,1568].forEach(function(f,i){tone(f,.22,'triangle',.15,null,i*.1);});};
+var soundBtn=document.getElementById('soundBtn');
+soundBtn.addEventListener('click',function(e){e.stopPropagation();soundOn=!soundOn;soundBtn.textContent=soundOn?'音 ON':'音 OFF';if(soundOn)sClear();});
+
+/* best times per size, stored as JSON in mg_best_number-tap */
+var bests={};
+try{bests=JSON.parse(localStorage.getItem('mg_best_number-tap')||'{}')||{};}catch(e){bests={};}
+function fmt(sec){return sec==null?'-':sec.toFixed(2);}
+function showBest(){bestEl.textContent=fmt(bests[size]);}
+
+var size=4,state='ready',next=1,total=16,misses=0,penalty=0,startAt=0,elapsed=0,rafId=0,lastTapAt=0,hintCell=null,streak=0,bestStreak=0;
+var PALETTE=['#38bdf8','#a78bfa','#f472b6','#34d399','#fbbf24','#fb7185','#22d3ee','#a3e635'];
+function buildBoard(preview){
+ total=size*size;next=1;misses=0;penalty=0;elapsed=0;streak=0;bestStreak=0;hintCell=null;
+ var nums=[];for(var i=1;i<=total;i++)nums.push(i);
+ for(var j=nums.length-1;j>0;j--){var k=(Math.random()*(j+1))|0;var tmp=nums[j];nums[j]=nums[k];nums[k]=tmp;}
+ board.innerHTML='';
+ board.style.gridTemplateColumns='repeat('+size+',1fr)';
+ board.style.gridTemplateRows='repeat('+size+',1fr)';
+ board.style.gap=size>=6?'5px':size===5?'6px':'8px';
+ var fontSize=size===3?'44px':size===4?'34px':size===5?'27px':'21px';
+ nums.forEach(function(n){
+  var b=document.createElement('button');
+  b.className='cell';b.textContent=n;b.dataset.num=n;
+  b.style.fontSize=fontSize;
+  if(preview)b.style.opacity='.55';
+  b.addEventListener('pointerdown',function(e){e.preventDefault();tap(b,n);});
+  board.appendChild(b);
+ });
+ timeEl.textContent='0.00';nextEl.textContent='1';missEl.textContent='0';
+ progressEl.style.width='0%';
+ showBest();
+}
+function cellCenter(cell){
+ var r=cell.getBoundingClientRect(),wr=wrap.getBoundingClientRect();
+ return{x:r.left-wr.left+r.width/2,y:r.top-wr.top+r.height/2};
+}
+function floater(x,y,text,color,big){
+ var d=document.createElement('div');d.className='floater';d.textContent=text;
+ d.style.left=x+'px';d.style.top=y+'px';d.style.color=color||'#fff';
+ d.style.fontSize=big?'26px':'18px';
+ wrap.appendChild(d);setTimeout(function(){d.remove();},880);
+}
+function sparks(x,y,color){
+ for(var i=0;i<10;i++){
+  var s=document.createElement('div');s.className='spark';
+  var a=Math.random()*Math.PI*2,d=26+Math.random()*38;
+  s.style.left=x+'px';s.style.top=y+'px';
+  s.style.width=s.style.height=(4+Math.random()*5)+'px';
+  s.style.background=color;
+  s.style.setProperty('--dx',Math.cos(a)*d+'px');
+  s.style.setProperty('--dy',Math.sin(a)*d+'px');
+  wrap.appendChild(s);
+  (function(el){setTimeout(function(){el.remove();},580);})(s);
+ }
+}
+function clearHint(){if(hintCell){hintCell.classList.remove('hint');hintCell=null;}}
+function tap(cell,n){
+ audio();
+ if(state!=='play')return;
+ var c=cellCenter(cell);
+ if(n===next){
+  clearHint();
+  cell.classList.add('done','pop');
+  streak++;bestStreak=Math.max(bestStreak,streak);
+  var color=PALETTE[(n-1)%PALETTE.length];
+  sparks(c.x,c.y,color);
+  if(streak>0&&streak%8===0){floater(c.x,c.y-14,streak+' 連続！','#ffe082',true);tone(1175,.16,'triangle',.14,1568);}
+  sTap(n,total);
+  lastTapAt=performance.now();
+  next++;
+  progressEl.style.width=((next-1)/total*100)+'%';
+  if(next>total){finish();return;}
+  nextEl.textContent=next;
+ }else{
+  misses++;streak=0;penalty+=2;
+  missEl.textContent=misses;
+  cell.classList.add('wrong');
+  setTimeout(function(){cell.classList.remove('wrong');},340);
+  board.classList.remove('shake');void board.offsetWidth;board.classList.add('shake');
+  floater(c.x,c.y-10,'+2秒','#ff8a80',true);
+  if(navigator.vibrate)navigator.vibrate(60);
+  sWrong();
+ }
+}
+function tick(){
+ if(state!=='play')return;
+ elapsed=(performance.now()-startAt)/1000+penalty;
+ timeEl.textContent=elapsed.toFixed(2);
+ if(!hintCell&&performance.now()-lastTapAt>5000){
+  var cells=board.children;
+  for(var i=0;i<cells.length;i++){
+   if(parseInt(cells[i].dataset.num,10)===next){hintCell=cells[i];hintCell.classList.add('hint');break;}
+  }
+ }
+ rafId=requestAnimationFrame(tick);
+}
+function rankFor(sec){
+ /* rough par times per size for S rank */
+ var par={3:4.5,4:10,5:20,6:34}[size];
+ if(sec<=par)return'S';
+ if(sec<=par*1.45)return'A';
+ if(sec<=par*2.1)return'B';
+ if(sec<=par*3)return'C';
+ return'D';
+}
+function finish(){
+ state='over';cancelAnimationFrame(rafId);
+ var final=(performance.now()-startAt)/1000+penalty;
+ timeEl.textContent=final.toFixed(2);
+ nextEl.textContent='✓';
+ progressEl.style.width='100%';
+ sClear();
+ if(navigator.vibrate)navigator.vibrate([40,60,40]);
+ /* confetti-ish sparks across board */
+ var wr=wrap.getBoundingClientRect();
+ for(var i=0;i<6;i++){
+  (function(idx){setTimeout(function(){
+   sparks(wr.width*(.15+Math.random()*.7),wr.height*(.15+Math.random()*.6),PALETTE[idx%PALETTE.length]);
+  },idx*110);})(i);
+ }
+ var prev=bests[size],isNew=(prev==null||final<prev);
+ if(isNew){bests[size]=Math.round(final*100)/100;
+  localStorage.setItem('mg_best_number-tap',JSON.stringify(bests));}
+ showBest();
+ resultEl.innerHTML=size+'×'+size+' クリア！　タイム <b>'+final.toFixed(2)+'秒</b>　ランク <b>'+rankFor(final)+'</b><br>'+
+  'ミス '+misses+'回（ペナルティ +'+penalty+'秒）　最大連続 '+bestStreak+'<br>ベスト '+fmt(bests[size])+'秒';
+ newBestEl.textContent=isNew?'★ ベストタイム更新！ ★':'';
+ startBtn.textContent='もう一度';
+ setTimeout(function(){overlay.classList.remove('hidden');},700);
+}
+function start(){
+ audio();buildBoard(false);
+ overlay.classList.add('hidden');
+ state='count';
+ var seq=['3','2','1','GO!'],i=0;
+ countdownEl.classList.add('show');
+ function step(){
+  if(i>=seq.length){
+   countdownEl.classList.remove('show');countdownEl.innerHTML='';
+   state='play';startAt=performance.now();lastTapAt=startAt;
+   rafId=requestAnimationFrame(tick);
+   return;
+  }
+  countdownEl.innerHTML='<span>'+seq[i]+'</span>';
+  sCount(i===seq.length-1);
+  i++;setTimeout(step,i===seq.length?420:560);
+ }
+ step();
+}
+document.querySelectorAll('.sizeBtn').forEach(function(b){
+ b.addEventListener('click',function(e){
+  e.stopPropagation();
+  document.querySelectorAll('.sizeBtn').forEach(function(x){x.classList.remove('sel');});
+  b.classList.add('sel');
+  size=parseInt(b.dataset.size,10);
+  buildBoard(true);
+  tone(880,.1,'triangle',.12);
+ });
+});
+startBtn.addEventListener('click',function(e){e.stopPropagation();start();});
+document.addEventListener('keydown',function(e){
+ if((e.code==='Space'||e.code==='Enter')&&state!=='play'&&state!=='count'&&!overlay.classList.contains('hidden')){
+  e.preventDefault();start();
+ }
+});
+document.addEventListener('touchmove',function(e){if(e.target.closest&&e.target.closest('#overlay'))return;e.preventDefault();},{passive:false});
+buildBoard(true);
+})();
+</script>
+</body>
+</html>

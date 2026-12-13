@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Zen スライドパズル</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;background:linear-gradient(160deg,#1c1033,#2a1a52,#3a2370);color:#fff;touch-action:manipulation;user-select:none;-webkit-user-select:none;display:flex;flex-direction:column;align-items:center}
+#top{width:100%;max-width:520px;display:flex;justify-content:space-between;align-items:center;padding:10px 14px 6px;z-index:5}
+#top a{color:#dccfff;text-decoration:none;font-size:14px;background:rgba(255,255,255,.12);padding:6px 12px;border-radius:999px}
+#top .ttl{font-weight:800;letter-spacing:.04em;text-shadow:0 2px 10px rgba(0,0,0,.4)}
+#soundBtn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}
+#hud{width:min(100vw,520px);display:flex;justify-content:space-around;padding:2px 10px 8px;text-align:center}
+#hud .lab{font-size:11px;opacity:.75;letter-spacing:.1em}
+#hud .val{font-size:25px;font-weight:900;line-height:1.1;text-shadow:0 3px 10px rgba(0,0,0,.5)}
+#progress{color:#8be9fd}
+#wrap{position:relative;width:min(96vw,460px,calc(100dvh - 285px));min-width:280px}
+#board{position:relative;aspect-ratio:1;border-radius:16px;background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.04));box-shadow:0 18px 44px rgba(0,0,0,.55),inset 0 0 0 2px rgba(255,255,255,.1);touch-action:none;overflow:hidden}
+.tile{position:absolute;left:0;top:0;border:none;border-radius:11px;cursor:pointer;overflow:hidden;padding:0;font-family:inherit;transition:transform .17s ease;box-shadow:0 4px 12px rgba(0,0,0,.45),inset 0 2px 3px rgba(255,255,255,.45),inset 0 -3px 5px rgba(0,0,0,.25);color:#fff}
+.tile .num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;text-shadow:0 2px 6px rgba(0,0,0,.45)}
+.tile .badge{position:absolute;right:4px;bottom:3px;font-size:11px;font-weight:800;background:rgba(0,0,0,.4);border-radius:999px;padding:1px 6px;display:none}
+#board.guide .tile .badge{display:block}
+.tile .pic{position:absolute;display:flex;align-items:center;justify-content:center;line-height:1;pointer-events:none}
+.tile.correct{box-shadow:0 0 0 2.5px rgba(105,240,174,.95),0 0 16px rgba(105,240,174,.65),0 4px 12px rgba(0,0,0,.4)}
+.tile.justCorrect{animation:justC .45s ease}
+@keyframes justC{0%{filter:brightness(1.7)}100%{filter:brightness(1)}}
+.tile.wave{animation:wave .6s ease}
+@keyframes wave{0%,100%{filter:brightness(1)}50%{filter:brightness(1.65)}}
+#preview{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(20,10,45,.88);z-index:6;border-radius:16px}
+#preview.show{display:flex}
+#preview span{line-height:1}
+#msg{min-height:30px;margin-top:9px;font-size:17px;font-weight:900;text-align:center;color:#ffe082;text-shadow:0 2px 10px rgba(0,0,0,.5);padding:0 10px}
+#progBar{width:min(96vw,460px);height:12px;border-radius:999px;background:rgba(255,255,255,.15);overflow:hidden;box-shadow:inset 0 2px 5px rgba(0,0,0,.35)}
+#progFill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#69f0ae,#00c853);transition:width .35s ease}
+#bar{margin-top:10px;display:flex;gap:7px;flex-wrap:wrap;justify-content:center;z-index:5;padding:0 8px}
+#bar button{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:14px;font-weight:700;border-radius:999px;padding:9px 16px;cursor:pointer}
+#bar button.on{background:linear-gradient(180deg,#ffb300,#fb8c00);color:#3e2723;border-color:#ffe082}
+#bar button:active{filter:brightness(1.25)}
+#overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(18,8,42,.68);backdrop-filter:blur(3px);border-radius:16px;z-index:8;text-align:center;padding:18px}
+#overlay.hidden{display:none}
+#overlay h1{font-size:clamp(27px,8vw,40px);line-height:1.2;text-shadow:0 4px 18px rgba(0,0,0,.5)}
+#overlay p{font-size:14px;line-height:1.65}
+.btn{background:linear-gradient(180deg,#b388ff,#7c4dff);border:none;color:#fff;font-weight:900;font-size:18px;padding:14px 38px;border-radius:999px;box-shadow:0 6px 0 #4527a0,0 12px 24px rgba(0,0,0,.35);cursor:pointer;animation:pulse 1.4s ease-in-out infinite}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #4527a0}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+#result{font-size:16px;font-weight:700;line-height:1.8}
+#newBest{color:#ffe082;font-weight:900;font-size:18px;animation:pulse .8s ease-in-out infinite}
+#stars{font-size:32px;letter-spacing:.15em;color:#ffd54f;text-shadow:0 3px 14px rgba(0,0,0,.5)}
+.selRow{display:flex;gap:7px;align-items:center}
+.selRow .cap{font-size:12px;opacity:.8;font-weight:700;width:52px;text-align:right}
+.selRow button{background:rgba(255,255,255,.13);border:2px solid rgba(255,255,255,.3);color:#fff;font-size:13.5px;font-weight:800;border-radius:999px;padding:8px 14px;cursor:pointer}
+.selRow button.sel{background:linear-gradient(180deg,#b388ff,#7c4dff);border-color:#d1c4e9;box-shadow:0 4px 16px rgba(179,136,255,.55)}
+.spark{position:absolute;width:8px;height:8px;border-radius:50%;pointer-events:none;z-index:9;animation:sparkFly .9s ease-out forwards}
+@keyframes sparkFly{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+#hint{font-size:12px;opacity:.75;margin-top:7px;text-align:center;padding:0 12px}
+</style>
+</head>
+<body>
+<div id="top"><a href="index.html">← トップ</a><div class="ttl">Zen スライドパズル</div><button id="soundBtn">音 ON</button></div>
+<div id="hud">
+<div><div class="lab">タイム</div><div class="val" id="time">0:00</div></div>
+<div><div class="lab">手数</div><div class="val" id="moves">0</div></div>
+<div><div class="lab">そろった</div><div class="val" id="progress">0%</div></div>
+<div><div class="lab">ベスト</div><div class="val" id="best">-</div></div>
+</div>
+<div id="wrap">
+<div id="board"></div>
+<div id="preview"><span id="previewEmoji"></span></div>
+<div id="overlay">
+<h1>Zen<br>スライドパズル</h1>
+<p>タイルをスライドして順番に並べよう<br>同じ列のタイルはまとめて動かせるよ<br>緑に光ったら正しい場所！</p>
+<div class="selRow" id="sizeRow"><span class="cap">大きさ</span>
+<button data-size="3">3×3</button>
+<button data-size="4" class="sel">4×4</button>
+<button data-size="5">5×5</button>
+</div>
+<div class="selRow" id="modeRow"><span class="cap">モード</span>
+<button data-mode="number" class="sel">🔢 数字</button>
+<button data-mode="picture">🖼 絵柄</button>
+</div>
+<div id="stars"></div>
+<div id="result"></div><div id="newBest"></div>
+<button class="btn" id="startBtn">スタート</button>
+</div>
+</div>
+<div id="msg"></div>
+<div id="progBar"><div id="progFill"></div></div>
+<div id="bar">
+<button id="guideBtn">🔢 ガイド</button>
+<button id="previewBtn">👀 完成図（長押し）</button>
+<button id="restartBtn">↻ シャッフル</button>
+</div>
+<div id="hint">タイルをタップ／スワイプ ／ 矢印キーでも動かせます</div>
+<script>
+(function(){
+"use strict";
+var boardEl=document.getElementById('board'),overlay=document.getElementById('overlay'),msgEl=document.getElementById('msg');
+var timeEl=document.getElementById('time'),movesEl=document.getElementById('moves'),
+progEl=document.getElementById('progress'),bestEl=document.getElementById('best');
+var resultEl=document.getElementById('result'),newBestEl=document.getElementById('newBest'),
+starsEl=document.getElementById('stars'),startBtn=document.getElementById('startBtn');
+var SCENES=['🦊','🐳','🚀','🌸','🦉','🍓','🏯','🐼','🌻','🦄'];
+var GAP=6;
+var AC=null,soundOn=true;
+function audio(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC;}
+function tone(f,d,type,vol,slide){if(!soundOn)return;var ac=audio();if(!ac)return;var o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,ac.currentTime);if(slide)o.frequency.exponentialRampToValueAtTime(slide,ac.currentTime+d);g.gain.setValueAtTime(vol||.15,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d);}
+var sSlide=function(){tone(340,.07,'triangle',.1,520);},
+sCorrect=function(){[880,1319].forEach(function(f,i){setTimeout(function(){tone(f,.15,'triangle',.14);},i*60);});},
+sMile=function(){[784,988,1175].forEach(function(f,i){setTimeout(function(){tone(f,.16,'triangle',.14);},i*65);});},
+sClear=function(){[523,659,784,1047,1319,1568].forEach(function(f,i){setTimeout(function(){tone(f,.26,'triangle',.16);},i*105);});};
+var soundBtn=document.getElementById('soundBtn');
+soundBtn.addEventListener('click',function(e){e.stopPropagation();soundOn=!soundOn;soundBtn.textContent=soundOn?'音 ON':'音 OFF';if(soundOn)sMile();});
+var bestScore=parseInt(localStorage.getItem('mg_best_slide')||'0',10)||0;
+var n=4,mode='number',scene='🦊';
+var tiles=[],tileEls={},blank=0; // tiles[pos]=タイル番号(1..n*n-1, 0=空き)
+var state='ready',moves=0,startAt=0,elapsed=0,timerId=null,started=false,milestone=0;
+function fmt(sec){var m=Math.floor(sec/60),s=Math.floor(sec%60);return m+':'+(s<10?'0':'')+s;}
+function bestTimeKey(){return 'mg_best_slide_time_'+n;}
+function updateHud(){
+ timeEl.textContent=fmt(elapsed);movesEl.textContent=moves;
+ var total=n*n-1,correct=0;
+ for(var i=0;i<total;i++)if(tiles[i]===i+1)correct++;
+ var pct=total?Math.round(correct/total*100):0;
+ progEl.textContent=pct+'%';
+ document.getElementById('progFill').style.width=pct+'%';
+ var bt=parseFloat(localStorage.getItem(bestTimeKey())||'0');
+ bestEl.textContent=bt?fmt(bt):'-';
+ return pct;
+}
+function buildTiles(){
+ boardEl.innerHTML='';tileEls={};
+ var total=n*n-1;
+ for(var t=1;t<=total;t++){
+  (function(tile){
+   var b=document.createElement('button');
+   b.className='tile';
+   b.setAttribute('aria-label','タイル'+tile);
+   var hue=Math.round((tile-1)/total*300+200)%360;
+   if(mode==='number'){
+    b.style.background='linear-gradient(150deg,hsl('+hue+',75%,62%),hsl('+((hue+40)%360)+',75%,45%))';
+    b.innerHTML='<span class="num">'+tile+'</span>';
+   }else{
+    b.style.background='linear-gradient(150deg,hsl('+hue+',55%,78%),hsl('+((hue+50)%360)+',60%,62%))';
+    b.innerHTML='<span class="pic">'+scene+'</span><span class="badge">'+tile+'</span>';
+   }
+   attachPointer(b,tile);
+   boardEl.appendChild(b);tileEls[tile]=b;
+  })(t);
+ }
+ render(false);
+}
+function render(animate){
+ var W=boardEl.clientWidth||300;
+ var tileSize=(W-(n+1)*GAP)/n;
+ var picSize=n*tileSize+(n-1)*GAP;
+ for(var pos=0;pos<n*n;pos++){
+  var t=tiles[pos];if(!t)continue;
+  var el=tileEls[t];if(!el)continue;
+  var r=Math.floor(pos/n),c=pos%n;
+  el.style.width=tileSize+'px';el.style.height=tileSize+'px';
+  el.style.transition=animate?'transform .17s ease':'none';
+  el.style.transform='translate('+(GAP+c*(tileSize+GAP))+'px,'+(GAP+r*(tileSize+GAP))+'px)';
+  el.classList.toggle('correct',t===pos+1);
+  var num=el.querySelector('.num');
+  if(num)num.style.fontSize=Math.round(tileSize*.46)+'px';
+  var pic=el.querySelector('.pic');
+  if(pic){
+   var cr=Math.floor((t-1)/n),cc=(t-1)%n;
+   pic.style.width=picSize+'px';pic.style.height=picSize+'px';
+   pic.style.left=(-cc*(tileSize+GAP))+'px';
+   pic.style.top=(-cr*(tileSize+GAP))+'px';
+   pic.style.fontSize=Math.round(picSize*.94)+'px';
+  }
+ }
+ updateHud();
+}
+window.addEventListener('resize',function(){render(false);});
+function shuffleTiles(){
+ // 解ける配置のみ：完成形からランダムにスライドして崩す
+ var total=n*n;
+ do{
+  tiles=[];
+  for(var i=1;i<total;i++)tiles.push(i);
+  tiles.push(0);blank=total-1;
+  var steps=n*n*11,prevBlank=-1;
+  for(var s=0;s<steps;s++){
+   var r=Math.floor(blank/n),c=blank%n,opts=[];
+   if(r>0)opts.push(blank-n);
+   if(r<n-1)opts.push(blank+n);
+   if(c>0)opts.push(blank-1);
+   if(c<n-1)opts.push(blank+1);
+   opts=opts.filter(function(o){return o!==prevBlank;});
+   var pick=opts[Math.floor(Math.random()*opts.length)];
+   tiles[blank]=tiles[pick];tiles[pick]=0;
+   prevBlank=blank;blank=pick;
+  }
+  var correct=0;
+  for(var j=0;j<total-1;j++)if(tiles[j]===j+1)correct++;
+ }while(correct>(total-1)*0.3||isSolved());
+}
+function isSolved(){
+ for(var i=0;i<n*n-1;i++)if(tiles[i]!==i+1)return false;
+ return true;
+}
+function slideTo(pos){
+ // posのタイル（同じ行/列）を空きへまとめてスライド
+ if(state!=='play')return false;
+ var br=Math.floor(blank/n),bc=blank%n;
+ var r=Math.floor(pos/n),c=pos%n;
+ if(r!==br&&c!==bc)return false;
+ if(pos===blank)return false;
+ var dist=Math.abs(r-br)+Math.abs(c-bc);
+ var before={};
+ for(var i=0;i<n*n;i++)if(tiles[i])before[tiles[i]]=(tiles[i]===i+1);
+ var step=(r===br)?(c<bc?1:-1):(r<br?n:-n);
+ var cur=blank;
+ while(cur!==pos){
+  var from=cur-step;
+  tiles[cur]=tiles[from];tiles[from]=0;
+  cur=from;
+ }
+ blank=pos;
+ moves+=dist;
+ if(!started){started=true;startAt=performance.now()-elapsed*1000;}
+ var newly=0;
+ for(var j=0;j<n*n;j++){
+  var t=tiles[j];
+  if(t&&t===j+1&&!before[t]){
+   newly++;
+   (function(el){el.classList.add('justCorrect');
+    setTimeout(function(){el.classList.remove('justCorrect');},480);})(tileEls[t]);
+  }
+ }
+ sSlide();
+ if(newly>0)sCorrect();
+ render(true);
+ var pct=updateHud();
+ var mile=pct>=90?90:(pct>=75?75:(pct>=50?50:0));
+ if(mile>milestone){
+  milestone=mile;sMile();
+  msgEl.textContent=mile>=90?'🔥 あと少し！90%そろった':('🎉 '+mile+'%そろった！その調子');
+ }else if(newly>0){
+  msgEl.textContent='✨ 正しい場所に入った！';
+ }
+ if(isSolved())clear();
+ return true;
+}
+function attachPointer(el,tile){
+ var sx=0,sy=0,down=false;
+ el.addEventListener('pointerdown',function(e){
+  e.preventDefault();audio();sx=e.clientX;sy=e.clientY;down=true;
+  try{el.setPointerCapture(e.pointerId);}catch(err){}
+ });
+ el.addEventListener('pointerup',function(e){
+  if(!down)return;down=false;
+  if(state!=='play')return;
+  var pos=tiles.indexOf(tile);
+  var dx=e.clientX-sx,dy=e.clientY-sy;
+  if(Math.hypot(dx,dy)>24){
+   // スワイプ方向の隣が空きなら1枚スライド
+   var r=Math.floor(pos/n),c=pos%n,nr=r,nc=c;
+   if(Math.abs(dx)>Math.abs(dy))nc+=dx>0?1:-1;else nr+=dy>0?1:-1;
+   if(nr>=0&&nr<n&&nc>=0&&nc<n&&nr*n+nc===blank)slideTo(pos);
+   else if(!slideTo(pos))tone(220,.1,'sine',.07,160);
+  }else{
+   if(!slideTo(pos))tone(220,.1,'sine',.07,160);
+  }
+ });
+ el.addEventListener('pointercancel',function(){down=false;});
+}
+function sparks(){
+ var wrap=document.getElementById('wrap');
+ var cols=['#ffe082','#b388ff','#69f0ae','#8be9fd','#ff8a80'];
+ for(var i=0;i<44;i++){
+  var s=document.createElement('span');s.className='spark';
+  s.style.left=(8+Math.random()*84)+'%';s.style.top=(8+Math.random()*74)+'%';
+  s.style.background=cols[i%cols.length];
+  var a=Math.random()*Math.PI*2,d=40+Math.random()*85;
+  s.style.setProperty('--dx',Math.cos(a)*d+'px');
+  s.style.setProperty('--dy',Math.sin(a)*d+'px');
+  wrap.appendChild(s);
+  (function(sp){setTimeout(function(){sp.remove();},950);})(s);
+ }
+}
+function clear(){
+ state='clear';sClear();sparks();
+ elapsed=started?(performance.now()-startAt)/1000:0;
+ var base=n*n*120;
+ var score=Math.max(100,Math.round(base-elapsed*4-moves*3));
+ var par={3:55,4:130,5:260}[n];
+ var stars=moves<=par?3:(moves<=par*1.8?2:1);
+ starsEl.textContent='★★★'.slice(0,stars)+'☆☆☆'.slice(0,3-stars);
+ var isNew=score>bestScore;
+ if(isNew){bestScore=score;localStorage.setItem('mg_best_slide',String(bestScore));}
+ var bt=parseFloat(localStorage.getItem(bestTimeKey())||'0');
+ var isBestTime=!bt||elapsed<bt;
+ if(isBestTime)localStorage.setItem(bestTimeKey(),String(Math.round(elapsed)));
+ var bmKey='mg_best_slide_moves_'+n;
+ var bm=parseInt(localStorage.getItem(bmKey)||'0',10);
+ if(!bm||moves<bm)localStorage.setItem(bmKey,String(moves));
+ resultEl.innerHTML='🎉 完成！ スコア '+score+'<br>'+n+'×'+n+'（'+(mode==='picture'?'絵柄':'数字')+'）／ タイム '+fmt(elapsed)+' ／ '+moves+'手'+(isBestTime?'<br>⏱ ベストタイム更新！':'');
+ newBestEl.textContent=isNew?'★ ハイスコア更新！ ★':'';
+ startBtn.textContent='もう一度';
+ msgEl.textContent='完成おめでとう！🎉';
+ // ウェーブ演出
+ for(var t=1;t<n*n;t++){
+  (function(tile){
+   setTimeout(function(){
+    if(tileEls[tile]){tileEls[tile].classList.add('wave');
+     setTimeout(function(){tileEls[tile].classList.remove('wave');},650);}
+   },tile*45);
+  })(t);
+ }
+ render(true);
+ setTimeout(function(){if(state==='clear')overlay.classList.remove('hidden');},1250);
+}
+function start(){
+ audio();
+ scene=SCENES[Math.floor(Math.random()*SCENES.length)];
+ shuffleTiles();
+ moves=0;elapsed=0;started=false;milestone=0;
+ state='play';overlay.classList.add('hidden');
+ msgEl.textContent=mode==='picture'?('絵柄を完成させよう '+scene):'1から順に並べよう！';
+ buildTiles();
+ if(timerId)clearInterval(timerId);
+ timerId=setInterval(function(){
+  if(state==='play'&&started){elapsed=(performance.now()-startAt)/1000;timeEl.textContent=fmt(elapsed);}
+ },250);
+ render(false);
+}
+document.querySelectorAll('#sizeRow button').forEach(function(b){
+ b.addEventListener('click',function(){
+  document.querySelectorAll('#sizeRow button').forEach(function(x){x.classList.remove('sel');});
+  b.classList.add('sel');n=parseInt(b.getAttribute('data-size'),10);tone(700,.08,'triangle',.1);
+  if(state!=='play'){shuffleTiles();buildTiles();}
+ });
+});
+document.querySelectorAll('#modeRow button').forEach(function(b){
+ b.addEventListener('click',function(){
+  document.querySelectorAll('#modeRow button').forEach(function(x){x.classList.remove('sel');});
+  b.classList.add('sel');mode=b.getAttribute('data-mode');tone(700,.08,'triangle',.1);
+  if(state!=='play')buildTiles();
+ });
+});
+var guideBtn=document.getElementById('guideBtn');
+guideBtn.addEventListener('click',function(){
+ var on=boardEl.classList.toggle('guide');
+ guideBtn.classList.toggle('on',on);
+ msgEl.textContent=on?'ガイド表示中：右下が正しい番号':'';
+ tone(on?900:600,.08,'triangle',.1);
+});
+var previewEl=document.getElementById('preview'),previewEmoji=document.getElementById('previewEmoji');
+var previewBtn=document.getElementById('previewBtn');
+function showPreview(){
+ if(mode==='picture'){
+  previewEmoji.textContent=scene;
+  previewEmoji.style.fontSize=Math.round(boardEl.clientWidth*.86)+'px';
+ }else{
+  previewEmoji.textContent='🔢';
+  previewEmoji.style.fontSize=Math.round(boardEl.clientWidth*.5)+'px';
+ }
+ previewEl.classList.add('show');
+}
+function hidePreview(){previewEl.classList.remove('show');}
+previewBtn.addEventListener('pointerdown',function(e){e.preventDefault();showPreview();});
+previewBtn.addEventListener('pointerup',hidePreview);
+previewBtn.addEventListener('pointerleave',hidePreview);
+previewBtn.addEventListener('pointercancel',hidePreview);
+document.getElementById('restartBtn').addEventListener('click',function(){start();});
+startBtn.addEventListener('click',function(e){e.stopPropagation();start();});
+document.addEventListener('keydown',function(e){
+ if(state!=='play')return;
+ var br=Math.floor(blank/n),bc=blank%n,pos=-1;
+ // 矢印方向へタイルを動かす（空きは逆方向へ）
+ if(e.key==='ArrowLeft'&&bc<n-1)pos=blank+1;
+ else if(e.key==='ArrowRight'&&bc>0)pos=blank-1;
+ else if(e.key==='ArrowUp'&&br<n-1)pos=blank+n;
+ else if(e.key==='ArrowDown'&&br>0)pos=blank-n;
+ if(pos>=0){e.preventDefault();audio();slideTo(pos);}
+});
+shuffleTiles();buildTiles();updateHud();
+})();
+</script>
+</body>
+</html>

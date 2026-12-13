@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Zen カラーマッチ</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;background:linear-gradient(160deg,#111827,#1f1235 55%,#2b0f2e);color:#fff;touch-action:none;user-select:none;-webkit-user-select:none;display:flex;flex-direction:column;align-items:center}
+#top{width:100%;max-width:520px;display:flex;justify-content:space-between;align-items:center;padding:10px 14px 6px;z-index:5}
+#top a{color:#fbcfe8;text-decoration:none;font-size:14px;background:rgba(255,255,255,.12);padding:6px 12px;border-radius:999px}
+#top .ttl{font-weight:800;letter-spacing:.04em;text-shadow:0 2px 10px rgba(0,0,0,.4)}
+#soundBtn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}
+#hud{width:min(100vw,520px);display:flex;justify-content:space-around;padding:2px 10px 6px;text-align:center}
+#hud .lab{font-size:11px;opacity:.75;letter-spacing:.1em}
+#hud .val{font-size:26px;font-weight:900;line-height:1.1;text-shadow:0 3px 10px rgba(0,0,0,.5);font-variant-numeric:tabular-nums}
+#combo{color:#ffe082}#time.low{color:#ff8a80;animation:blink .5s steps(2) infinite}
+@keyframes blink{50%{opacity:.45}}
+#barWrap{width:min(96vw,480px);height:12px;background:rgba(255,255,255,.14);border-radius:999px;overflow:hidden;margin-bottom:10px}
+#bar{height:100%;width:100%;border-radius:999px;background:linear-gradient(90deg,#f472b6,#fbbf24,#34d399);transition:width .1s linear}
+#wrap{position:relative;width:min(96vw,480px)}
+#card{position:relative;height:min(52dvh,400px);min-height:280px;border-radius:22px;background:linear-gradient(155deg,rgba(255,255,255,.13),rgba(255,255,255,.04));box-shadow:0 18px 44px rgba(0,0,0,.55),inset 0 0 0 2px rgba(255,255,255,.10);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;overflow:hidden;transition:background .18s ease}
+#card.good{background:linear-gradient(155deg,rgba(52,211,153,.42),rgba(5,150,105,.20))}
+#card.bad{background:linear-gradient(155deg,rgba(248,113,113,.46),rgba(185,28,28,.22));animation:shake .32s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}45%{transform:translateX(8px)}70%{transform:translateX(-5px)}90%{transform:translateX(3px)}}
+#question{font-size:15px;font-weight:800;letter-spacing:.14em;opacity:.9}
+#word{font-size:clamp(74px,24vw,124px);font-weight:900;line-height:1.05;letter-spacing:.04em;text-shadow:0 6px 26px rgba(0,0,0,.55);transition:transform .12s ease}
+#word.pop{animation:wordPop .22s ease}
+@keyframes wordPop{0%{transform:scale(.72) rotate(-2deg);opacity:.4}100%{transform:scale(1) rotate(0);opacity:1}}
+#sub{font-size:13px;opacity:.82;min-height:20px;font-weight:700}
+#judge{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:150px;font-weight:900;pointer-events:none;opacity:0;z-index:3;text-shadow:0 8px 34px rgba(0,0,0,.5)}
+#judge.show{animation:judgePop .42s ease-out}
+@keyframes judgePop{0%{opacity:0;transform:scale(1.7)}30%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.94)}}
+#buttons{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:min(96vw,480px);margin-top:16px}
+.judgeBtn{border:none;border-radius:20px;color:#fff;font-family:inherit;cursor:pointer;padding:16px 8px 13px;touch-action:none;transition:transform .07s ease}
+.judgeBtn .mark{display:block;font-size:44px;font-weight:900;line-height:1}
+.judgeBtn .cap{display:block;font-size:14px;font-weight:800;margin-top:5px;letter-spacing:.1em}
+#yesBtn{background:linear-gradient(180deg,#34d399,#059669);box-shadow:0 7px 0 #065f46,0 14px 28px rgba(0,0,0,.4)}
+#noBtn{background:linear-gradient(180deg,#fb7185,#e11d48);box-shadow:0 7px 0 #881337,0 14px 28px rgba(0,0,0,.4)}
+.judgeBtn:active{transform:translateY(5px)}
+#yesBtn:active{box-shadow:0 2px 0 #065f46}#noBtn:active{box-shadow:0 2px 0 #881337}
+#overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(10,6,26,.62);backdrop-filter:blur(3px);border-radius:22px;z-index:4;text-align:center;padding:18px;overflow-y:auto}
+#overlay.hidden{display:none}
+#overlay h1{font-size:clamp(27px,8vw,40px);line-height:1.2;text-shadow:0 4px 18px rgba(0,0,0,.5)}
+#overlay p{font-size:14px;line-height:1.75}
+.example{font-size:30px;font-weight:900}
+.btn{background:linear-gradient(180deg,#f9a8d4,#db2777);border:none;color:#fff;font-weight:900;font-size:18px;padding:14px 38px;border-radius:999px;box-shadow:0 6px 0 #831843,0 12px 24px rgba(0,0,0,.35);cursor:pointer;animation:pulse 1.4s ease-in-out infinite}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #831843}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+#result{font-size:16px;font-weight:700;line-height:1.8}
+#newBest{color:#ffe082;font-weight:900;font-size:18px;animation:pulse .8s ease-in-out infinite}
+.floater{position:absolute;font-weight:900;pointer-events:none;z-index:6;text-shadow:0 3px 10px rgba(0,0,0,.55);animation:floatUp .9s ease-out forwards;transform:translate(-50%,-50%);white-space:nowrap}
+@keyframes floatUp{0%{opacity:1;margin-top:0}100%{opacity:0;margin-top:-56px}}
+.spark{position:absolute;border-radius:50%;pointer-events:none;z-index:6;animation:sparkFly .55s ease-out forwards}
+@keyframes sparkFly{0%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.3)}}
+#hint{font-size:12px;opacity:.75;margin-top:10px}
+</style>
+</head>
+<body>
+<div id="top"><a href="index.html">← トップ</a><div class="ttl">Zen カラーマッチ</div><button id="soundBtn">音 ON</button></div>
+<div id="hud">
+<div><div class="lab">スコア</div><div class="val" id="score">0</div></div>
+<div><div class="lab">のこり</div><div class="val" id="time">30.0</div></div>
+<div><div class="lab">コンボ</div><div class="val" id="combo">-</div></div>
+<div><div class="lab">レベル</div><div class="val" id="level">1</div></div>
+<div><div class="lab">ベスト</div><div class="val" id="best">0</div></div>
+</div>
+<div id="barWrap"><div id="bar"></div></div>
+<div id="wrap">
+<div id="card">
+<div id="question">文字の意味と、色は一致してる？</div>
+<div id="word">あか</div>
+<div id="sub">意味ではなく「色」も見てね</div>
+<div id="judge"></div>
+</div>
+<div id="overlay">
+<h1>Zen<br>カラーマッチ</h1>
+<p><span class="example" style="color:#38bdf8">あか</span> ← 文字は「あか」でも色は青！<br>
+意味と色が一致したら <b>○</b>、ちがったら <b>×</b><br>
+正解で残り時間が少し回復、速いほど高得点<br>
+まちがえると <b>-2秒</b>。制限時間30秒！</p>
+<div id="result"></div><div id="newBest"></div>
+<button class="btn" id="startBtn">スタート</button>
+</div>
+</div>
+<div id="buttons">
+<button class="judgeBtn" id="yesBtn"><span class="mark">○</span><span class="cap">一致してる</span></button>
+<button class="judgeBtn" id="noBtn"><span class="mark">×</span><span class="cap">ちがう</span></button>
+</div>
+<div id="hint">キーボード： ○ = → / O　× = ← / X</div>
+<script>
+(function(){
+"use strict";
+var card=document.getElementById('card'),wordEl=document.getElementById('word'),
+subEl=document.getElementById('sub'),judgeEl=document.getElementById('judge'),wrap=document.getElementById('wrap');
+var scoreEl=document.getElementById('score'),timeEl=document.getElementById('time'),
+comboEl=document.getElementById('combo'),levelEl=document.getElementById('level'),
+bestEl=document.getElementById('best'),barEl=document.getElementById('bar');
+var overlay=document.getElementById('overlay'),resultEl=document.getElementById('result'),
+newBestEl=document.getElementById('newBest'),startBtn=document.getElementById('startBtn');
+
+/* ---- sound ---- */
+var AC=null,soundOn=true;
+function audio(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC;}
+function tone(f,d,type,vol,slide,delay){if(!soundOn)return;var ac=audio();if(!ac)return;var t0=ac.currentTime+(delay||0);
+ var o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t0);
+ if(slide)o.frequency.exponentialRampToValueAtTime(slide,t0+d);
+ g.gain.setValueAtTime(vol||.15,t0);g.gain.exponentialRampToValueAtTime(.001,t0+d);
+ o.connect(g);g.connect(ac.destination);o.start(t0);o.stop(t0+d);}
+var sGood=function(c){var f=740+Math.min(c,16)*36;tone(f,.11,'triangle',.16,f*1.45);},
+sBad=function(){tone(196,.26,'sawtooth',.15,98);},
+sLevel=function(){tone(880,.13,'triangle',.13);tone(1319,.18,'triangle',.13,null,.1);},
+sEnd=function(){[784,659,523,784].forEach(function(f,i){tone(f,.22,'triangle',.15,null,i*.16);});};
+var soundBtn=document.getElementById('soundBtn');
+soundBtn.addEventListener('click',function(e){e.stopPropagation();soundOn=!soundOn;soundBtn.textContent=soundOn?'音 ON':'音 OFF';if(soundOn)sLevel();});
+
+var best=parseInt(localStorage.getItem('mg_best_color-match')||'0',10)||0;
+bestEl.textContent=best;
+
+/* colors: name, ink. similar pairs get mixed in at higher levels */
+var COLORS=[
+ {name:'あか',ink:'#f87171'},
+ {name:'あお',ink:'#38bdf8'},
+ {name:'みどり',ink:'#4ade80'},
+ {name:'きいろ',ink:'#fde047'},
+ {name:'むらさき',ink:'#c084fc'},
+ {name:'ピンク',ink:'#f9a8d4'},
+ {name:'オレンジ',ink:'#fb923c'},
+ {name:'しろ',ink:'#f8fafc'}
+];
+var state='ready',score,combo,maxCombo,correct,wrong,timeLeft,level,wordIdx,inkIdx,isMatch,shownAt,rafId=0,lastTs=0,totalTime=0,reactionSum=0;
+function poolSize(){return level>=4?COLORS.length:level>=2?6:5;}
+function reset(){
+ score=0;combo=0;maxCombo=0;correct=0;wrong=0;timeLeft=30;level=1;totalTime=0;reactionSum=0;
+ syncHud();
+}
+function syncHud(){
+ scoreEl.textContent=score;
+ timeEl.textContent=Math.max(timeLeft,0).toFixed(1);
+ timeEl.className='val'+(timeLeft<=6&&state==='play'?' low':'');
+ comboEl.textContent=combo>=2?('x'+combo):'-';
+ levelEl.textContent=level;
+ barEl.style.width=Math.min(Math.max(timeLeft/30*100,0),100)+'%';
+}
+reset();
+function floater(text,color,big){
+ var r=card.getBoundingClientRect();
+ var d=document.createElement('div');d.className='floater';d.textContent=text;
+ d.style.left=(r.width/2+(Math.random()*70-35))+'px';
+ d.style.top=(r.height*0.30)+'px';
+ d.style.color=color;d.style.fontSize=big?'27px':'19px';
+ card.appendChild(d);setTimeout(function(){d.remove();},920);
+}
+function sparks(color){
+ var r=card.getBoundingClientRect(),x=r.width/2,y=r.height/2;
+ for(var i=0;i<14;i++){
+  var s=document.createElement('div');s.className='spark';
+  var a=Math.random()*Math.PI*2,d=44+Math.random()*76;
+  s.style.left=x+'px';s.style.top=y+'px';
+  s.style.width=s.style.height=(4+Math.random()*6)+'px';
+  s.style.background=color;
+  s.style.setProperty('--dx',Math.cos(a)*d+'px');
+  s.style.setProperty('--dy',Math.sin(a)*d+'px');
+  card.appendChild(s);
+  (function(el){setTimeout(function(){el.remove();},580);})(s);
+ }
+}
+function nextQuestion(keepSub){
+ var n=poolSize();
+ wordIdx=(Math.random()*n)|0;
+ isMatch=Math.random()<0.5;
+ if(isMatch){inkIdx=wordIdx;}
+ else{
+  do{inkIdx=(Math.random()*n)|0;}while(inkIdx===wordIdx);
+ }
+ wordEl.textContent=COLORS[wordIdx].name;
+ wordEl.style.color=COLORS[inkIdx].ink;
+ wordEl.classList.remove('pop');void wordEl.offsetWidth;wordEl.classList.add('pop');
+ /* at higher levels the word drifts/tilts a little for distraction */
+ if(level>=5){
+  wordEl.style.transform='rotate('+((Math.random()*10-5).toFixed(1))+'deg) translateX('+((Math.random()*36-18)|0)+'px)';
+ }else wordEl.style.transform='';
+ if(!keepSub)subEl.textContent=level>=3?'まどわされないで！':'意味ではなく「色」も見てね';
+ shownAt=performance.now();
+}
+function start(){
+ reset();state='play';overlay.classList.add('hidden');audio();
+ card.classList.remove('good','bad');
+ nextQuestion();lastTs=performance.now();
+ cancelAnimationFrame(rafId);rafId=requestAnimationFrame(tick);
+ tone(659,.12,'triangle',.14);tone(988,.16,'triangle',.14,null,.1);
+}
+function gameOver(){
+ if(state!=='play')return;state='over';cancelAnimationFrame(rafId);sEnd();
+ timeLeft=Math.max(timeLeft,0);syncHud();
+ var isNew=score>best;
+ if(isNew){best=score;localStorage.setItem('mg_best_color-match',String(best));}
+ bestEl.textContent=best;
+ var total=correct+wrong,acc=total?Math.round(correct/total*100):0;
+ var avg=correct?(reactionSum/correct/1000).toFixed(2):'-';
+ var rank=score>=2600?'S':score>=1900?'A':score>=1250?'B':score>=650?'C':'D';
+ resultEl.innerHTML='スコア '+score+'　ランク <b>'+rank+'</b><br>正解 '+correct+' / '+total+'（'+acc+'%）　最大コンボ x'+maxCombo+'<br>平均反応 '+avg+'秒　ベスト '+best;
+ newBestEl.textContent=isNew?'★ ハイスコア更新！ ★':'';
+ startBtn.textContent='もう一度';
+ setTimeout(function(){overlay.classList.remove('hidden');},420);
+}
+function answer(saidMatch){
+ audio();
+ if(state!=='play')return;
+ var reaction=performance.now()-shownAt;
+ var ok=(saidMatch===isMatch);
+ judgeEl.textContent=ok?'○':'×';
+ judgeEl.style.color=ok?'#6ee7b7':'#fca5a5';
+ judgeEl.classList.remove('show');void judgeEl.offsetWidth;judgeEl.classList.add('show');
+ if(ok){
+  correct++;combo++;maxCombo=Math.max(maxCombo,combo);reactionSum+=reaction;
+  /* speed bonus: 100 base + up to 120 for instant answers + combo */
+  var speedBonus=Math.max(0,Math.round(120-reaction*0.14));
+  var pts=100+speedBonus+Math.min(combo-1,20)*8;
+  score+=pts;
+  var gain=level>=6?0.34:level>=3?0.44:0.55;
+  timeLeft=Math.min(timeLeft+gain,30);
+  floater('+'+pts+(reaction<520?' ⚡爆速！':''),'#a7f3d0',reaction<520);
+  if(combo>0&&combo%10===0)floater(combo+' コンボ！','#ffe082',true);
+  sparks(COLORS[inkIdx].ink);
+  card.classList.remove('bad');card.classList.add('good');
+  setTimeout(function(){card.classList.remove('good');},170);
+  sGood(combo);
+  /* level up every 10 correct */
+  var newLevel=Math.min(1+Math.floor(correct/10),8);
+  if(newLevel>level){
+   level=newLevel;
+   floater('レベル '+level+'！','#7dd3fc',true);sLevel();
+   subEl.textContent=level>=4?'色の種類が増えた！':level>=2?'色の種類が増えた！':'';
+  }
+ }else{
+  wrong++;combo=0;timeLeft-=2;
+  floater('-2秒','#fca5a5',true);
+  subEl.textContent='正解は '+(isMatch?'○ 一致':'× ちがう')+'（文字「'+COLORS[wordIdx].name+'」/ 色「'+COLORS[inkIdx].name+'」）';
+  card.classList.remove('good','bad');void card.offsetWidth;card.classList.add('bad');
+  setTimeout(function(){card.classList.remove('bad');},360);
+  if(navigator.vibrate)navigator.vibrate(70);
+  sBad();
+  if(timeLeft<=0){syncHud();gameOver();return;}
+ }
+ syncHud();
+ nextQuestion(!ok||subEl.textContent.indexOf('増えた')>=0);
+}
+function tick(ts){
+ if(state!=='play')return;
+ var dt=Math.min(ts-lastTs,100)/1000;lastTs=ts;
+ timeLeft-=dt;totalTime+=dt;
+ if(timeLeft<=0){timeLeft=0;syncHud();gameOver();return;}
+ syncHud();
+ rafId=requestAnimationFrame(tick);
+}
+document.getElementById('yesBtn').addEventListener('pointerdown',function(e){e.preventDefault();answer(true);});
+document.getElementById('noBtn').addEventListener('pointerdown',function(e){e.preventDefault();answer(false);});
+startBtn.addEventListener('click',function(e){e.stopPropagation();start();});
+document.addEventListener('keydown',function(e){
+ if(e.repeat)return;
+ if(e.code==='ArrowRight'||e.code==='KeyO'){e.preventDefault();answer(true);}
+ else if(e.code==='ArrowLeft'||e.code==='KeyX'){e.preventDefault();answer(false);}
+ else if(e.code==='Space'||e.code==='Enter'){
+  e.preventDefault();
+  if(state!=='play'&&!overlay.classList.contains('hidden'))start();
+ }
+});
+document.addEventListener('touchmove',function(e){if(e.target.closest&&e.target.closest('#overlay'))return;e.preventDefault();},{passive:false});
+/* preview word behind overlay */
+wordIdx=0;inkIdx=1;isMatch=false;
+wordEl.textContent=COLORS[0].name;wordEl.style.color=COLORS[1].ink;
+})();
+</script>
+</body>
+</html>

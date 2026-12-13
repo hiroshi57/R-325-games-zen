@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Zen 数独</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;background:linear-gradient(160deg,#0a1a2f,#10294a,#173a5e);color:#fff;touch-action:manipulation;user-select:none;-webkit-user-select:none;display:flex;flex-direction:column;align-items:center}
+#top{width:100%;max-width:520px;display:flex;justify-content:space-between;align-items:center;padding:10px 14px 6px;z-index:5}
+#top a{color:#bbdefb;text-decoration:none;font-size:14px;background:rgba(255,255,255,.12);padding:6px 12px;border-radius:999px}
+#top .ttl{font-weight:800;letter-spacing:.04em;text-shadow:0 2px 10px rgba(0,0,0,.4)}
+#soundBtn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}
+#hud{width:min(100vw,520px);display:flex;justify-content:space-around;padding:2px 10px 8px;text-align:center}
+#hud .lab{font-size:11px;opacity:.75;letter-spacing:.1em}
+#hud .val{font-size:24px;font-weight:900;line-height:1.1;text-shadow:0 3px 10px rgba(0,0,0,.5)}
+#mistakes{color:#ff8a80}#streak{color:#ffe082}
+#wrap{position:relative;width:min(96vw,460px,calc(100dvh - 300px));min-width:280px}
+#board{display:grid;grid-template-columns:repeat(9,1fr);aspect-ratio:1;background:#e3f2fd;border:3px solid #90caf9;border-radius:14px;overflow:hidden;box-shadow:0 18px 44px rgba(0,0,0,.55)}
+.cell{position:relative;display:flex;align-items:center;justify-content:center;background:#f5faff;color:#0d2137;font-size:clamp(17px,5.6vw,27px);font-weight:800;cursor:pointer;border-right:1px solid #c3d9ee;border-bottom:1px solid #c3d9ee;padding:0;font-family:inherit}
+.cell:nth-child(3n){border-right:2.5px solid #7fb2dd}
+.cell:nth-child(9n){border-right:none}
+.cell.rowB{border-bottom:2.5px solid #7fb2dd}
+.cell.lastRow{border-bottom:none}
+.cell.given{color:#102a43;background:#e3f0fb}
+.cell.user{color:#1565c0}
+.cell.hinted{color:#2e7d32}
+.cell.peer{background:#d9ecfc}
+.cell.same{background:#bbdefb;box-shadow:inset 0 0 0 2px #64b5f6}
+.cell.sel{background:#fff3c4!important;box-shadow:inset 0 0 0 3px #ffb300;z-index:1}
+.cell.error{color:#d32f2f!important;background:#ffebee}
+.cell.flash{animation:flash .7s ease}
+@keyframes flash{0%{background:#c8f7c5}100%{background:#f5faff}}
+.cell.shake{animation:shake .35s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.notes{position:absolute;inset:1px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);pointer-events:none}
+.notes span{display:flex;align-items:center;justify-content:center;font-size:clamp(8px,2.4vw,11px);font-weight:700;color:#5b7a99;line-height:1}
+#msg{min-height:28px;margin-top:8px;font-size:17px;font-weight:900;text-align:center;color:#ffe082;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+#pad{width:min(96vw,460px);display:grid;grid-template-columns:repeat(9,1fr);gap:5px;margin-top:2px}
+#pad button{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.3);color:#fff;font-size:22px;font-weight:900;border-radius:11px;padding:9px 0 13px;cursor:pointer;font-family:inherit}
+#pad button:active{background:rgba(100,181,246,.55)}
+#pad button.done{opacity:.28}
+#pad button .rem{position:absolute;left:0;right:0;bottom:2px;font-size:9px;font-weight:700;opacity:.75}
+#bar{margin-top:9px;display:flex;gap:7px;flex-wrap:wrap;justify-content:center;z-index:5;padding:0 8px}
+#bar button{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:14px;font-weight:700;border-radius:999px;padding:9px 15px;cursor:pointer}
+#bar button.on{background:linear-gradient(180deg,#ffb300,#fb8c00);color:#3e2723;border-color:#ffe082}
+#bar button:active{filter:brightness(1.25)}
+#overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;background:rgba(5,20,40,.66);backdrop-filter:blur(3px);border-radius:14px;z-index:8;text-align:center;padding:20px}
+#overlay.hidden{display:none}
+#overlay h1{font-size:clamp(27px,8vw,40px);line-height:1.2;text-shadow:0 4px 18px rgba(0,0,0,.5)}
+#overlay p{font-size:14px;line-height:1.7}
+.btn{background:linear-gradient(180deg,#64b5f6,#1e88e5);border:none;color:#fff;font-weight:900;font-size:18px;padding:14px 38px;border-radius:999px;box-shadow:0 6px 0 #0d47a1,0 12px 24px rgba(0,0,0,.35);cursor:pointer;animation:pulse 1.4s ease-in-out infinite}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #0d47a1}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+#result{font-size:16px;font-weight:700;line-height:1.8}
+#newBest{color:#ffe082;font-weight:900;font-size:18px;animation:pulse .8s ease-in-out infinite}
+.diffRow{display:flex;gap:8px}
+.diffRow button{background:rgba(255,255,255,.13);border:2px solid rgba(255,255,255,.3);color:#fff;font-size:14px;font-weight:800;border-radius:999px;padding:9px 16px;cursor:pointer}
+.diffRow button.sel{background:linear-gradient(180deg,#64b5f6,#1e88e5);border-color:#bbdefb;box-shadow:0 4px 16px rgba(100,181,246,.55)}
+.spark{position:absolute;width:8px;height:8px;border-radius:50%;pointer-events:none;z-index:9;animation:sparkFly .9s ease-out forwards}
+@keyframes sparkFly{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+#hint{font-size:12px;opacity:.75;margin-top:7px;text-align:center;padding:0 12px}
+</style>
+</head>
+<body>
+<div id="top"><a href="index.html">← トップ</a><div class="ttl">Zen 数独</div><button id="soundBtn">音 ON</button></div>
+<div id="hud">
+<div><div class="lab">スコア</div><div class="val" id="score">0</div></div>
+<div><div class="lab">タイム</div><div class="val" id="time">0:00</div></div>
+<div><div class="lab">ミス</div><div class="val" id="mistakes">0/3</div></div>
+<div><div class="lab">連続正解</div><div class="val" id="streak">-</div></div>
+<div><div class="lab">ベスト</div><div class="val" id="best">0</div></div>
+</div>
+<div id="wrap">
+<div id="board"></div>
+<div id="overlay">
+<h1>Zen 数独</h1>
+<p>タテ・ヨコ・3×3ブロックに<br>1〜9を重ならないよう入れよう<br>ミス3回で終了。メモとヒントも使えるよ</p>
+<div class="diffRow" id="diffRow">
+<button data-diff="easy">かんたん</button>
+<button data-diff="normal" class="sel">ふつう</button>
+<button data-diff="hard">むずかしい</button>
+</div>
+<div id="result"></div><div id="newBest"></div>
+<button class="btn" id="startBtn">スタート</button>
+</div>
+</div>
+<div id="msg"></div>
+<div id="pad"></div>
+<div id="bar">
+<button id="memoBtn">✏️ メモ OFF</button>
+<button id="eraseBtn">⌫ 消す</button>
+<button id="hintBtn">💡 ヒント（残り3）</button>
+<button id="restartBtn">↻ 新しい問題</button>
+</div>
+<div id="hint">マスを選んで数字をタップ ／ 同じ数字が光ります</div>
+<script>
+(function(){
+"use strict";
+var boardEl=document.getElementById('board'),overlay=document.getElementById('overlay'),padEl=document.getElementById('pad');
+var scoreEl=document.getElementById('score'),timeEl=document.getElementById('time'),mistEl=document.getElementById('mistakes'),
+streakEl=document.getElementById('streak'),bestEl=document.getElementById('best'),msgEl=document.getElementById('msg');
+var resultEl=document.getElementById('result'),newBestEl=document.getElementById('newBest'),startBtn=document.getElementById('startBtn');
+var memoBtn=document.getElementById('memoBtn'),hintBtn=document.getElementById('hintBtn');
+var DIFFS={easy:{empty:38,label:'かんたん',base:1000},normal:{empty:48,label:'ふつう',base:2000},hard:{empty:56,label:'むずかしい',base:3500}};
+var AC=null,soundOn=true;
+function audio(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC;}
+function tone(f,d,type,vol,slide){if(!soundOn)return;var ac=audio();if(!ac)return;var o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,ac.currentTime);if(slide)o.frequency.exponentialRampToValueAtTime(slide,ac.currentTime+d);g.gain.setValueAtTime(vol||.15,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d);}
+var sTap=function(){tone(520,.06,'triangle',.08);},
+sGood=function(s){tone(740+Math.min(s,10)*40,.14,'triangle',.14,1050+Math.min(s,10)*40);},
+sBad=function(){tone(200,.28,'sawtooth',.13,110);},
+sUnit=function(){[880,1175,1568].forEach(function(f,i){setTimeout(function(){tone(f,.18,'triangle',.15);},i*70);});},
+sClear=function(){[523,659,784,1047,1319,1568].forEach(function(f,i){setTimeout(function(){tone(f,.26,'triangle',.16);},i*110);});},
+sOver=function(){tone(220,.6,'sawtooth',.15,55);};
+var soundBtn=document.getElementById('soundBtn');
+soundBtn.addEventListener('click',function(e){e.stopPropagation();soundOn=!soundOn;soundBtn.textContent=soundOn?'音 ON':'音 OFF';if(soundOn)sUnit();});
+var best=parseInt(localStorage.getItem('mg_best_sudoku')||'0',10)||0;
+bestEl.textContent=best;
+// ---------- 生成 ----------
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function candMask(g,i){var used=0,r=Math.floor(i/9),c=i%9,k,dr,dc;
+ for(k=0;k<9;k++){if(g[r*9+k])used|=1<<g[r*9+k];if(g[k*9+c])used|=1<<g[k*9+c];}
+ var br=Math.floor(r/3)*3,bc=Math.floor(c/3)*3;
+ for(dr=0;dr<3;dr++)for(dc=0;dc<3;dc++){var v=g[(br+dr)*9+bc+dc];if(v)used|=1<<v;}
+ return (~used)&0x3FE;}
+function countSol(g,limit){
+ var bestI=-1,bestMask=0,bestN=10;
+ for(var i=0;i<81;i++){if(g[i])continue;var m=candMask(g,i),n=0,mm=m;
+  while(mm){n+=mm&1;mm>>=1;}
+  if(n===0)return 0;
+  if(n<bestN){bestN=n;bestI=i;bestMask=m;if(n===1)break;}}
+ if(bestI<0)return 1;
+ var total=0;
+ for(var d=1;d<=9;d++)if(bestMask&(1<<d)){
+  g[bestI]=d;total+=countSol(g,limit-total);g[bestI]=0;
+  if(total>=limit)return total;}
+ return total;
+}
+function generate(emptyTarget){
+ var sol=new Array(81).fill(0);
+ (function fill(pos){
+  if(pos===81)return true;
+  var ds=shuffle([1,2,3,4,5,6,7,8,9]),m=candMask(sol,pos);
+  for(var i=0;i<9;i++)if(m&(1<<ds[i])){sol[pos]=ds[i];if(fill(pos+1))return true;sol[pos]=0;}
+  return false;
+ })(0);
+ var puz=sol.slice(),order=shuffle(Array.from({length:81},function(_,i){return i;})),empty=0;
+ for(var j=0;j<order.length&&empty<emptyTarget;j++){
+  var idx=order[j],bak=puz[idx];puz[idx]=0;
+  if(countSol(puz.slice(),2)!==1)puz[idx]=bak;else empty++;
+ }
+ return{puzzle:puz,solution:sol};
+}
+// ---------- 状態 ----------
+var diff='normal',state='ready';
+var solution=[],given=[],values=[],notes=[],locked=[],hinted=[];
+var sel=-1,memoMode=false,mistakes=0,hintsLeft=3,score=0,streak=0;
+var startAt=0,elapsed=0,timerId=null,celebrated={};
+var cellEls=[];
+function fmt(sec){var m=Math.floor(sec/60),s=Math.floor(sec%60);return m+':'+(s<10?'0':'')+s;}
+function updateHud(){scoreEl.textContent=score;mistEl.textContent=mistakes+'/3';
+ streakEl.textContent=streak>=2?('x'+streak):'-';bestEl.textContent=best;
+ timeEl.textContent=fmt(elapsed);
+ hintBtn.textContent='💡 ヒント（残り'+hintsLeft+'）';}
+function buildCells(){
+ boardEl.innerHTML='';cellEls=[];
+ for(var i=0;i<81;i++){
+  (function(idx){
+   var b=document.createElement('button');
+   b.className='cell';
+   var r=Math.floor(idx/9);
+   if(r===2||r===5)b.classList.add('rowB');
+   if(r===8)b.classList.add('lastRow');
+   b.addEventListener('click',function(){audio();if(state==='play'){sel=idx;sTap();render();}});
+   boardEl.appendChild(b);cellEls.push(b);
+  })(i);
+ }
+}
+function buildPad(){
+ padEl.innerHTML='';
+ for(var d=1;d<=9;d++){
+  (function(digit){
+   var b=document.createElement('button');
+   b.innerHTML=digit+'<span class="rem"></span>';
+   b.addEventListener('click',function(){inputDigit(digit);});
+   padEl.appendChild(b);
+  })(d);
+ }
+}
+function peers(i){
+ var r=Math.floor(i/9),c=i%9,out={},k,dr,dc;
+ for(k=0;k<9;k++){out[r*9+k]=1;out[k*9+c]=1;}
+ var br=Math.floor(r/3)*3,bc=Math.floor(c/3)*3;
+ for(dr=0;dr<3;dr++)for(dc=0;dc<3;dc++)out[(br+dr)*9+bc+dc]=1;
+ delete out[i];
+ return Object.keys(out).map(Number);
+}
+function render(){
+ var selVal=sel>=0?values[sel]:0;
+ var peerSet={};
+ if(sel>=0)peers(sel).forEach(function(p){peerSet[p]=1;});
+ for(var i=0;i<81;i++){
+  var el=cellEls[i],cls='cell';
+  var r=Math.floor(i/9);
+  if(r===2||r===5)cls+=' rowB';
+  if(r===8)cls+=' lastRow';
+  if(given[i])cls+=' given';else if(hinted[i])cls+=' hinted';else if(values[i])cls+=' user';
+  if(peerSet[i])cls+=' peer';
+  if(selVal&&values[i]===selVal&&i!==sel)cls+=' same';
+  if(i===sel)cls+=' sel';
+  if(values[i]&&values[i]!==solution[i])cls+=' error';
+  if(el.className.indexOf('flash')>=0)cls+=' flash';
+  if(el.className.indexOf('shake')>=0)cls+=' shake';
+  el.className=cls;
+  if(values[i]){el.textContent=values[i];}
+  else{
+   var has=false,html='<span class="notes">';
+   for(var d=1;d<=9;d++){html+='<span>'+(notes[i]&&notes[i][d]?d:'')+'</span>';if(notes[i]&&notes[i][d])has=true;}
+   html+='</span>';
+   el.innerHTML=has?html:'';
+  }
+ }
+ // 残り数
+ var counts=[0,0,0,0,0,0,0,0,0,0];
+ for(var j=0;j<81;j++)if(values[j]&&values[j]===solution[j])counts[values[j]]++;
+ Array.prototype.forEach.call(padEl.children,function(b,idx){
+  var rem=9-counts[idx+1];
+  b.querySelector('.rem').textContent='残り'+rem;
+  b.classList.toggle('done',rem<=0);
+ });
+ updateHud();
+}
+function sparks(){
+ var wrap=document.getElementById('wrap');
+ var cols=['#ffe082','#64b5f6','#69f0ae','#ff8a80','#ba68c8'];
+ for(var i=0;i<40;i++){
+  var s=document.createElement('span');s.className='spark';
+  s.style.left=(10+Math.random()*80)+'%';s.style.top=(10+Math.random()*70)+'%';
+  s.style.background=cols[i%cols.length];
+  var a=Math.random()*Math.PI*2,d=40+Math.random()*80;
+  s.style.setProperty('--dx',Math.cos(a)*d+'px');
+  s.style.setProperty('--dy',Math.sin(a)*d+'px');
+  wrap.appendChild(s);
+  (function(sp){setTimeout(function(){sp.remove();},950);})(s);
+ }
+}
+function checkUnits(idx){
+ var r=Math.floor(idx/9),c=idx%9,units=[];
+ units.push({key:'r'+r,cells:Array.from({length:9},function(_,k){return r*9+k;}),name:'ヨコ一列'});
+ units.push({key:'c'+c,cells:Array.from({length:9},function(_,k){return k*9+c;}),name:'タテ一列'});
+ var br=Math.floor(r/3)*3,bc=Math.floor(c/3)*3,box=[];
+ for(var dr=0;dr<3;dr++)for(var dc=0;dc<3;dc++)box.push((br+dr)*9+bc+dc);
+ units.push({key:'b'+br+'_'+bc,cells:box,name:'ブロック'});
+ units.forEach(function(u){
+  if(celebrated[u.key])return;
+  var done=u.cells.every(function(i){return values[i]===solution[i];});
+  if(done){
+   celebrated[u.key]=1;score+=150;sUnit();
+   msgEl.textContent='🎉 '+u.name+'完成！ +150';
+   u.cells.forEach(function(i){
+    cellEls[i].classList.add('flash');
+    setTimeout(function(){cellEls[i].classList.remove('flash');},720);
+   });
+  }
+ });
+}
+function placeCorrect(idx,digit,byHint){
+ values[idx]=digit;notes[idx]={};locked[idx]=true;
+ if(byHint)hinted[idx]=true;
+ peers(idx).forEach(function(p){if(notes[p])delete notes[p][digit];});
+ checkUnits(idx);
+}
+function isComplete(){for(var i=0;i<81;i++)if(values[i]!==solution[i])return false;return true;}
+function inputDigit(d){
+ audio();
+ if(state!=='play'||sel<0)return;
+ if(locked[sel]||given[sel]){msgEl.textContent='そのマスは固定だよ';return;}
+ if(memoMode){
+  if(values[sel])return;
+  if(!notes[sel])notes[sel]={};
+  if(notes[sel][d])delete notes[sel][d];else notes[sel][d]=1;
+  sTap();render();return;
+ }
+ if(values[sel]===d)return;
+ if(d===solution[sel]){
+  streak++;
+  var pts=50+Math.min(streak-1,9)*10;score+=pts;
+  msgEl.textContent=streak>=3?('🔥 '+streak+'連続正解！ +'+pts):('✨ 正解！ +'+pts);
+  sGood(streak);
+  placeCorrect(sel,d,false);
+  render();
+  if(isComplete())clear();
+ }else{
+  values[sel]=d;notes[sel]={};
+  mistakes++;streak=0;score=Math.max(0,score-30);
+  sBad();
+  cellEls[sel].classList.add('shake');
+  (function(el){setTimeout(function(){el.classList.remove('shake');},380);})(cellEls[sel]);
+  msgEl.textContent='❌ ミス！ あと'+(3-mistakes)+'回で終了';
+  render();
+  if(mistakes>=3)gameOver();
+ }
+}
+function clear(){
+ state='clear';sClear();sparks();
+ elapsed=(performance.now()-startAt)/1000;
+ var timeBonus=Math.max(0,Math.round((DIFFS[diff].empty*28-elapsed)*2));
+ score+=DIFFS[diff].base+timeBonus;
+ var isNew=score>best;
+ if(isNew){best=score;localStorage.setItem('mg_best_sudoku',String(best));}
+ var btKey='mg_best_sudoku_time_'+diff;
+ var bt=parseFloat(localStorage.getItem(btKey)||'0');
+ if(!bt||elapsed<bt)localStorage.setItem(btKey,String(Math.round(elapsed)));
+ render();
+ resultEl.innerHTML='🎉 クリア！ スコア '+score+'<br>'+DIFFS[diff].label+' ／ タイム '+fmt(elapsed)+' ／ ミス '+mistakes+'回<br>クリアボーナス +'+DIFFS[diff].base+'　タイムボーナス +'+timeBonus;
+ newBestEl.textContent=isNew?'★ ハイスコア更新！ ★':'';
+ startBtn.textContent='もう一度';
+ setTimeout(function(){if(state==='clear')overlay.classList.remove('hidden');},1000);
+}
+function gameOver(){
+ state='over';sOver();
+ elapsed=(performance.now()-startAt)/1000;
+ resultEl.innerHTML='ミス3回で終了…<br>スコア '+score+'　タイム '+fmt(elapsed)+'<br>次はメモを活用してみよう';
+ newBestEl.textContent='';
+ startBtn.textContent='もう一度';
+ setTimeout(function(){if(state==='over')overlay.classList.remove('hidden');},800);
+}
+function start(){
+ audio();
+ startBtn.textContent='生成中…';
+ setTimeout(function(){
+  var gen=generate(DIFFS[diff].empty);
+  solution=gen.solution;
+  given=gen.puzzle.map(function(v){return v!==0;});
+  values=gen.puzzle.slice();
+  notes=Array.from({length:81},function(){return{};});
+  locked=given.slice();hinted=new Array(81).fill(false);
+  sel=values.indexOf(0);memoMode=false;
+  memoBtn.textContent='✏️ メモ OFF';memoBtn.classList.remove('on');
+  mistakes=0;hintsLeft=3;score=0;streak=0;elapsed=0;celebrated={};
+  state='play';overlay.classList.add('hidden');
+  msgEl.textContent=DIFFS[diff].label+' スタート！';
+  startAt=performance.now();
+  if(timerId)clearInterval(timerId);
+  timerId=setInterval(function(){
+   if(state==='play'){elapsed=(performance.now()-startAt)/1000;timeEl.textContent=fmt(elapsed);}
+  },250);
+  render();
+ },40);
+}
+document.querySelectorAll('#diffRow button').forEach(function(b){
+ b.addEventListener('click',function(){
+  document.querySelectorAll('#diffRow button').forEach(function(x){x.classList.remove('sel');});
+  b.classList.add('sel');diff=b.getAttribute('data-diff');tone(700,.08,'triangle',.1);
+ });
+});
+memoBtn.addEventListener('click',function(){
+ memoMode=!memoMode;
+ memoBtn.textContent=memoMode?'✏️ メモ ON':'✏️ メモ OFF';
+ memoBtn.classList.toggle('on',memoMode);
+ msgEl.textContent=memoMode?'メモモード：候補を書き込めるよ':'';
+ tone(memoMode?900:600,.08,'triangle',.1);
+});
+document.getElementById('eraseBtn').addEventListener('click',function(){
+ if(state!=='play'||sel<0||locked[sel]||given[sel])return;
+ values[sel]=0;notes[sel]={};sTap();render();
+});
+hintBtn.addEventListener('click',function(){
+ audio();
+ if(state!=='play')return;
+ if(hintsLeft<=0){msgEl.textContent='ヒントは使い切ったよ';return;}
+ var idx=sel;
+ if(idx<0||locked[idx]||given[idx]||values[idx]===solution[idx]){
+  var empties=[];
+  for(var i=0;i<81;i++)if(values[i]!==solution[i])empties.push(i);
+  if(!empties.length)return;
+  idx=empties[Math.floor(Math.random()*empties.length)];
+ }
+ hintsLeft--;score=Math.max(0,score-100);streak=0;sel=idx;
+ msgEl.textContent='💡 ヒント：ここは '+solution[idx]+'（-100点）';
+ tone(1000,.18,'triangle',.14,1400);
+ placeCorrect(idx,solution[idx],true);
+ render();
+ if(isComplete())clear();
+});
+document.getElementById('restartBtn').addEventListener('click',function(){start();});
+startBtn.addEventListener('click',function(e){e.stopPropagation();start();});
+document.addEventListener('keydown',function(e){
+ if(state!=='play')return;
+ if(e.key>='1'&&e.key<='9')inputDigit(parseInt(e.key,10));
+ else if(e.key==='Backspace'||e.key==='Delete'){e.preventDefault();
+  if(sel>=0&&!locked[sel]&&!given[sel]){values[sel]=0;notes[sel]={};render();}}
+ else if(e.key==='n'||e.key==='N')memoBtn.click();
+ else if(e.key==='h'||e.key==='H')hintBtn.click();
+ else if(e.key.indexOf('Arrow')===0){
+  e.preventDefault();if(sel<0)sel=0;
+  var r=Math.floor(sel/9),c=sel%9;
+  if(e.key==='ArrowUp')r=Math.max(0,r-1);
+  if(e.key==='ArrowDown')r=Math.min(8,r+1);
+  if(e.key==='ArrowLeft')c=Math.max(0,c-1);
+  if(e.key==='ArrowRight')c=Math.min(8,c+1);
+  sel=r*9+c;render();
+ }
+});
+// 初期表示用の空盤面
+solution=new Array(81).fill(0);given=new Array(81).fill(false);
+values=new Array(81).fill(0);notes=Array.from({length:81},function(){return{};});
+locked=new Array(81).fill(false);hinted=new Array(81).fill(false);
+buildCells();buildPad();render();
+})();
+</script>
+</body>
+</html>

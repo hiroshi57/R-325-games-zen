@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Zen リバーシ</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;background:linear-gradient(160deg,#04140d,#0a2e1c,#0f4530);color:#fff;touch-action:manipulation;user-select:none;-webkit-user-select:none;display:flex;flex-direction:column;align-items:center}
+#top{width:100%;max-width:520px;display:flex;justify-content:space-between;align-items:center;padding:10px 14px 6px;z-index:5}
+#top a{color:#c8f7dc;text-decoration:none;font-size:14px;background:rgba(255,255,255,.12);padding:6px 12px;border-radius:999px}
+#top .ttl{font-weight:800;letter-spacing:.04em;text-shadow:0 2px 10px rgba(0,0,0,.4)}
+#soundBtn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}
+#hud{width:min(100vw,520px);display:flex;justify-content:space-around;padding:2px 10px 8px;text-align:center}
+#hud .lab{font-size:11px;opacity:.75;letter-spacing:.1em}
+#hud .val{font-size:25px;font-weight:900;line-height:1.1;text-shadow:0 3px 10px rgba(0,0,0,.5)}
+#turn{color:#ffe082}
+#wrap{position:relative;width:min(96vw,470px,calc(100dvh - 275px));min-width:280px}
+#board{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;background:linear-gradient(150deg,#1b8a4b,#0e6b38);border:5px solid #5d4037;border-radius:14px;overflow:hidden;box-shadow:0 18px 44px rgba(0,0,0,.55)}
+.cell{position:relative;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.03);border-right:1px solid rgba(0,0,0,.35);border-bottom:1px solid rgba(0,0,0,.35);cursor:pointer;padding:0;font-family:inherit}
+.cell:nth-child(8n){border-right:none}
+.cell:nth-last-child(-n+8){border-bottom:none}
+.cell .dot{position:absolute;width:26%;height:26%;border-radius:50%;background:rgba(255,235,59,.55);box-shadow:0 0 10px rgba(255,235,59,.7);animation:dotPulse 1.1s ease-in-out infinite;pointer-events:none}
+@keyframes dotPulse{0%,100%{transform:scale(.8);opacity:.65}50%{transform:scale(1.12);opacity:1}}
+.cell.hintCell{box-shadow:inset 0 0 0 3px #ffe082;background:rgba(255,224,130,.3)}
+.cell.last::after{content:"";position:absolute;width:14%;height:14%;border-radius:50%;background:#ff5252;box-shadow:0 0 8px rgba(255,82,82,.9);z-index:2;pointer-events:none}
+.disc{width:82%;height:82%;border-radius:50%;pointer-events:none;transform:scale(0)}
+.disc.black{background:radial-gradient(circle at 34% 30%,#616161,#212121 55%,#000);box-shadow:0 4px 9px rgba(0,0,0,.55),inset 0 -3px 6px rgba(255,255,255,.15);transform:scale(1)}
+.disc.white{background:radial-gradient(circle at 34% 30%,#fff,#e0e0e0 55%,#bdbdbd);box-shadow:0 4px 9px rgba(0,0,0,.45),inset 0 -3px 6px rgba(0,0,0,.12);transform:scale(1)}
+.disc.placed{animation:place .3s cubic-bezier(.34,1.6,.5,1)}
+.disc.flipping{animation:flip .28s ease}
+@keyframes place{0%{transform:scale(.2)}100%{transform:scale(1)}}
+@keyframes flip{0%{transform:scaleX(1)}50%{transform:scaleX(.08)}100%{transform:scaleX(1)}}
+#msg{min-height:30px;margin-top:9px;font-size:17px;font-weight:900;text-align:center;color:#ffe082;text-shadow:0 2px 10px rgba(0,0,0,.5);padding:0 10px}
+#diffBar{width:min(96vw,470px);height:14px;border-radius:999px;overflow:hidden;display:flex;background:#f5f5f5;box-shadow:0 4px 14px rgba(0,0,0,.4);margin-top:2px}
+#diffBlack{background:linear-gradient(90deg,#424242,#111);transition:width .5s ease}
+#bar{margin-top:10px;display:flex;gap:7px;flex-wrap:wrap;justify-content:center;z-index:5;padding:0 8px}
+#bar button{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:14px;font-weight:700;border-radius:999px;padding:9px 16px;cursor:pointer}
+#bar button:active{background:rgba(105,240,174,.4)}
+#overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(3,24,15,.66);backdrop-filter:blur(3px);border-radius:14px;z-index:8;text-align:center;padding:18px}
+#overlay.hidden{display:none}
+#overlay h1{font-size:clamp(27px,8vw,40px);line-height:1.2;text-shadow:0 4px 18px rgba(0,0,0,.5)}
+#overlay p{font-size:14px;line-height:1.65}
+.btn{background:linear-gradient(180deg,#69f0ae,#00c853);border:none;color:#00351a;font-weight:900;font-size:18px;padding:14px 38px;border-radius:999px;box-shadow:0 6px 0 #007a33,0 12px 24px rgba(0,0,0,.35);cursor:pointer;animation:pulse 1.4s ease-in-out infinite}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #007a33}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+#result{font-size:16px;font-weight:700;line-height:1.8}
+#newBest{color:#ffe082;font-weight:900;font-size:18px;animation:pulse .8s ease-in-out infinite}
+.selRow{display:flex;gap:7px;align-items:center}
+.selRow .cap{font-size:12px;opacity:.8;font-weight:700;width:52px;text-align:right}
+.selRow button{background:rgba(255,255,255,.13);border:2px solid rgba(255,255,255,.3);color:#fff;font-size:13.5px;font-weight:800;border-radius:999px;padding:8px 14px;cursor:pointer}
+.selRow button.sel{background:linear-gradient(180deg,#69f0ae,#00c853);color:#00351a;border-color:#b9f6ca;box-shadow:0 4px 16px rgba(105,240,174,.5)}
+.spark{position:absolute;width:8px;height:8px;border-radius:50%;pointer-events:none;z-index:9;animation:sparkFly .9s ease-out forwards}
+@keyframes sparkFly{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+#hint{font-size:12px;opacity:.75;margin-top:7px;text-align:center;padding:0 12px}
+</style>
+</head>
+<body>
+<div id="top"><a href="index.html">← トップ</a><div class="ttl">Zen リバーシ</div><button id="soundBtn">音 ON</button></div>
+<div id="hud">
+<div><div class="lab">⚫ 黒</div><div class="val" id="blackCount">2</div></div>
+<div><div class="lab">⚪ 白</div><div class="val" id="whiteCount">2</div></div>
+<div><div class="lab">手番</div><div class="val" id="turn">-</div></div>
+<div><div class="lab">ベスト差</div><div class="val" id="best">0</div></div>
+</div>
+<div id="wrap">
+<div id="board"></div>
+<div id="overlay">
+<h1>Zen リバーシ</h1>
+<p>相手の石をはさんでひっくり返そう<br>最後に石が多いほうが勝ち！<br>角を取ると一気に有利になるよ</p>
+<div class="selRow" id="levelRow"><span class="cap">CPU</span>
+<button data-level="1">よわい</button>
+<button data-level="2" class="sel">ふつう</button>
+<button data-level="3">つよい</button>
+</div>
+<div class="selRow" id="colorRow"><span class="cap">あなた</span>
+<button data-color="1" class="sel">⚫ 黒・先手</button>
+<button data-color="-1">⚪ 白・後手</button>
+</div>
+<div id="result"></div><div id="newBest"></div>
+<button class="btn" id="startBtn">スタート</button>
+</div>
+</div>
+<div id="msg"></div>
+<div id="diffBar"><div id="diffBlack" style="width:50%"></div></div>
+<div id="bar">
+<button id="hintBtn">💡 ヒント</button>
+<button id="undoBtn">↩ 待った</button>
+<button id="restartBtn">↻ リスタート</button>
+</div>
+<div id="hint">光るマスに置けます ／ 置ける場所がないときはパス</div>
+<script>
+(function(){
+"use strict";
+var boardEl=document.getElementById('board'),overlay=document.getElementById('overlay'),msgEl=document.getElementById('msg');
+var blackEl=document.getElementById('blackCount'),whiteEl=document.getElementById('whiteCount'),
+turnEl=document.getElementById('turn'),bestEl=document.getElementById('best');
+var resultEl=document.getElementById('result'),newBestEl=document.getElementById('newBest'),startBtn=document.getElementById('startBtn');
+var DIRS=[[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
+var WEIGHTS=[120,-20,20,5,5,20,-20,120,
+ -20,-40,-5,-5,-5,-5,-40,-20,
+ 20,-5,15,3,3,15,-5,20,
+ 5,-5,3,3,3,3,-5,5,
+ 5,-5,3,3,3,3,-5,5,
+ 20,-5,15,3,3,15,-5,20,
+ -20,-40,-5,-5,-5,-5,-40,-20,
+ 120,-20,20,5,5,20,-20,120];
+var LEVEL_NAMES={1:'よわい',2:'ふつう',3:'つよい'};
+var AC=null,soundOn=true;
+function audio(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC;}
+function tone(f,d,type,vol,slide){if(!soundOn)return;var ac=audio();if(!ac)return;var o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,ac.currentTime);if(slide)o.frequency.exponentialRampToValueAtTime(slide,ac.currentTime+d);g.gain.setValueAtTime(vol||.15,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d);}
+var sPlace=function(){tone(180,.12,'triangle',.2,90);},
+sFlip=function(i){setTimeout(function(){tone(500+i*45,.07,'triangle',.1,760+i*45);},i*65);},
+sPass=function(){tone(330,.25,'sine',.12,220);},
+sWin=function(){[523,659,784,1047,1319].forEach(function(f,i){setTimeout(function(){tone(f,.26,'triangle',.16);},i*110);});},
+sLose=function(){tone(220,.6,'sawtooth',.13,60);};
+var soundBtn=document.getElementById('soundBtn');
+soundBtn.addEventListener('click',function(e){e.stopPropagation();soundOn=!soundOn;soundBtn.textContent=soundOn?'音 ON':'音 OFF';if(soundOn)sWin();});
+var best=parseInt(localStorage.getItem('mg_best_reversi')||'0',10)||0;
+var streak=parseInt(localStorage.getItem('mg_reversi_streak')||'0',10)||0;
+bestEl.textContent=best;
+var level=2,playerColor=1,cpuColor=-1;
+var board=[],visual=[],cellEls=[],discEls=[];
+var state='ready',turn=1,lock=true,lastIdx=-1,history=[],gen=0;
+function validMoves(b,color){
+ var out=[];
+ for(var i=0;i<64;i++){
+  if(b[i])continue;
+  var r=Math.floor(i/8),c=i%8,flips=[];
+  for(var d=0;d<8;d++){
+   var dr=DIRS[d][0],dc=DIRS[d][1],rr=r+dr,cc=c+dc,line=[];
+   while(rr>=0&&rr<8&&cc>=0&&cc<8&&b[rr*8+cc]===-color){line.push(rr*8+cc);rr+=dr;cc+=dc;}
+   if(line.length&&rr>=0&&rr<8&&cc>=0&&cc<8&&b[rr*8+cc]===color)flips=flips.concat(line);
+  }
+  if(flips.length)out.push({idx:i,flips:flips});
+ }
+ return out;
+}
+function applyMove(b,m,color){
+ var nb=b.slice();nb[m.idx]=color;
+ m.flips.forEach(function(f){nb[f]=color;});
+ return nb;
+}
+function counts(b){var bl=0,wh=0;for(var i=0;i<64;i++){if(b[i]===1)bl++;else if(b[i]===-1)wh++;}return{black:bl,white:wh};}
+function evaluate(b,cpu){
+ var s=0,disc=0,empty=0;
+ for(var i=0;i<64;i++){
+  if(b[i]===cpu){s+=WEIGHTS[i];disc++;}
+  else if(b[i]===-cpu){s-=WEIGHTS[i];disc--;}
+  else empty++;
+ }
+ var mob=validMoves(b,cpu).length-validMoves(b,-cpu).length;
+ return s+mob*9+disc*(empty<12?12:1);
+}
+function minimax(b,turnColor,cpu,depth,alpha,beta){
+ var ms=validMoves(b,turnColor);
+ if(depth===0)return evaluate(b,cpu);
+ if(!ms.length){
+  if(!validMoves(b,-turnColor).length){
+   var d=0;for(var i=0;i<64;i++)d+=(b[i]===cpu?1:(b[i]===-cpu?-1:0));
+   return d*1000;
+  }
+  return minimax(b,-turnColor,cpu,depth-1,alpha,beta);
+ }
+ ms.sort(function(a,b2){return WEIGHTS[b2.idx]-WEIGHTS[a.idx];});
+ var i,v;
+ if(turnColor===cpu){
+  var bestV=-1e18;
+  for(i=0;i<ms.length;i++){
+   v=minimax(applyMove(b,ms[i],turnColor),-turnColor,cpu,depth-1,alpha,beta);
+   if(v>bestV)bestV=v;
+   if(bestV>alpha)alpha=bestV;
+   if(beta<=alpha)break;
+  }
+  return bestV;
+ }else{
+  var bestV2=1e18;
+  for(i=0;i<ms.length;i++){
+   v=minimax(applyMove(b,ms[i],turnColor),-turnColor,cpu,depth-1,alpha,beta);
+   if(v<bestV2)bestV2=v;
+   if(bestV2<beta)beta=bestV2;
+   if(beta<=alpha)break;
+  }
+  return bestV2;
+ }
+}
+function cpuChoose(){
+ var ms=validMoves(board,cpuColor);
+ if(!ms.length)return null;
+ if(level===1)return ms[Math.floor(Math.random()*ms.length)];
+ if(level===2){
+  // 貪欲：ひっくり返す枚数が最大（同点は位置の良さ）
+  var bestM=null,bestScore=-1e9;
+  ms.forEach(function(m){
+   var s=m.flips.length*100+WEIGHTS[m.idx]+Math.random()*8;
+   if(s>bestScore){bestScore=s;bestM=m;}
+  });
+  return bestM;
+ }
+ // 先読み評価（終盤は読み切り）
+ var empty=board.filter(function(v){return v===0;}).length;
+ var depth=empty<=11?empty:5;
+ var bestM3=null,bestV=-1e18;
+ ms.sort(function(a,b2){return WEIGHTS[b2.idx]-WEIGHTS[a.idx];});
+ ms.forEach(function(m){
+  var v=minimax(applyMove(board,m,cpuColor),playerColor,cpuColor,depth-1,-1e18,1e18);
+  if(v>bestV){bestV=v;bestM3=m;}
+ });
+ return bestM3;
+}
+function buildCells(){
+ boardEl.innerHTML='';cellEls=[];discEls=[];
+ for(var i=0;i<64;i++){
+  (function(idx){
+   var b=document.createElement('button');b.className='cell';
+   b.setAttribute('aria-label','マス'+(idx+1));
+   var d=document.createElement('span');d.className='disc';
+   b.appendChild(d);
+   b.addEventListener('click',function(){onCell(idx);});
+   boardEl.appendChild(b);cellEls.push(b);discEls.push(d);
+  })(i);
+ }
+}
+function render(){
+ var ms=(state==='play'&&turn===playerColor&&!lock)?validMoves(board,playerColor):[];
+ var dotSet={};ms.forEach(function(m){dotSet[m.idx]=1;});
+ for(var i=0;i<64;i++){
+  var cell=cellEls[i],disc=discEls[i];
+  cell.classList.toggle('last',i===lastIdx);
+  var dot=cell.querySelector('.dot');
+  if(dotSet[i]&&!dot){var s=document.createElement('span');s.className='dot';cell.appendChild(s);}
+  if(!dotSet[i]&&dot)dot.remove();
+  var want=visual[i]===1?'disc black':(visual[i]===-1?'disc white':'disc');
+  // アニメーション用クラスは保持
+  if(disc.classList.contains('flipping'))want+=' flipping';
+  if(disc.classList.contains('placed'))want+=' placed';
+  if(disc.className!==want)disc.className=want;
+ }
+ var c=counts(board);
+ blackEl.textContent=c.black;whiteEl.textContent=c.white;
+ var total=c.black+c.white;
+ document.getElementById('diffBlack').style.width=(total?c.black/total*100:50)+'%';
+ turnEl.textContent=state!=='play'?'-':(turn===playerColor?'あなた':'CPU');
+ bestEl.textContent=best;
+}
+function sparks(){
+ var wrap=document.getElementById('wrap');
+ var cols=['#ffe082','#69f0ae','#fff','#8be9fd'];
+ for(var i=0;i<42;i++){
+  var s=document.createElement('span');s.className='spark';
+  s.style.left=(8+Math.random()*84)+'%';s.style.top=(8+Math.random()*74)+'%';
+  s.style.background=cols[i%cols.length];
+  var a=Math.random()*Math.PI*2,d=40+Math.random()*85;
+  s.style.setProperty('--dx',Math.cos(a)*d+'px');
+  s.style.setProperty('--dy',Math.sin(a)*d+'px');
+  wrap.appendChild(s);
+  (function(sp){setTimeout(function(){sp.remove();},950);})(s);
+ }
+}
+function doMove(m,color){
+ var myGen=gen;
+ lock=true;lastIdx=m.idx;
+ board=applyMove(board,m,color);
+ visual[m.idx]=color;
+ discEls[m.idx].classList.add('placed');
+ setTimeout(function(){discEls[m.idx].classList.remove('placed');},330);
+ sPlace();
+ // 置いた石から近い順にひっくり返す
+ var pr=Math.floor(m.idx/8),pc=m.idx%8;
+ var flips=m.flips.slice().sort(function(a,b){
+  var da=Math.max(Math.abs(Math.floor(a/8)-pr),Math.abs(a%8-pc));
+  var db=Math.max(Math.abs(Math.floor(b/8)-pr),Math.abs(b%8-pc));
+  return da-db;
+ });
+ flips.forEach(function(f,i){
+  sFlip(i);
+  setTimeout(function(){
+   if(myGen!==gen)return;
+   discEls[f].classList.add('flipping');
+   setTimeout(function(){
+    if(myGen!==gen)return;
+    visual[f]=color;render();
+   },140);
+   setTimeout(function(){discEls[f].classList.remove('flipping');},300);
+  },120+i*75);
+ });
+ render();
+ var wait=260+flips.length*75;
+ setTimeout(function(){
+  if(myGen!==gen||state!=='play')return;
+  nextTurn(-color);
+ },wait);
+}
+function nextTurn(color){
+ var ms=validMoves(board,color);
+ var other=validMoves(board,-color);
+ if(!ms.length&&!other.length){gameOver();return;}
+ if(!ms.length){
+  turn=-color;lock=true;
+  msgEl.textContent=(color===playerColor?'あなた':'CPU')+'は置ける場所がなくパス！';
+  sPass();render();
+  var myGen=gen;
+  setTimeout(function(){if(myGen===gen&&state==='play')nextTurn(-color);},1100);
+  return;
+ }
+ turn=color;
+ if(color===cpuColor){
+  lock=true;
+  msgEl.textContent='CPU（'+LEVEL_NAMES[level]+'）考え中…';
+  render();
+  var myGen2=gen;
+  setTimeout(function(){
+   if(myGen2!==gen||state!=='play')return;
+   var m=cpuChoose();
+   if(m){
+    var corner=[0,7,56,63].indexOf(m.idx)>=0;
+    msgEl.textContent=corner?'CPUが角を取った！😱':'CPUが'+m.flips.length+'枚ひっくり返した';
+    doMove(m,cpuColor);
+   }
+  },520+Math.random()*380);
+ }else{
+  lock=false;
+  msgEl.textContent='あなたの番（'+(playerColor===1?'⚫黒':'⚪白')+'）';
+  render();
+ }
+}
+function onCell(idx){
+ audio();
+ if(state!=='play'||lock||turn!==playerColor)return;
+ var ms=validMoves(board,playerColor);
+ var m=null;
+ ms.forEach(function(x){if(x.idx===idx)m=x;});
+ if(!m){tone(220,.12,'sine',.08,160);return;}
+ history.push({board:board.slice(),lastIdx:lastIdx});
+ var corner=[0,7,56,63].indexOf(idx)>=0;
+ msgEl.textContent=corner?'角を取った！🎉':(m.flips.length>=5?m.flips.length+'枚もひっくり返した！🔥':m.flips.length+'枚ひっくり返した');
+ doMove(m,playerColor);
+}
+function gameOver(){
+ state='over';lock=true;
+ var c=counts(board);
+ var mine=playerColor===1?c.black:c.white;
+ var theirs=playerColor===1?c.white:c.black;
+ var diff=mine-theirs,isNew=false;
+ if(diff>0){
+  streak++;localStorage.setItem('mg_reversi_streak',String(streak));
+  if(diff>best){best=diff;isNew=true;localStorage.setItem('mg_best_reversi',String(best));}
+  sWin();sparks();
+  resultEl.innerHTML='🎉 あなたの勝ち！<br>⚫ '+c.black+' 対 ⚪ '+c.white+'（'+diff+'枚差）<br>CPU '+LEVEL_NAMES[level]+(streak>=2?'　'+streak+'連勝中！':'');
+ }else if(diff<0){
+  streak=0;localStorage.setItem('mg_reversi_streak','0');
+  sLose();
+  resultEl.innerHTML='CPUの勝ち…<br>⚫ '+c.black+' 対 ⚪ '+c.white+'（'+(-diff)+'枚差）<br>角を狙ってリベンジしよう';
+ }else{
+  sPass();
+  resultEl.innerHTML='引き分け！<br>⚫ '+c.black+' 対 ⚪ '+c.white;
+ }
+ newBestEl.textContent=isNew?'★ 最大勝利差を更新！ ★':'';
+ startBtn.textContent='もう一度';
+ msgEl.textContent='対局終了';
+ render();
+ setTimeout(function(){if(state==='over')overlay.classList.remove('hidden');},1100);
+}
+function start(){
+ audio();gen++;
+ cpuColor=-playerColor;
+ board=new Array(64).fill(0);
+ board[27]=-1;board[28]=1;board[35]=1;board[36]=-1;
+ visual=board.slice();lastIdx=-1;history=[];
+ state='play';overlay.classList.add('hidden');
+ msgEl.textContent='対局開始！';
+ nextTurn(1);
+}
+document.querySelectorAll('#levelRow button').forEach(function(b){
+ b.addEventListener('click',function(){
+  document.querySelectorAll('#levelRow button').forEach(function(x){x.classList.remove('sel');});
+  b.classList.add('sel');level=parseInt(b.getAttribute('data-level'),10);tone(700,.08,'triangle',.1);
+ });
+});
+document.querySelectorAll('#colorRow button').forEach(function(b){
+ b.addEventListener('click',function(){
+  document.querySelectorAll('#colorRow button').forEach(function(x){x.classList.remove('sel');});
+  b.classList.add('sel');playerColor=parseInt(b.getAttribute('data-color'),10);tone(700,.08,'triangle',.1);
+ });
+});
+document.getElementById('hintBtn').addEventListener('click',function(){
+ audio();
+ if(state!=='play'||lock||turn!==playerColor)return;
+ // 評価関数で最善手を表示
+ var ms=validMoves(board,playerColor),bestM=null,bestV=-1e18;
+ ms.forEach(function(m){
+  var v=minimax(applyMove(board,m,playerColor),cpuColor,playerColor,3,-1e18,1e18);
+  if(v>bestV){bestV=v;bestM=m;}
+ });
+ if(!bestM)return;
+ cellEls[bestM.idx].classList.add('hintCell');
+ msgEl.textContent='💡 おすすめは光っているマス';
+ tone(1000,.16,'triangle',.13,1400);
+ setTimeout(function(){cellEls[bestM.idx].classList.remove('hintCell');},1600);
+});
+document.getElementById('undoBtn').addEventListener('click',function(){
+ audio();
+ if(state!=='play'||lock||turn!==playerColor||!history.length){
+  msgEl.textContent='今は待ったできないよ';return;
+ }
+ gen++;
+ var h=history.pop();
+ board=h.board;visual=board.slice();lastIdx=h.lastIdx;
+ msgEl.textContent='↩ 待った！もう一度考えよう';
+ tone(500,.15,'triangle',.12,300);
+ render();
+});
+document.getElementById('restartBtn').addEventListener('click',function(){start();});
+startBtn.addEventListener('click',function(e){e.stopPropagation();start();});
+board=new Array(64).fill(0);
+board[27]=-1;board[28]=1;board[35]=1;board[36]=-1;
+visual=board.slice();
+buildCells();render();
+})();
+</script>
+</body>
+</html>

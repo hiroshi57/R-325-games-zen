@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Zen さかなつり</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;background:linear-gradient(160deg,#082f3f,#0b3b54 55%,#123a5e);color:#fff;touch-action:none;user-select:none;-webkit-user-select:none;display:flex;flex-direction:column;align-items:center}
+#top{width:100%;max-width:520px;display:flex;justify-content:space-between;align-items:center;padding:10px 14px 6px;z-index:5}
+#top a{color:#bae6fd;text-decoration:none;font-size:14px;background:rgba(255,255,255,.12);padding:6px 12px;border-radius:999px}
+#top .ttl{font-weight:800;letter-spacing:.04em;text-shadow:0 2px 10px rgba(0,0,0,.4)}
+#soundBtn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}
+#hud{width:min(100vw,520px);display:flex;justify-content:space-around;padding:2px 10px 8px;text-align:center}
+#hud .lab{font-size:11px;opacity:.75;letter-spacing:.1em}
+#hud .val{font-size:26px;font-weight:900;line-height:1.1;text-shadow:0 3px 10px rgba(0,0,0,.5);font-variant-numeric:tabular-nums}
+#caught{color:#7dd3fc}#time.low{color:#ff8a80;animation:blink .5s steps(2) infinite}
+@keyframes blink{50%{opacity:.45}}
+#wrap{position:relative;width:min(97vw,520px)}
+canvas{display:block;width:100%;aspect-ratio:4/3;border-radius:18px;box-shadow:0 18px 44px rgba(0,0,0,.55),inset 0 0 0 2px rgba(255,255,255,.08);touch-action:none;cursor:pointer}
+#overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;background:rgba(3,24,38,.60);backdrop-filter:blur(3px);border-radius:18px;z-index:5;text-align:center;padding:16px;overflow-y:auto}
+#overlay.hidden{display:none}
+#overlay h1{font-size:clamp(26px,7.5vw,38px);line-height:1.2;text-shadow:0 4px 18px rgba(0,0,0,.5)}
+#overlay p{font-size:13.5px;line-height:1.7}
+.btn{background:linear-gradient(180deg,#38bdf8,#0369a1);border:none;color:#fff;font-weight:900;font-size:18px;padding:13px 36px;border-radius:999px;box-shadow:0 6px 0 #0c4a6e,0 12px 24px rgba(0,0,0,.35);cursor:pointer;animation:pulse 1.4s ease-in-out infinite;flex:none}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #0c4a6e}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+#result{font-size:15px;font-weight:700;line-height:1.75}
+#newBest{color:#ffe082;font-weight:900;font-size:17px;animation:pulse .8s ease-in-out infinite}
+#collection{width:100%;max-width:440px}
+#collection h2{font-size:13px;letter-spacing:.16em;opacity:.9;margin-bottom:6px}
+#grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.fishCell{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:6px 2px 5px;text-align:center}
+.fishCell .emo{font-size:23px;line-height:1.15;display:block}
+.fishCell .nm{font-size:10px;font-weight:800;display:block;white-space:nowrap;overflow:hidden}
+.fishCell .ct{font-size:10px;opacity:.8;display:block}
+.fishCell.unknown{opacity:.42;filter:grayscale(1)}
+#catchCard{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.8);width:min(84%,340px);background:linear-gradient(165deg,rgba(8,47,73,.94),rgba(12,74,110,.94));border:2px solid rgba(125,211,252,.55);border-radius:20px;padding:16px 16px 14px;text-align:center;z-index:6;box-shadow:0 22px 50px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease}
+#catchCard.show{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto}
+#catchCard .emo{font-size:64px;line-height:1.1;display:block;animation:fishWiggle .7s ease-in-out infinite}
+@keyframes fishWiggle{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg) translateY(-4px)}}
+#catchName{font-size:24px;font-weight:900}
+#catchMeta{font-size:14px;font-weight:700;line-height:1.75;opacity:.95}
+#catchStars{color:#fde68a;font-size:19px;letter-spacing:.14em}
+#newSpecies{display:none;color:#451a03;background:linear-gradient(180deg,#fde68a,#f59e0b);font-weight:900;font-size:13px;border-radius:999px;padding:4px 14px;margin:6px auto 2px;width:fit-content;animation:pulse .8s ease-in-out infinite}
+#nextBtn{margin-top:10px;background:linear-gradient(180deg,#7dd3fc,#0284c7);border:none;color:#04263b;font-weight:900;font-size:16px;padding:11px 32px;border-radius:999px;box-shadow:0 5px 0 #075985;cursor:pointer;font-family:inherit}
+#nextBtn:active{transform:translateY(3px);box-shadow:0 2px 0 #075985}
+#actionBtn{margin-top:13px;width:min(78vw,330px);height:66px;border:none;border-radius:999px;background:linear-gradient(180deg,#fda4af,#e11d48);color:#fff;font-size:20px;font-weight:900;letter-spacing:.06em;box-shadow:0 7px 0 #881337,0 14px 28px rgba(0,0,0,.4);cursor:pointer;touch-action:none;font-family:inherit;transition:background .15s ease}
+#actionBtn:active,#actionBtn.held{transform:translateY(5px);box-shadow:0 2px 0 #881337}
+#actionBtn.urgent{animation:urgentPulse .38s ease-in-out infinite;background:linear-gradient(180deg,#fde68a,#f59e0b);color:#451a03;box-shadow:0 7px 0 #92400e,0 14px 28px rgba(0,0,0,.4)}
+@keyframes urgentPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+#hint{font-size:12px;opacity:.78;margin-top:9px;text-align:center;padding:0 10px}
+@media(max-height:640px){#actionBtn{height:54px;margin-top:9px}}
+</style>
+</head>
+<body>
+<div id="top"><a href="index.html">← トップ</a><div class="ttl">Zen さかなつり</div><button id="soundBtn">音 ON</button></div>
+<div id="hud">
+<div><div class="lab">スコア</div><div class="val" id="score">0</div></div>
+<div><div class="lab">のこり</div><div class="val" id="time">90</div></div>
+<div><div class="lab">つれた</div><div class="val" id="caught">0匹</div></div>
+<div><div class="lab">ベスト</div><div class="val" id="best">0</div></div>
+</div>
+<div id="wrap">
+<canvas id="cv"></canvas>
+<div id="catchCard">
+<span class="emo" id="catchEmo">🐟</span>
+<div id="newSpecies">★ はじめての魚！図鑑に追加 ★</div>
+<div id="catchName">あじ</div>
+<div id="catchStars">★★☆☆☆</div>
+<div id="catchMeta"></div>
+<button id="nextBtn">つぎへ</button>
+</div>
+<div id="overlay">
+<h1>Zen<br>さかなつり</h1>
+<p>① キャストしてアタリを待つ（小さな揺れはフェイント！）<br>
+② <b>「！」</b>が出たらすぐ引く<br>
+③ 長押し／離すでゲージを緑ゾーンに保って巻き上げ<br>
+制限時間90秒。レアな大物を狙おう！</p>
+<div id="result"></div><div id="newBest"></div>
+<button class="btn" id="startBtn">釣りをはじめる</button>
+<div id="collection"><h2>さかな図鑑</h2><div id="grid"></div></div>
+</div>
+</div>
+<button id="actionBtn">キャスト！</button>
+<div id="hint">画面タップでも操作できます／スペースキー対応</div>
+<script>
+(function(){
+"use strict";
+var cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+var scoreEl=document.getElementById('score'),timeEl=document.getElementById('time'),
+caughtEl=document.getElementById('caught'),bestEl=document.getElementById('best');
+var overlay=document.getElementById('overlay'),resultEl=document.getElementById('result'),
+newBestEl=document.getElementById('newBest'),startBtn=document.getElementById('startBtn'),
+actionBtn=document.getElementById('actionBtn'),hintEl=document.getElementById('hint');
+var catchCard=document.getElementById('catchCard'),catchEmo=document.getElementById('catchEmo'),
+catchName=document.getElementById('catchName'),catchStars=document.getElementById('catchStars'),
+catchMeta=document.getElementById('catchMeta'),newSpeciesEl=document.getElementById('newSpecies'),
+nextBtn=document.getElementById('nextBtn'),gridEl=document.getElementById('grid');
+var W=480,H=360,SEA=218,DPR=1;
+function resize(){var r=cv.getBoundingClientRect();DPR=Math.min(window.devicePixelRatio||1,2);
+ var s=r.width/W;cv.width=r.width*DPR;cv.height=r.height*DPR;
+ ctx.setTransform(DPR*s,0,0,DPR*s,0,0);}
+window.addEventListener('resize',resize);
+
+/* ---- sound ---- */
+var AC=null,soundOn=true;
+function audio(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC;}
+function tone(f,d,type,vol,slide,delay){if(!soundOn)return;var ac=audio();if(!ac)return;var t0=ac.currentTime+(delay||0);
+ var o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t0);
+ if(slide)o.frequency.exponentialRampToValueAtTime(slide,t0+d);
+ g.gain.setValueAtTime(vol||.15,t0);g.gain.exponentialRampToValueAtTime(.001,t0+d);
+ o.connect(g);g.connect(ac.destination);o.start(t0);o.stop(t0+d);}
+function splashSnd(vol){if(!soundOn)return;var ac=audio();if(!ac)return;
+ var len=ac.sampleRate*.28,buf=ac.createBuffer(1,len,ac.sampleRate),ch=buf.getChannelData(0);
+ for(var i=0;i<len;i++)ch[i]=(Math.random()*2-1)*(1-i/len);
+ var s=ac.createBufferSource(),g=ac.createGain(),f=ac.createBiquadFilter();
+ s.buffer=buf;f.type='bandpass';f.frequency.value=1400;g.gain.value=vol||.16;
+ s.connect(f);f.connect(g);g.connect(ac.destination);s.start();}
+var sCast=function(){tone(520,.28,'sine',.1,1250);},
+sPlop=function(){tone(340,.14,'sine',.14,120);splashSnd(.12);},
+sNibble=function(){tone(880,.07,'sine',.07);},
+sBite=function(){tone(1320,.12,'square',.1);tone(1760,.16,'square',.1,null,.09);splashSnd(.2);},
+sReel=function(){tone(1500,.04,'square',.03);},
+sCatch=function(r){var base=[659,784,988,1319];if(r>=4)base.push(1568,2093);
+ base.forEach(function(f,i){tone(f,.2,'triangle',.15,null,i*.09);});splashSnd(.22);},
+sEscape=function(){tone(520,.4,'triangle',.13,180);splashSnd(.16);},
+sEnd=function(){[784,659,523,784].forEach(function(f,i){tone(f,.22,'triangle',.15,null,i*.16);});};
+var soundBtn=document.getElementById('soundBtn');
+soundBtn.addEventListener('click',function(e){e.stopPropagation();soundOn=!soundOn;soundBtn.textContent=soundOn?'音 ON':'音 OFF';if(soundOn)sCatch(3);});
+
+/* ---- species & collection ---- */
+var SPECIES=[
+ {name:'いわし',emo:'🐟',rarity:1,weight:26,min:10,max:22,base:30},
+ {name:'あじ',emo:'🐟',rarity:1,weight:22,min:15,max:32,base:45},
+ {name:'さば',emo:'🐠',rarity:2,weight:17,min:22,max:42,base:80},
+ {name:'いか',emo:'🦑',rarity:2,weight:11,min:18,max:45,base:110},
+ {name:'かに',emo:'🦀',rarity:3,weight:8,min:12,max:28,base:160},
+ {name:'たい',emo:'🐡',rarity:3,weight:7,min:28,max:62,base:220},
+ {name:'ひらめ',emo:'🐠',rarity:4,weight:4.5,min:35,max:78,base:340},
+ {name:'まぐろ',emo:'🐟',rarity:4,weight:2.8,min:70,max:160,base:520},
+ {name:'にじいろ魚',emo:'🌈',rarity:5,weight:1.2,min:25,max:55,base:900},
+ {name:'黄金のたい',emo:'👑',rarity:5,weight:0.5,min:40,max:80,base:1500}
+];
+var collection={};
+try{collection=JSON.parse(localStorage.getItem('mg_fishing_collection')||'{}')||{};}catch(e){collection={};}
+function renderCollection(){
+ gridEl.innerHTML='';
+ SPECIES.forEach(function(sp){
+  var n=collection[sp.name]||0;
+  var d=document.createElement('div');
+  d.className='fishCell'+(n?'':' unknown');
+  d.innerHTML='<span class="emo">'+(n?sp.emo:'❓')+'</span>'+
+   '<span class="nm">'+(n?sp.name:'？？？')+'</span>'+
+   '<span class="ct">'+(n?('×'+n+'　'+'★'.repeat(sp.rarity)):'未発見')+'</span>';
+  gridEl.appendChild(d);
+ });
+}
+renderCollection();
+var best=parseInt(localStorage.getItem('mg_best_fishing')||'0',10)||0;
+bestEl.textContent=best;
+
+/* ---- state ---- */
+var state='ready'; /* ready|idle|casting|waiting|bite|fight|caught|over */
+var score,caughtCount,timeLeft,particles,popups,ripples,shake,lastTs=0,clouds,birds;
+var bobber,castT,castFrom,castTo,waitT,biteAt,nibbleAt,nibbleT,biteWindow,currentFish,fishSize;
+var tension,zoneCenter,zoneWidth,progress,strain,holding,reelTick,fishShadowX,splashT;
+function reset(){
+ score=0;caughtCount=0;timeLeft=90;particles=[];popups=[];ripples=[];shake=0;
+ bobber=null;holding=false;currentFish=null;progress=0;strain=0;tension=50;
+ clouds=[];for(var i=0;i<6;i++)clouds.push({x:Math.random()*W,y:22+Math.random()*74,s:.55+Math.random()*.85,v:5+Math.random()*9});
+ birds=[];for(var j=0;j<3;j++)birds.push({x:Math.random()*W,y:36+Math.random()*56,v:16+Math.random()*14,ph:Math.random()*6});
+ syncHud();setAction('キャスト！',false);
+ hintEl.textContent='画面タップでも操作できます／スペースキー対応';
+}
+function syncHud(){
+ scoreEl.textContent=score;
+ timeEl.textContent=Math.ceil(Math.max(timeLeft,0));
+ timeEl.className='val'+(timeLeft<=10&&state!=='ready'&&state!=='over'?' low':'');
+ caughtEl.textContent=caughtCount+'匹';
+}
+function setAction(text,urgent){
+ actionBtn.textContent=text;
+ actionBtn.classList.toggle('urgent',!!urgent);
+}
+reset();resize();
+function burst(x,y,color,n){for(var i=0;i<(n||14);i++){var a=Math.random()*Math.PI*2,sp=.6+Math.random()*2.7;
+ particles.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-1.4,life:1,color:color,r:1.8+Math.random()*3});}}
+function droplets(x,y,n){for(var i=0;i<n;i++)
+ particles.push({x:x+(Math.random()*22-11),y:y,vx:Math.random()*2.4-1.2,vy:-1.6-Math.random()*2.4,life:.9,color:'rgba(186,230,253,.95)',r:1.6+Math.random()*2.4});}
+function popup(x,y,text,color,big){popups.push({x:x,y:y,text:text,color:color||'#fff',life:1,big:!!big});}
+function ripple(x,y){ripples.push({x:x,y:y,r:4,life:1});}
+
+function pickFish(){
+ var total=0;SPECIES.forEach(function(s){total+=s.weight;});
+ var r=Math.random()*total;
+ for(var i=0;i<SPECIES.length;i++){r-=SPECIES[i].weight;if(r<=0)return SPECIES[i];}
+ return SPECIES[0];
+}
+function start(){
+ reset();state='idle';overlay.classList.add('hidden');catchCard.classList.remove('show');audio();
+ popup(W/2,84,'大物を釣り上げよう！','#bae6fd',true);
+ tone(659,.12,'triangle',.14);tone(988,.16,'triangle',.14,null,.1);
+}
+function gameOver(){
+ if(state==='over')return;state='over';holding=false;sEnd();
+ actionBtn.classList.remove('urgent','held');
+ var isNew=score>best;
+ if(isNew){best=score;localStorage.setItem('mg_best_fishing',String(best));}
+ bestEl.textContent=best;
+ var discovered=SPECIES.filter(function(s){return collection[s.name];}).length;
+ resultEl.innerHTML='スコア '+score+'　つれた魚 '+caughtCount+'匹<br>図鑑 '+discovered+' / '+SPECIES.length+'種　ベスト '+best;
+ newBestEl.textContent=isNew?'★ ハイスコア更新！ ★':'';
+ startBtn.textContent='もう一度釣る';
+ renderCollection();
+ setTimeout(function(){overlay.classList.remove('hidden');},500);
+ syncHud();
+}
+function rodTip(){return{x:128,y:118-(state==='fight'?10+Math.sin(performance.now()*.02)*3:0)};}
+function cast(){
+ state='casting';castT=0;
+ castFrom=rodTip();
+ castTo={x:296+Math.random()*128,y:SEA+26+Math.random()*34};
+ bobber={x:castFrom.x,y:castFrom.y};
+ setAction('…',false);sCast();
+ hintEl.textContent='アタリを待とう。小さな揺れはフェイント！';
+}
+function landBobber(){
+ state='waiting';waitT=0;
+ biteAt=1.6+Math.random()*3.2;
+ nibbleAt=0.7+Math.random()*Math.max(biteAt-0.9,0.4);
+ nibbleT=0;
+ bobber={x:castTo.x,y:castTo.y};
+ ripple(bobber.x,bobber.y);droplets(bobber.x,bobber.y,12);sPlop();
+ setAction('待つ…',false);
+}
+function startBite(){
+ state='bite';biteWindow=0.95;
+ currentFish=pickFish();
+ fishSize=Math.round((currentFish.min+Math.random()*(currentFish.max-currentFish.min))*10)/10;
+ setAction('引く！！',true);
+ popup(bobber.x,bobber.y-52,'！','#fde68a',true);
+ droplets(bobber.x,bobber.y,20);ripple(bobber.x,bobber.y);ripple(bobber.x,bobber.y);
+ sBite();
+ if(navigator.vibrate)navigator.vibrate(50);
+}
+function hook(){
+ state='fight';
+ tension=50;progress=8;strain=0;holding=false;reelTick=0;splashT=0;
+ zoneWidth=Math.max(38-currentFish.rarity*4.4,16);
+ zoneCenter=50;fishShadowX=bobber.x;
+ setAction('長押しで巻く！',false);
+ hintEl.textContent='長押しでゲージ上昇、離すと下降。緑ゾーンに保とう！';
+ droplets(bobber.x,bobber.y,24);splashSnd(.24);
+ popup(bobber.x,bobber.y-54,'ヒット！','#7dd3fc',true);
+}
+function escape(reason){
+ state='idle';bobber=null;currentFish=null;holding=false;
+ actionBtn.classList.remove('held');
+ setAction('キャスト！',false);
+ popup(W/2,96,reason,'#fca5a5',true);
+ sEscape();shake=7;
+ hintEl.textContent='画面タップでも操作できます／スペースキー対応';
+ if(timeLeft<=0)gameOver();
+}
+function landFish(){
+ state='caught';holding=false;
+ actionBtn.classList.remove('held');
+ var sp=currentFish;
+ var sizeBonus=Math.round((fishSize-sp.min)/(sp.max-sp.min)*sp.base*0.8);
+ var pts=sp.base+sizeBonus;
+ score+=pts;caughtCount++;
+ var isNewSpecies=!collection[sp.name];
+ collection[sp.name]=(collection[sp.name]||0)+1;
+ localStorage.setItem('mg_fishing_collection',JSON.stringify(collection));
+ renderCollection();
+ catchEmo.textContent=sp.emo;
+ catchName.textContent=sp.name;
+ catchStars.textContent='★'.repeat(sp.rarity)+'☆'.repeat(5-sp.rarity);
+ var sizeRank=fishSize>=sp.min+(sp.max-sp.min)*.85?'特大！':fishSize>=sp.min+(sp.max-sp.min)*.6?'大きめ':'';
+ catchMeta.innerHTML=fishSize.toFixed(1)+' cm '+sizeRank+'<br>+'+pts+'点　（通算 '+collection[sp.name]+'匹目）';
+ newSpeciesEl.style.display=isNewSpecies?'block':'none';
+ catchCard.classList.add('show');
+ setAction('つれた！',false);
+ burst(W/2,150,sp.rarity>=5?'#fde68a':'#7dd3fc',sp.rarity>=4?38:22);
+ droplets(bobber?bobber.x:W/2,SEA+30,26);
+ sCatch(sp.rarity);
+ if(navigator.vibrate)navigator.vibrate(sp.rarity>=4?[50,60,90]:40);
+ syncHud();
+}
+function press(){
+ audio();
+ if(state==='ready'||state==='over'){
+  if(!overlay.classList.contains('hidden'))start();
+  return;
+ }
+ if(state==='idle')cast();
+ else if(state==='bite')hook();
+ else if(state==='fight'){holding=true;actionBtn.classList.add('held');}
+ else if(state==='waiting'){
+  /* pulled too early */
+  escape('早すぎ！逃げられた…');
+ }
+}
+function release(){
+ if(state==='fight'){holding=false;actionBtn.classList.remove('held');}
+}
+nextBtn.addEventListener('click',function(e){
+ e.stopPropagation();audio();
+ catchCard.classList.remove('show');
+ bobber=null;currentFish=null;
+ if(timeLeft<=0){gameOver();return;}
+ state='idle';setAction('キャスト！',false);
+ hintEl.textContent='画面タップでも操作できます／スペースキー対応';
+});
+
+function update(dtMs){
+ var dt=Math.min(dtMs,50)/1000,t=performance.now();
+ clouds.forEach(function(c){c.x-=c.v*dt;if(c.x<-90){c.x=W+60;c.y=22+Math.random()*74;}});
+ birds.forEach(function(b){b.x+=b.v*dt;if(b.x>W+30){b.x=-30;b.y=36+Math.random()*56;}});
+ var playing=['idle','casting','waiting','bite','fight'].indexOf(state)>=0;
+ if(playing){
+  timeLeft-=dt;
+  if(timeLeft<=0){
+   timeLeft=0;
+   if(state!=='fight'){syncHud();gameOver();}
+  }
+  syncHud();
+ }
+ if(state==='casting'){
+  castT+=dt/0.72;
+  var k=Math.min(castT,1);
+  bobber.x=castFrom.x+(castTo.x-castFrom.x)*k;
+  bobber.y=castFrom.y+(castTo.y-castFrom.y)*k-Math.sin(k*Math.PI)*104;
+  if(castT>=1)landBobber();
+ }else if(state==='waiting'){
+  waitT+=dt;
+  if(nibbleT>0)nibbleT-=dt;
+  if(waitT>=nibbleAt&&nibbleAt>0){
+   nibbleAt=-1;nibbleT=0.5;sNibble();
+   ripple(bobber.x,bobber.y);
+   popup(bobber.x,bobber.y-40,'…？','#e0f2fe');
+  }
+  if(waitT>=biteAt)startBite();
+ }else if(state==='bite'){
+  biteWindow-=dt;
+  if(Math.random()<.35)droplets(bobber.x,bobber.y,2);
+  if(biteWindow<=0)escape('アタリを逃した…');
+ }else if(state==='fight'){
+  /* tension control */
+  tension+=(holding?58:-50)*dt;
+  /* fish struggle pushes tension around */
+  var struggle=Math.sin(t*.0021)*currentFish.rarity*3.4+Math.sin(t*.0073)*currentFish.rarity*1.6;
+  tension+=struggle*dt;
+  tension=Math.max(0,Math.min(100,tension));
+  /* zone drifts */
+  zoneCenter=50+Math.sin(t*.00085)*26+Math.sin(t*.0023)*7;
+  var inZone=Math.abs(tension-zoneCenter)<=zoneWidth/2;
+  if(inZone){
+   progress+=dt*(13.5-currentFish.rarity*0.9);
+   strain=Math.max(0,strain-dt*16);
+   reelTick-=dt;
+   if(reelTick<=0){reelTick=.13;sReel();}
+  }else{
+   progress-=dt*3.2;
+   var distOut=Math.abs(tension-zoneCenter)-zoneWidth/2;
+   strain+=dt*(7+distOut*0.55+currentFish.rarity*1.4);
+   if(tension<=1||tension>=99)strain+=dt*22;
+  }
+  progress=Math.max(0,Math.min(100,progress));
+  strain=Math.max(0,strain);
+  /* fish shadow thrashes toward pier as progress grows */
+  var targetX=bobber.x-(bobber.x-150)*(progress/100);
+  fishShadowX+=(targetX+Math.sin(t*.01)*16-fishShadowX)*Math.min(dt*3.2,1);
+  splashT-=dt;
+  if(splashT<=0){splashT=.28+Math.random()*.3;droplets(fishShadowX,SEA+24,7);ripple(fishShadowX,SEA+26);}
+  if(strain>=100){escape('糸が切れた…！');}
+  else if(progress>=100){landFish();}
+ }
+ particles.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.075;p.life-=.03;});
+ particles=particles.filter(function(p){return p.life>0;});
+ popups.forEach(function(p){p.y-=.75;p.life-=.016;});
+ popups=popups.filter(function(p){return p.life>0;});
+ ripples.forEach(function(r){r.r+=dt*46;r.life-=dt*1.15;});
+ ripples=ripples.filter(function(r){return r.life>0;});
+ if(shake>0)shake*=.86;
+}
+
+/* ---- drawing ---- */
+function drawFisherman(t){
+ var bobY=Math.sin(t*.003)*1.6;
+ ctx.save();ctx.translate(74,SEA-2+bobY*.3);
+ /* legs */
+ ctx.strokeStyle='#334155';ctx.lineWidth=9;ctx.lineCap='round';
+ ctx.beginPath();ctx.moveTo(-4,-34);ctx.lineTo(-9,0);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(7,-34);ctx.lineTo(14,0);ctx.stroke();
+ /* boots */
+ ctx.fillStyle='#f59e0b';
+ ctx.fillRect(-16,-6,15,7);ctx.fillRect(8,-6,15,7);
+ /* body: raincoat */
+ var g=ctx.createLinearGradient(0,-86,0,-30);
+ g.addColorStop(0,'#fbbf24');g.addColorStop(1,'#d97706');
+ ctx.fillStyle=g;
+ ctx.beginPath();
+ ctx.moveTo(-16,-32);ctx.quadraticCurveTo(-19,-74,-8,-84);
+ ctx.lineTo(13,-84);ctx.quadraticCurveTo(21,-70,17,-32);
+ ctx.closePath();ctx.fill();
+ ctx.strokeStyle='rgba(146,64,14,.6)';ctx.lineWidth=2.4;
+ ctx.beginPath();ctx.moveTo(2,-82);ctx.lineTo(2,-34);ctx.stroke();
+ /* head */
+ ctx.fillStyle='#fcd9b8';
+ ctx.beginPath();ctx.arc(3,-97,15,0,Math.PI*2);ctx.fill();
+ /* hat */
+ ctx.fillStyle='#0ea5e9';
+ ctx.beginPath();ctx.ellipse(3,-108,21,6.4,0,0,Math.PI*2);ctx.fill();
+ ctx.beginPath();ctx.arc(3,-109,12.5,Math.PI,0);ctx.fill();
+ ctx.fillStyle='#0369a1';ctx.fillRect(-9.5,-112,25,4.6);
+ /* face */
+ ctx.fillStyle='#1c1917';
+ ctx.beginPath();ctx.arc(10,-98,2.1,0,Math.PI*2);ctx.fill();
+ ctx.strokeStyle='#1c1917';ctx.lineWidth=1.9;
+ ctx.beginPath();
+ if(state==='fight'||state==='bite')ctx.arc(12,-90,3.4,0,Math.PI*2);
+ else ctx.arc(10,-92,4.4,0.15*Math.PI,0.8*Math.PI);
+ ctx.stroke();
+ ctx.fillStyle='rgba(244,114,182,.55)';
+ ctx.beginPath();ctx.ellipse(4,-91,4.4,2.7,0,0,Math.PI*2);ctx.fill();
+ /* arms to rod handle */
+ var lean=state==='fight'?-4:0;
+ ctx.strokeStyle='#d97706';ctx.lineWidth=8.4;
+ ctx.beginPath();ctx.moveTo(10,-72);ctx.lineTo(34+lean,-62);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(8,-62);ctx.lineTo(27+lean,-50);ctx.stroke();
+ ctx.fillStyle='#fcd9b8';
+ ctx.beginPath();ctx.arc(34+lean,-62,5,0,Math.PI*2);ctx.fill();
+ ctx.restore();
+ /* rod */
+ var hand={x:108+(state==='fight'?-4:0),y:SEA-64+bobY*.3};
+ var tip=rodTip();
+ var bend=state==='fight'?26+Math.sin(t*.02)*5:state==='bite'?14:5;
+ ctx.strokeStyle='#7c4a21';ctx.lineWidth=4.4;ctx.lineCap='round';
+ ctx.beginPath();ctx.moveTo(hand.x-16,hand.y+13);
+ ctx.quadraticCurveTo(hand.x+34,hand.y-26,tip.x,tip.y+bend*.35);ctx.stroke();
+ ctx.strokeStyle='#a16207';ctx.lineWidth=2.2;
+ ctx.beginPath();ctx.moveTo(hand.x+8,hand.y-8);
+ ctx.quadraticCurveTo(hand.x+40,hand.y-30,tip.x,tip.y+bend*.35);ctx.stroke();
+ /* reel */
+ ctx.fillStyle='#475569';ctx.beginPath();ctx.arc(hand.x+2,hand.y+4,6.4,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#cbd5e1';ctx.beginPath();ctx.arc(hand.x+2,hand.y+4,2.8,0,Math.PI*2);ctx.fill();
+ return{x:tip.x,y:tip.y+bend*.35};
+}
+function drawGauge(){
+ if(state!=='fight')return;
+ var gx=70,gw=W-140,gy=H-44,gh=20;
+ ctx.save();
+ ctx.fillStyle='rgba(3,24,38,.66)';
+ ctx.beginPath();
+ if(ctx.roundRect)ctx.roundRect(gx-14,gy-34,gw+28,gh+58,16);else ctx.rect(gx-14,gy-34,gw+28,gh+58);
+ ctx.fill();
+ ctx.font='800 12px sans-serif';ctx.textAlign='left';ctx.fillStyle='#e0f2fe';
+ ctx.fillText('ゲージを緑ゾーンに！',gx,gy-14);
+ ctx.textAlign='right';
+ ctx.fillStyle=strain>62?'#fca5a5':'#bae6fd';
+ ctx.fillText('糸の限界 '+Math.round(strain)+'%',gx+gw,gy-14);
+ /* track */
+ ctx.fillStyle='rgba(255,255,255,.18)';
+ ctx.beginPath();
+ if(ctx.roundRect)ctx.roundRect(gx,gy,gw,gh,10);else ctx.rect(gx,gy,gw,gh);
+ ctx.fill();
+ /* zone */
+ var zx=gx+gw*(zoneCenter-zoneWidth/2)/100,zw=gw*zoneWidth/100;
+ var inZone=Math.abs(tension-zoneCenter)<=zoneWidth/2;
+ ctx.fillStyle=inZone?'#4ade80':'rgba(74,222,128,.55)';
+ ctx.beginPath();
+ if(ctx.roundRect)ctx.roundRect(zx,gy,zw,gh,10);else ctx.rect(zx,gy,zw,gh);
+ ctx.fill();
+ /* tension marker (fish icon position) */
+ var mx=gx+gw*tension/100;
+ ctx.fillStyle='#fff';ctx.strokeStyle=inZone?'#16a34a':'#e11d48';ctx.lineWidth=3;
+ ctx.beginPath();ctx.arc(mx,gy+gh/2,13,0,Math.PI*2);ctx.fill();ctx.stroke();
+ ctx.font='15px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+ ctx.fillText('🐟',mx,gy+gh/2+1);
+ /* progress bar */
+ var py=gy+gh+9;
+ ctx.fillStyle='rgba(255,255,255,.18)';ctx.fillRect(gx,py,gw,8);
+ var pg=ctx.createLinearGradient(gx,0,gx+gw,0);
+ pg.addColorStop(0,'#38bdf8');pg.addColorStop(1,'#4ade80');
+ ctx.fillStyle=pg;ctx.fillRect(gx,py,gw*progress/100,8);
+ ctx.font='800 10px sans-serif';ctx.textAlign='left';ctx.fillStyle='#e0f2fe';
+ ctx.fillText('巻き上げ '+Math.round(progress)+'%',gx,py+19);
+ /* strain warning flash */
+ if(strain>72&&Math.sin(performance.now()*.03)>0){
+  ctx.font='900 15px sans-serif';ctx.textAlign='center';ctx.fillStyle='#fca5a5';
+  ctx.fillText('⚠ 糸が切れそう！',W/2,gy-52);
+ }
+ ctx.restore();
+}
+function draw(t){
+ ctx.save();
+ if(shake>.5)ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);
+ /* dawn sky */
+ var sky=ctx.createLinearGradient(0,0,0,SEA);
+ sky.addColorStop(0,'#1d4e89');sky.addColorStop(.55,'#5aa7d6');sky.addColorStop(.88,'#f6c177');sky.addColorStop(1,'#f9d976');
+ ctx.fillStyle=sky;ctx.fillRect(-18,-18,W+36,SEA+18);
+ var sunX=392,sunY=SEA-52;
+ var sg=ctx.createRadialGradient(sunX,sunY,6,sunX,sunY,92);
+ sg.addColorStop(0,'rgba(255,248,205,.95)');sg.addColorStop(.4,'rgba(253,224,71,.42)');sg.addColorStop(1,'rgba(253,224,71,0)');
+ ctx.fillStyle=sg;ctx.beginPath();ctx.arc(sunX,sunY,92,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#fff7cc';ctx.beginPath();ctx.arc(sunX,sunY,25,0,Math.PI*2);ctx.fill();
+ clouds.forEach(function(c){
+  ctx.fillStyle='rgba(255,255,255,.88)';
+  ctx.beginPath();
+  ctx.ellipse(c.x,c.y,29*c.s,12*c.s,0,0,Math.PI*2);
+  ctx.ellipse(c.x-19*c.s,c.y+4*c.s,19*c.s,9.5*c.s,0,0,Math.PI*2);
+  ctx.ellipse(c.x+20*c.s,c.y+4*c.s,21*c.s,10*c.s,0,0,Math.PI*2);
+  ctx.fill();
+ });
+ /* birds */
+ ctx.strokeStyle='rgba(15,45,70,.75)';ctx.lineWidth=2.2;ctx.lineCap='round';
+ birds.forEach(function(b){
+  var flap=Math.sin(t*.012+b.ph)*4.4;
+  ctx.beginPath();
+  ctx.moveTo(b.x-9,b.y-flap);ctx.quadraticCurveTo(b.x-3,b.y+2,b.x,b.y);
+  ctx.quadraticCurveTo(b.x+3,b.y+2,b.x+9,b.y-flap);ctx.stroke();
+ });
+ /* distant island + lighthouse */
+ ctx.fillStyle='rgba(30,80,90,.72)';
+ ctx.beginPath();ctx.ellipse(452,SEA+2,86,26,0,Math.PI,0);ctx.fill();
+ ctx.fillStyle='#f8fafc';ctx.fillRect(438,SEA-58,13,40);
+ ctx.fillStyle='#e11d48';ctx.fillRect(438,SEA-48,13,8);ctx.fillRect(438,SEA-34,13,8);
+ ctx.fillStyle='#334155';ctx.beginPath();ctx.moveTo(435,SEA-58);ctx.lineTo(444.5,SEA-68);ctx.lineTo(454,SEA-58);ctx.closePath();ctx.fill();
+ ctx.fillStyle='rgba(253,230,138,'+(0.55+0.4*Math.sin(t*.004))+')';
+ ctx.beginPath();ctx.arc(444.5,SEA-61,3.6,0,Math.PI*2);ctx.fill();
+ /* sea */
+ var sea=ctx.createLinearGradient(0,SEA,0,H);
+ sea.addColorStop(0,'#2b8fb8');sea.addColorStop(.35,'#14719c');sea.addColorStop(1,'#083a5c');
+ ctx.fillStyle=sea;ctx.fillRect(-18,SEA,W+36,H-SEA+18);
+ /* sun glitter */
+ ctx.fillStyle='rgba(255,240,180,.5)';
+ for(var i=0;i<26;i++){
+  var gx2=330+((i*53.7)%130),gy2=SEA+8+((i*29.3+t*.012)%(H-SEA-18));
+  var len=7+((i*37)%18)*(1-(gy2-SEA)/(H-SEA)*.5);
+  ctx.fillRect(gx2-len/2,gy2,len,2.2);
+ }
+ /* waves */
+ ctx.strokeStyle='rgba(255,255,255,.34)';ctx.lineWidth=2.2;ctx.lineCap='round';
+ for(var wv=0;wv<4;wv++){
+  var wy=SEA+16+wv*30,off=(t*(.018+wv*.006))%56;
+  ctx.beginPath();
+  for(var x=-56;x<W+56;x+=56){
+   ctx.moveTo(x-off,wy+Math.sin(t*.003+x*.05+wv)*2);
+   ctx.quadraticCurveTo(x-off+14,wy-5,x-off+28,wy+Math.sin(t*.003+x*.05+wv)*2);
+  }
+  ctx.stroke();
+ }
+ /* underwater fish silhouettes (ambient) */
+ ctx.fillStyle='rgba(6,50,80,.4)';
+ for(var f=0;f<4;f++){
+  var fx=((t*.016*(1+f*.22)+f*173)%(W+90))-45;
+  var fy=SEA+56+f*22+Math.sin(t*.004+f*2)*5;
+  ctx.save();ctx.translate(fx,fy);ctx.scale(f%2?-1:1,1);
+  ctx.beginPath();ctx.ellipse(0,0,15,6.4,0,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();ctx.moveTo(-13,0);ctx.lineTo(-22,-6);ctx.lineTo(-22,6);ctx.closePath();ctx.fill();
+  ctx.restore();
+ }
+ /* pier */
+ ctx.fillStyle='#6b4423';
+ for(var px2=0;px2<5;px2++)ctx.fillRect(8+px2*27,SEA-8,24,9);
+ ctx.fillStyle='#8a5a30';ctx.fillRect(0,SEA-11,142,7);
+ ctx.fillStyle='rgba(255,255,255,.18)';ctx.fillRect(0,SEA-11,142,2.4);
+ ctx.fillStyle='#54331a';
+ ctx.fillRect(16,SEA,11,H-SEA);ctx.fillRect(112,SEA,11,H-SEA);
+ /* bucket */
+ ctx.fillStyle='#e11d48';
+ ctx.beginPath();ctx.moveTo(22,SEA-30);ctx.lineTo(48,SEA-30);ctx.lineTo(44,SEA-10);ctx.lineTo(26,SEA-10);ctx.closePath();ctx.fill();
+ ctx.strokeStyle='#881337';ctx.lineWidth=2.4;
+ ctx.beginPath();ctx.arc(35,SEA-30,12,Math.PI,0);ctx.stroke();
+ ctx.font='15px sans-serif';ctx.textAlign='center';
+ if(caughtCount>0)ctx.fillText('🐟',35,SEA-28);
+ /* ripples */
+ ripples.forEach(function(r){
+  ctx.strokeStyle='rgba(224,242,254,'+(r.life*.75)+')';ctx.lineWidth=2;
+  ctx.beginPath();ctx.ellipse(r.x,r.y,r.r,r.r*.34,0,0,Math.PI*2);ctx.stroke();
+ });
+ var tip=drawFisherman(t);
+ /* line + bobber / hooked fish */
+ var lineTarget=null;
+ if(state==='fight')lineTarget={x:fishShadowX,y:SEA+22};
+ else if(bobber&&(state==='casting'||state==='waiting'||state==='bite'))lineTarget=bobber;
+ if(lineTarget){
+  ctx.strokeStyle='rgba(255,255,255,.82)';ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.moveTo(tip.x,tip.y);
+  var sag=state==='fight'?4:26;
+  ctx.quadraticCurveTo((tip.x+lineTarget.x)/2,Math.max(tip.y,lineTarget.y)+sag,lineTarget.x,lineTarget.y);
+  ctx.stroke();
+ }
+ if(bobber&&(state==='waiting'||state==='bite'||state==='casting')){
+  var dip=state==='bite'?7:(nibbleT>0?3.4:0);
+  var by2=bobber.y+Math.sin(t*.006)*2.2+dip;
+  if(state!=='casting'){
+   ctx.fillStyle='rgba(0,0,0,.22)';
+   ctx.beginPath();ctx.ellipse(bobber.x,bobber.y+5,11,3.6,0,0,Math.PI*2);ctx.fill();
+  }
+  ctx.save();ctx.translate(bobber.x,by2);
+  ctx.fillStyle='#f8fafc';ctx.beginPath();ctx.arc(0,0,7.6,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#e11d48';ctx.beginPath();ctx.arc(0,0,7.6,Math.PI,0);ctx.fill();
+  ctx.fillStyle='#fde68a';ctx.fillRect(-1.4,-15,2.8,8.4);
+  ctx.beginPath();ctx.arc(0,-16,3,0,Math.PI*2);ctx.fill();
+  ctx.restore();
+  if(state==='bite'){
+   var pulse=1+Math.sin(t*.04)*.16;
+   ctx.save();ctx.translate(bobber.x,bobber.y-40);ctx.scale(pulse,pulse);
+   ctx.font='900 42px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+   ctx.lineWidth=7;ctx.strokeStyle='rgba(120,53,15,.85)';ctx.strokeText('！',0,0);
+   ctx.fillStyle='#fde047';ctx.fillText('！',0,0);
+   ctx.restore();
+  }
+ }
+ if(state==='fight'&&currentFish){
+  /* thrashing fish shadow + occasional tail splash */
+  ctx.save();ctx.translate(fishShadowX,SEA+34+Math.sin(t*.02)*3);
+  ctx.rotate(Math.sin(t*.016)*.24);
+  var fs=0.75+currentFish.rarity*.22;
+  ctx.scale(fs,fs);
+  ctx.fillStyle=currentFish.rarity>=5?'rgba(245,158,11,.72)':'rgba(8,60,92,.78)';
+  ctx.beginPath();ctx.ellipse(0,0,30,11,0,0,Math.PI*2);ctx.fill();
+  var tailWag=Math.sin(t*.045)*8;
+  ctx.beginPath();ctx.moveTo(-26,0);ctx.lineTo(-42,-11+tailWag);ctx.lineTo(-42,11+tailWag);ctx.closePath();ctx.fill();
+  ctx.beginPath();ctx.moveTo(-2,-9);ctx.quadraticCurveTo(6,-19,14,-8);ctx.closePath();ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,.85)';
+  ctx.beginPath();ctx.arc(19,-2.6,2.6,0,Math.PI*2);ctx.fill();
+  ctx.restore();
+  if(Math.random()<.25)droplets(fishShadowX,SEA+18,2);
+ }
+ particles.forEach(function(p){ctx.globalAlpha=Math.max(p.life,0);ctx.fillStyle=p.color;
+  ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();});
+ ctx.globalAlpha=1;
+ popups.forEach(function(p){ctx.globalAlpha=Math.max(p.life,0);
+  ctx.font='900 '+(p.big?26:17)+'px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.lineWidth=4.5;ctx.strokeStyle='rgba(0,0,0,.5)';ctx.strokeText(p.text,p.x,p.y);
+  ctx.fillStyle=p.color;ctx.fillText(p.text,p.x,p.y);});
+ ctx.globalAlpha=1;
+ ctx.restore();
+ drawGauge();
+}
+function loop(ts){
+ if(!lastTs)lastTs=ts;var dt=ts-lastTs;lastTs=ts;
+ update(dt);draw(ts);requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+actionBtn.addEventListener('pointerdown',function(e){e.preventDefault();press();});
+actionBtn.addEventListener('pointerup',function(e){e.preventDefault();release();});
+actionBtn.addEventListener('pointerleave',release);
+actionBtn.addEventListener('pointercancel',release);
+cv.addEventListener('pointerdown',function(e){e.preventDefault();press();});
+window.addEventListener('pointerup',release);
+startBtn.addEventListener('click',function(e){e.stopPropagation();start();});
+document.addEventListener('keydown',function(e){
+ if(e.code==='Space'||e.code==='Enter'){
+  e.preventDefault();if(e.repeat)return;press();
+ }
+});
+document.addEventListener('keyup',function(e){
+ if(e.code==='Space'||e.code==='Enter')release();
+});
+document.addEventListener('touchmove',function(e){if(e.target.closest&&e.target.closest('#overlay'))return;e.preventDefault();},{passive:false});
+})();
+</script>
+</body>
+</html>
