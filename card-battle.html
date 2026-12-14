@@ -703,30 +703,30 @@ function drawZen(x,y,r,expr,flash){
   ctx.closePath();ctx.fill();ctx.stroke();});
  [-1,1].forEach(sd=>{
   ctx.fillStyle='rgba(255,140,165,.3)';
-  ctx.beginPath();ctx.ellipse(sd*r*.35,-r*.37,r*.1,r*.055,0,0,TAU);ctx.fill();});
+  ctx.beginPath();ctx.ellipse(sd*r*.35,-r*.32,r*.1,r*.055,0,0,TAU);ctx.fill();});
  /* --- 顔: 目は顔幅の約1/4、ハイライト1点、眉と小さな口で表情 --- */
  ctx.strokeStyle='#3a2110';ctx.fillStyle='#3a2110';ctx.lineCap='round';
- const ex=r*.2,ey=-r*.55;
+ const ex=r*.2,ey=-r*.49;
  const brow=(mode)=>{ctx.strokeStyle='#5d3a20';ctx.lineWidth=Math.max(2.6,r*.06);
   [-1,1].forEach(sd=>{ctx.beginPath();
-   if(mode==='angry'){ctx.moveTo(sd*r*.34,-r*.78);ctx.lineTo(sd*r*.09,-r*.7);}
-   else if(mode==='up'){ctx.moveTo(sd*r*.34,-r*.74);ctx.quadraticCurveTo(sd*r*.2,-r*.82,sd*r*.08,-r*.75);}
-   else{ctx.moveTo(sd*r*.33,-r*.73);ctx.quadraticCurveTo(sd*r*.2,-r*.78,sd*r*.08,-r*.74);}
+   if(mode==='angry'){ctx.moveTo(sd*r*.34,-r*.72);ctx.lineTo(sd*r*.09,-r*.64);}
+   else if(mode==='up'){ctx.moveTo(sd*r*.34,-r*.68);ctx.quadraticCurveTo(sd*r*.2,-r*.76,sd*r*.08,-r*.69);}
+   else{ctx.moveTo(sd*r*.33,-r*.67);ctx.quadraticCurveTo(sd*r*.2,-r*.72,sd*r*.08,-r*.68);}
    ctx.stroke();});};
  if(expr==='joy'){brow('up');ctx.strokeStyle='#3a2110';ctx.lineWidth=Math.max(3.2,r*.075);
-  [-1,1].forEach(sd=>{ctx.beginPath();ctx.arc(sd*ex,-r*.46,r*.12,Math.PI*1.1,Math.PI*1.9);ctx.stroke();});
-  ctx.fillStyle='#7b1f2b';ctx.beginPath();ctx.ellipse(0,-r*.32,r*.1,r*.11,0,0,TAU);ctx.fill();
-  ctx.fillStyle='#ff9e9e';ctx.beginPath();ctx.ellipse(0,-r*.26,r*.06,r*.04,0,0,TAU);ctx.fill();}
+  [-1,1].forEach(sd=>{ctx.beginPath();ctx.arc(sd*ex,-r*.4,r*.12,Math.PI*1.1,Math.PI*1.9);ctx.stroke();});
+  ctx.fillStyle='#7b1f2b';ctx.beginPath();ctx.ellipse(0,-r*.27,r*.1,r*.11,0,0,TAU);ctx.fill();
+  ctx.fillStyle='#ff9e9e';ctx.beginPath();ctx.ellipse(0,-r*.21,r*.06,r*.04,0,0,TAU);ctx.fill();}
  else if(expr==='hurt'){brow('angry');ctx.strokeStyle='#3a2110';ctx.lineWidth=Math.max(3.2,r*.075);
   [-1,1].forEach(sd=>{ctx.beginPath();
    ctx.moveTo(sd*ex-r*.085,ey-r*.085);ctx.lineTo(sd*ex+r*.085,ey+r*.085);
    ctx.moveTo(sd*ex+r*.085,ey-r*.085);ctx.lineTo(sd*ex-r*.085,ey+r*.085);ctx.stroke();});
   ctx.lineWidth=Math.max(2.6,r*.06);ctx.beginPath();
-  ctx.moveTo(-r*.09,-r*.3);ctx.lineTo(-r*.03,-r*.35);ctx.lineTo(r*.03,-r*.3);ctx.lineTo(r*.09,-r*.35);ctx.stroke();}
+  ctx.moveTo(-r*.09,-r*.25);ctx.lineTo(-r*.03,-r*.3);ctx.lineTo(r*.03,-r*.25);ctx.lineTo(r*.09,-r*.3);ctx.stroke();}
  else if(blink){brow('soft');ctx.strokeStyle='#3a2110';ctx.lineWidth=Math.max(3.2,r*.075);
   [-1,1].forEach(sd=>{ctx.beginPath();ctx.arc(sd*ex,ey-r*.09,r*.115,Math.PI*.15,Math.PI*.85);ctx.stroke();});
   ctx.lineWidth=Math.max(2.6,r*.06);
-  ctx.beginPath();ctx.arc(0,-r*.4,r*.1,Math.PI*.2,Math.PI*.8);ctx.stroke();}
+  ctx.beginPath();ctx.arc(0,-r*.35,r*.1,Math.PI*.2,Math.PI*.8);ctx.stroke();}
  else{[-1,1].forEach(sd=>{
    ctx.fillStyle=grad(sd*ex,ey-r*.16,sd*ex,ey+r*.16,[[0,'#241105'],[.45,'#6d3410'],[1,'#c47a2e']]);
    ctx.beginPath();ctx.ellipse(sd*ex,ey,r*.125,r*.155,0,0,TAU);ctx.fill();
@@ -736,43 +736,43 @@ function drawZen(x,y,r,expr,flash){
    ctx.fillStyle='#fff';circle(sd*ex-r*.04,ey-r*.065,r*.04);ctx.fill();});
   if(expr==='resolve'||expr==='pinch'){brow('angry');
    ctx.strokeStyle='#3a2110';ctx.lineWidth=Math.max(2.8,r*.065);
-   ctx.beginPath();ctx.moveTo(-r*.09,-r*.3);ctx.lineTo(r*.09,-r*.3);ctx.stroke();
+   ctx.beginPath();ctx.moveTo(-r*.09,-r*.25);ctx.lineTo(r*.09,-r*.25);ctx.stroke();
    if(expr==='pinch'){const drip=(tGlobal%1.2)/1.2;
     ctx.fillStyle='#4fc3f7';ctx.beginPath();
     ctx.ellipse(r*.57,-r*.8+drip*r*.26,r*.05,r*.085,0,0,TAU);ctx.fill();}}
   else{brow('soft');ctx.strokeStyle='#3a2110';ctx.lineWidth=Math.max(2.6,r*.06);
-   ctx.beginPath();ctx.arc(0,-r*.4,r*.11,Math.PI*.2,Math.PI*.8);ctx.stroke();}}
+   ctx.beginPath();ctx.arc(0,-r*.35,r*.11,Math.PI*.2,Math.PI*.8);ctx.stroke();}}
  ctx.strokeStyle='rgba(170,110,60,.8)';ctx.lineWidth=lw*.6;
- ctx.beginPath();ctx.arc(r*.015,-r*.44,r*.03,.3,2.2);ctx.stroke();
+ ctx.beginPath();ctx.arc(r*.015,-r*.38,r*.03,.3,2.2);ctx.stroke();
  /* --- 髪: 大きな毛束4つの柔らかいシルエット、前髪は額を出して目にかからない --- */
  const hairPath=()=>{ctx.beginPath();
   ctx.moveTo(-r*.54,-r*.58);
-  ctx.quadraticCurveTo(-r*.6,-r*.92,-r*.4,-r*1.04);
-  ctx.quadraticCurveTo(-r*.3,-r*.94,-r*.2,-r*.96);
-  ctx.quadraticCurveTo(-r*.12,-r*1.16,r*.04,-r*1.14);
-  ctx.quadraticCurveTo(r*.12,-r*1.0,r*.2,-r*.97);
-  ctx.quadraticCurveTo(r*.32,-r*1.1,r*.44,-r*1.0);
-  ctx.quadraticCurveTo(r*.58,-r*.94,r*.55,-r*.6);
-  ctx.quadraticCurveTo(r*.46,-r*.72,r*.34,-r*.76);
-  ctx.quadraticCurveTo(r*.2,-r*.86,r*.06,-r*.8);
-  ctx.quadraticCurveTo(-r*.02,-r*.88,-r*.14,-r*.82);
-  ctx.quadraticCurveTo(-r*.3,-r*.88,-r*.42,-r*.74);
-  ctx.quadraticCurveTo(-r*.5,-r*.68,-r*.54,-r*.58);
+  ctx.quadraticCurveTo(-r*.6,-r*.98,-r*.4,-r*1.1);
+  ctx.quadraticCurveTo(-r*.3,-r*1.0,-r*.2,-r*1.02);
+  ctx.quadraticCurveTo(-r*.12,-r*1.24,r*.04,-r*1.22);
+  ctx.quadraticCurveTo(r*.12,-r*1.06,r*.2,-r*1.03);
+  ctx.quadraticCurveTo(r*.32,-r*1.18,r*.44,-r*1.06);
+  ctx.quadraticCurveTo(r*.58,-r*1.0,r*.55,-r*.6);
+  ctx.quadraticCurveTo(r*.46,-r*.8,r*.34,-r*.86);
+  ctx.quadraticCurveTo(r*.2,-r*.94,r*.06,-r*.9);
+  ctx.quadraticCurveTo(-r*.02,-r*.96,-r*.14,-r*.92);
+  ctx.quadraticCurveTo(-r*.3,-r*.96,-r*.42,-r*.84);
+  ctx.quadraticCurveTo(-r*.5,-r*.76,-r*.54,-r*.58);
   ctx.closePath();};
  ctx.fillStyle=grad(-r*.5,-r*1.16,r*.55,-r*.55,[[0,'#b57a45'],[.4,'#8a5a33'],[.75,'#5d3a20'],[1,'#3a2a4a']]);
  ctx.strokeStyle='#2a180a';ctx.lineWidth=lw;ctx.lineJoin='round';
  hairPath();ctx.fill();
  ctx.save();hairPath();ctx.clip();
  ctx.strokeStyle='rgba(255,210,150,.55)';ctx.lineWidth=r*.07;ctx.lineCap='round';
- [[-.34,-1.0,-.26,-.84],[-.02,-1.08,.0,-.88],[.3,-1.02,.26,-.84]].forEach(st=>{
+ [[-.34,-1.06,-.26,-.94],[-.02,-1.16,.0,-.98],[.3,-1.1,.26,-.94]].forEach(st=>{
   ctx.beginPath();ctx.moveTo(st[0]*r,st[1]*r);
   ctx.quadraticCurveTo((st[0]+st[2])/2*r+r*.04,(st[1]+st[3])/2*r,st[2]*r,st[3]*r);ctx.stroke();});
  ctx.fillStyle='rgba(52,48,140,.26)';
  ctx.beginPath();ctx.ellipse(r*.42,-r*.72,r*.17,r*.26,.4,0,TAU);ctx.fill();
  ctx.restore();hairPath();ctx.stroke();
  ctx.strokeStyle='rgba(255,224,160,.9)';ctx.lineWidth=lw*.8;ctx.lineCap='round';
- ctx.beginPath();ctx.moveTo(-r*.46,-r*.98);
- ctx.quadraticCurveTo(-r*.2,-r*1.12,r*.06,-r*1.1);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(-r*.46,-r*1.04);
+ ctx.quadraticCurveTo(-r*.2,-r*1.2,r*.06,-r*1.18);ctx.stroke();
  /* --- マフラー首巻き＋結び目＋短い垂れ（胴体を潰さない） --- */
  ctx.fillStyle=grad(-r*.45,-r*.2,r*.48,r*.12,[[0,'#8fdcfa'],[.45,'#29b6f6'],[1,'#1d4d9e']]);
  ctx.strokeStyle='#17457e';ctx.lineWidth=lw*.9;ctx.lineJoin='round';
@@ -1851,13 +1851,13 @@ refreshHud();
  /* 頭 */
  +'<ellipse cx="60" cy="42" rx="26" ry="24" fill="url(#zg)" stroke="#a86a38" stroke-width="2.4"/>'
  +'<path d="M36 34 Q33 46 38 56 Q35 44 37 36 Z M84 34 Q87 46 82 56 Q85 44 83 36 Z" fill="#6d4525" stroke="#2e1a0c" stroke-width="1.8" stroke-linejoin="round"/>'
- +'<ellipse cx="43" cy="52" rx="4.6" ry="2.5" fill="#ff8ca5" opacity=".35"/><ellipse cx="77" cy="52" rx="4.6" ry="2.5" fill="#ff8ca5" opacity=".35"/>'
- +'<ellipse cx="50" cy="44" rx="3.6" ry="5" fill="#4a2408"/><ellipse cx="70" cy="44" rx="3.6" ry="5" fill="#4a2408"/>'
- +'<circle cx="48.8" cy="41.8" r="1.4" fill="#fff"/><circle cx="68.8" cy="41.8" r="1.4" fill="#fff"/>'
- +'<path d="M44 36.5 Q50 34 55 36.5 M65 36.5 Q70 34 76 36.5" stroke="#5d3a20" stroke-width="2.6" fill="none" stroke-linecap="round"/>'
- +'<path d="M54.5 53.5 Q60 57.5 65.5 53.5" stroke="#3a2110" stroke-width="2.6" fill="none" stroke-linecap="round"/>'
+ +'<ellipse cx="43" cy="54" rx="4.6" ry="2.5" fill="#ff8ca5" opacity=".35"/><ellipse cx="77" cy="54" rx="4.6" ry="2.5" fill="#ff8ca5" opacity=".35"/>'
+ +'<ellipse cx="50" cy="46" rx="3.6" ry="5" fill="#4a2408"/><ellipse cx="70" cy="46" rx="3.6" ry="5" fill="#4a2408"/>'
+ +'<circle cx="48.8" cy="43.8" r="1.4" fill="#fff"/><circle cx="68.8" cy="43.8" r="1.4" fill="#fff"/>'
+ +'<path d="M44 38 Q50 35.5 55 38 M65 38 Q70 35.5 76 38" stroke="#5d3a20" stroke-width="2.6" fill="none" stroke-linecap="round"/>'
+ +'<path d="M54.5 55 Q60 59 65.5 55" stroke="#3a2110" stroke-width="2.6" fill="none" stroke-linecap="round"/>'
  /* 髪: 大きな毛束・額を出す */
- +'<path d="M34 44 C30 28 36 17 45 13 C47 19 51 21 55 19 C57 11 64 9 68 14 C72 10 79 12 81 18 C88 19 91 30 86 44 C82 34 76 30 70 31 C66 27 59 28 55 31 C49 29 41 31 37 38 C35.5 40 34.5 42 34 44 Z" fill="url(#zh)" stroke="#2a180a" stroke-width="2.4" stroke-linejoin="round"/>'
+ +'<path d="M34 44 C30 28 36 17 45 13 C47 19 51 21 55 19 C57 11 64 9 68 14 C72 10 79 12 81 18 C88 19 91 30 86 44 C82 34 76 26 70 27 C66 23 59 24 55 27 C49 25 41 27 37 34 C35.5 40 34.5 42 34 44 Z" fill="url(#zh)" stroke="#2a180a" stroke-width="2.4" stroke-linejoin="round"/>'
  +'<path d="M40 18 C48 12 60 10 70 13" stroke="#ffe0a0" stroke-width="2.6" fill="none" stroke-linecap="round"/>'
  /* 首巻き＋結び目＋短い垂れ */
  +'<ellipse cx="60" cy="66" rx="21" ry="7.5" fill="#29b6f6" stroke="#17457e" stroke-width="2.4"/>'
