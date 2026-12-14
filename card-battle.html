@@ -49,8 +49,9 @@ canvas{display:block;width:100%;height:100%;border-radius:18px;box-shadow:0 18px
 <canvas id="cv"></canvas>
 <div id="overlay">
 <h1 id="ovTitle">Zen カードバトル</h1>
-<p id="ovText">星札（ほしふだ）トーナメント開幕！<br>師匠カメじいのもとで修行したゼンは、<br>ライバルのミラと競い、頂点を目指す。</p>
+<p id="ovText">星札（ほしふだ）トーナメント開幕！<br>師匠カメじいのもとで修行したゼンは、<br>ライバルのミラと競い、頂点を目指す。<br>会場は空の浮島――いつか翼で羽ばたいて、<br>空でつながった世界を自由に巡るのが夢。</p>
 <div id="result"></div><div id="newBest"></div>
+<div id="wingsMount"></div>
 <button class="btn" id="startBtn">スタート</button>
 </div>
 </div>
@@ -58,6 +59,7 @@ canvas{display:block;width:100%;height:100%;border-radius:18px;box-shadow:0 18px
 <div id="bar"><button id="pauseBtn">⏸ 一時停止</button><button id="restartBtn">↻ リスタート</button></div>
 <div id="hint">カードをタップ／数字キー1〜5で使用　ターン終了はボタンかSpace</div>
 <script src="keyvisual.js"></script>
+<script src="wings.js"></script>
 <script>
 
 "use strict";
@@ -123,7 +125,8 @@ function addScore(n,x,y){score+=n;if(x!==undefined)popup(x,y,'+'+n,'#ffe082',17)
 function doShake(n){shake=Math.max(shake,n);}
 function doFlash(c,a){flashColor=c||'#fff';flash=Math.max(flash,a===undefined?.45:a);}
 function schedule(sec,fn){timers.push({t:sec,fn});}
-function showOverlay(title,text,btn){ovTitle.innerHTML=title;ovText.innerHTML=text;startBtn.textContent=btn||'スタート';overlay.classList.remove('hidden');}
+function showOverlay(title,text,btn){ovTitle.innerHTML=title;ovText.innerHTML=text;startBtn.textContent=btn||'スタート';overlay.classList.remove('hidden');
+ if(window.ZenWings){ZenWings.check();ZenWings.refreshAll();}}
 function hideOverlay(){overlay.classList.add('hidden');resultEl.textContent='';newBestEl.textContent='';}
 function endGame(title,reason,win){
  if(state==='over')return;state='over';
@@ -305,18 +308,19 @@ const ENEMIES=[
 const MIRA={name:'ミラ',kind:'mira',body:'#8e24aa',belly:'#e1bee7',dark:'#4a148c',opts:{},lose:'やるじゃない、ゼン！本当に強くなったね！'};
 /* ---------- story: chapters (wave -> chapter) ---------- */
 const CHAPTERS={
- 1:{ch:1,head:'第1章「予選突破」星札大会、開幕！',line:'ぷるぷる！予選は通さないぞ！',sub:'カメじい「次の行動をよく見るんじゃ」'},
+ 1:{ch:1,head:'第1章「予選突破」空の浮島で星札大会、開幕！',line:'ぷるぷる！予選は通さないぞ！',sub:'カメじい「次の行動をよく見るんじゃ」'},
  3:{ch:2,head:'第2章「ミラとの再会」ライバル登場',line:'ゼン、久しぶり。手加減しないよ！',sub:'カメじい「ミラは読みが鋭い。気をつけい」'},
  5:{ch:3,head:'第3章「強敵の壁」会場が熱くなる',line:'がはは！ここからが本当の勝負だ！',sub:'カメじい「守りも攻めのうちじゃぞ」'},
  8:{ch:4,head:'第4章「星札の記憶」カードが光る…',line:'キキッ…その星の光、懐かしい…',sub:'カメじい「星札が何か思い出しとるのう」'},
- 10:{ch:5,head:'第5章「決勝の舞台へ」決着の時！',line:'決勝で会えたね。全力で来なさい！',sub:'カメじい「ぽよっと行くんじゃ、ゼン！」'},
+ 10:{ch:5,head:'第5章「決勝の舞台へ」決着の時！',line:'決勝で会えたね。全力で来なさい！',sub:'カメじい「空の果てまで、ぽよっと羽ばたくんじゃ、ゼン！」'},
 };
 const CH_TITLES=['','予選突破','ミラとの再会','強敵の壁','星札の記憶','決勝の舞台へ'];
 let storyChapter=parseInt(localStorage.getItem('mg_story_'+SLUG)||'0',10)||0;
 let bubble=null,zenExpr='normal',zenExprT=0;
 function showBubble(head,who,line,sub,dur){bubble={head:head,who:who,line:line,sub:sub,t:dur||3.4,max:dur||3.4};}
 function storyWave(w){const c=CHAPTERS[w];if(!c)return;
- if(c.ch>storyChapter){storyChapter=c.ch;localStorage.setItem('mg_story_'+SLUG,String(storyChapter));}
+ if(c.ch>storyChapter){storyChapter=c.ch;localStorage.setItem('mg_story_'+SLUG,String(storyChapter));
+  if(window.ZenWings){ZenWings.check();ZenWings.refreshAll();}}
  showBubble(c.head,E?E.name.replace(' ★',''):'',c.line,c.sub,3.8);}
 function setZenExpr(e,dur){zenExpr=e;zenExprT=dur||1.1;}
 let P,E,deck,hand,discard,energy,maxEnergy,wave,turn,busy,reward,hover=-1;
@@ -348,7 +352,10 @@ function drawCards(n){
  }
 }
 function startTurn(){
- turn++;energy=maxEnergy;P.block=0;
+ turn++;energy=maxEnergy;
+ /* ツバサ恩恵: 各ウェーブ開始時(turn=1)にブロック+3 */
+ P.block=(turn===1&&window.ZenWings&&ZenWings.equipped())?3:0;
+ if(P.block>0)popup(112,196,'🪽 ツバサの風 ブロック+3','#8be9fd',15);
  if(P.poison>0){hurtPlayer(P.poison,'毒');P.poison=Math.max(0,P.poison-1);if(state!=='play')return;}
  if(E.poison>0){damageEnemy(E.poison,true);E.poison=Math.max(0,E.poison-1);if(!E||E.hp<=0)return;}
  drawCards(5);busy=false;logMsg='あなたのターン';
@@ -572,6 +579,8 @@ function drawZen(x,y,r,expr,flash){
  dropShadow(r*.8,r*1.08);
  const br=Math.sin(tGlobal*3.2)*.016;
  ctx.rotate(atk*.1);ctx.scale(1+br,1-br);
+ /* ツバサ: 体・マフラーより後ろ。原点=(x,y)キャラ中心、r=半身長目安、右向き(face=1)、t=ms */
+ if(window.ZenWings)ZenWings.draw(ctx,0,0,r,1,tGlobal*1000);
  /* --- big blue scarf streaming behind: two layered ribbons, fold shading --- */
  const wv=Math.sin(tGlobal*5.2)*r*.11,wv2=Math.sin(tGlobal*5.2+1.4)*r*.14;
  const ribbon=(dy,len,wid,c0,c1,c2,wave)=>{
@@ -1357,6 +1366,41 @@ function drawArena(){
  for(let i=0;i<5;i++){const bx=96+i*46+Math.sin(tGlobal*.3+i)*6,by=104+hash(i*3)*36+Math.sin(tGlobal*2+i)*2.4,fl=Math.sin(tGlobal*7+i*1.7)*3;
   ctx.beginPath();ctx.moveTo(bx-7,by+fl);ctx.quadraticCurveTo(bx-2,by-3,bx,by);
   ctx.quadraticCurveTo(bx+2,by-3,bx+7,by+fl);ctx.stroke();}
+ /* 空の世界: 遠くの浮島（岩の逆円錐＋草地＋小さな木＋滝） */
+ const floatIsland=(ix,iy,sc,ph)=>{
+  const bob=Math.sin(tGlobal*.7+ph)*3.2,x=ix,y=iy+bob;
+  ctx.fillStyle='rgba(190,225,255,.5)';
+  ctx.beginPath();ctx.moveTo(x+sc*.32,y+sc*.12);
+  ctx.quadraticCurveTo(x+sc*.42,y+sc*.62,x+sc*.36,y+sc*1.05);
+  ctx.lineTo(x+sc*.2,y+sc*1.05);ctx.quadraticCurveTo(x+sc*.24,y+sc*.55,x+sc*.16,y+sc*.14);
+  ctx.closePath();ctx.fill();
+  ctx.fillStyle=grad(x-sc,y,x+sc,y+sc,[[0,'#8a76b8'],[.55,'#5a4a8e'],[1,'#332a5e']]);
+  ctx.beginPath();ctx.moveTo(x-sc,y);ctx.lineTo(x+sc,y);
+  ctx.lineTo(x+sc*.42,y+sc*.62);ctx.lineTo(x,y+sc*1.12);ctx.lineTo(x-sc*.45,y+sc*.6);
+  ctx.closePath();ctx.fill();
+  ctx.strokeStyle='rgba(255,205,140,.45)';ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.moveTo(x-sc,y);ctx.lineTo(x,y+sc*1.12);ctx.stroke();
+  ctx.fillStyle=grad(x-sc,y-sc*.3,x+sc,y+sc*.1,[[0,'#8fd0a0'],[.6,'#4e9a6e'],[1,'#2e6e52']]);
+  ctx.beginPath();ctx.ellipse(x,y,sc,sc*.3,0,0,TAU);ctx.fill();
+  ctx.fillStyle='rgba(255,225,170,.5)';
+  ctx.beginPath();ctx.ellipse(x-sc*.3,y-sc*.12,sc*.55,sc*.13,-.12,0,TAU);ctx.fill();
+  ctx.strokeStyle='#4a3421';ctx.lineWidth=Math.max(1.6,sc*.09);ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(x-sc*.28,y-sc*.16);ctx.lineTo(x-sc*.28,y-sc*.52);ctx.stroke();
+  ctx.fillStyle='rgba(72,150,96,.95)';
+  circle(x-sc*.28,y-sc*.72,sc*.34);ctx.fill();
+  circle(x-sc*.5,y-sc*.56,sc*.24);ctx.fill();
+  circle(x-sc*.06,y-sc*.58,sc*.25);ctx.fill();
+  ctx.fillStyle='rgba(255,225,170,.55)';
+  circle(x-sc*.4,y-sc*.82,sc*.13);ctx.fill();};
+ floatIsland(74,158,30,0);floatIsland(352,140,36,2.1);floatIsland(288,196,19,4.2);floatIsland(128,212,16,1.3);
+ /* 鳥の群れ: V字編隊で空を横切る */
+ ctx.strokeStyle='rgba(38,30,84,.8)';ctx.lineWidth=1.9;ctx.lineCap='round';
+ const flockX=((tGlobal*16)%(W+220))-110,flockY=74+Math.sin(tGlobal*.5)*7;
+ for(let i=0;i<7;i++){const side=i===0?0:(i%2?1:-1),rank=Math.ceil(i/2);
+  const bx=flockX-side*rank*17,by=flockY+rank*9+Math.sin(tGlobal*2.2+i)*1.6,
+        fl=Math.sin(tGlobal*8+i*1.9)*3.4;
+  ctx.beginPath();ctx.moveTo(bx-7.5,by+fl);ctx.quadraticCurveTo(bx-2,by-3.4,bx,by);
+  ctx.quadraticCurveTo(bx+2,by-3.4,bx+7.5,by+fl);ctx.stroke();}
  /* layered mountains, aerial perspective, warm-lit ridge lines */
  const ridge=(base,amp,color,seed,rim)=>{
   const pts=[];for(let x=-6;x<=W+6;x+=24){
@@ -1495,6 +1539,15 @@ function drawArena(){
   ctx.fillStyle=grad(s[0],0,s[1],364,[[0,'rgba(255,236,180,.22)'],[1,'rgba(255,200,110,0)']]);
   ctx.beginPath();ctx.moveTo(s[0]-13,0);ctx.lineTo(s[0]+13,0);
   ctx.lineTo(s[1]+88,364);ctx.lineTo(s[1]-88,364);ctx.closePath();ctx.fill();});
+ /* 雲海: 会場の浮島を取り巻く雲（プラットフォームの左右・下にのぞく） */
+ for(let i=0;i<14;i++){
+  const cx=((hash(i*17)* (W+180)+tGlobal*(5+hash(i*3)*7))%(W+180))-90;
+  const cy=404+hash(i*7)*46+Math.sin(tGlobal*.6+i*1.4)*3,cr=30+hash(i*11)*38;
+  ctx.fillStyle=i%2?'rgba(255,214,190,.34)':'rgba(226,222,255,.30)';
+  ctx.beginPath();ctx.ellipse(cx,cy,cr,cr*.26,0,0,TAU);ctx.fill();
+  ctx.beginPath();ctx.ellipse(cx+cr*.45,cy+cr*.1,cr*.62,cr*.2,0,0,TAU);ctx.fill();
+  ctx.fillStyle='rgba(255,240,220,.28)';
+  ctx.beginPath();ctx.ellipse(cx-cr*.18,cy-cr*.1,cr*.6,cr*.15,0,0,TAU);ctx.fill();}
  /* stone arena platform: warm tiled top, block front, gold inlay */
  ctx.fillStyle=grad(0,372,0,450,[[0,'#6a5a8e'],[1,'#332a58']]);
  ctx.beginPath();ctx.ellipse(W/2,398,246,52,0,0,Math.PI);ctx.lineTo(W/2-246,398);ctx.closePath();ctx.fill();
@@ -1721,11 +1774,14 @@ refreshHud();
   +'<span>'+zenSvg+'<br><b style="color:#ffe082">ゼン</b></span>'
   +'<span>'+kameSvg+'<br><b style="color:#a5d6a7">師匠カメじい</b></span></span>'
   +'<span style="display:block;margin-top:8px;line-height:1.6;font-size:13.5px">'
-  +'星札（ほしふだ）トーナメント開幕！<br>師匠カメじいのもとで修行したゼンは、<br>ライバルのミラと競い、頂点を目指す。<br>'
+  +'星札（ほしふだ）トーナメント開幕！<br>師匠カメじいのもとで修行したゼンは、<br>ライバルのミラと競い、頂点を目指す。<br>会場は空の浮島――いつか翼で羽ばたいて、<br>空でつながった世界を自由に巡るのが夢。<br>'
   +'<b style="color:#ffe082">ゼン「ぽよっと行こう！」</b><br>'
   +'カメじい「ほっほ、ワシが師匠じゃ。読みを教えよう」<br>'
   +'<span style="color:#8be9fd">'+prog+'</span><br>'
   +'<span style="opacity:.8;font-size:12px">カードをタップして戦うデッキ構築バトル。敵の「次の行動」を見て攻めるか守るか選ぼう。勝つたびカードを1枚追加、HPが尽きたら終了。</span></span>';
+ /* ツバサ装備切替UI（開始画面・スタートボタン直上）＋解放チェック */
+ if(window.ZenWings){ZenWings.check();
+  ZenWings.mount(document.getElementById('wingsMount'),'🪽 ツバサ装備中：各ウェーブ開始時にブロック+3');}
 })();
 
 

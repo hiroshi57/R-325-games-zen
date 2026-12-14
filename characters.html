@@ -63,7 +63,7 @@
 <div class="wrap">
 <a class="back" href="index.html">← Zen Games トップ</a>
 <h1>キャラクター紹介</h1>
-<p class="sub">旗艦ゲーム5本は、同じ主人公で違う物語。進めるほど章が開きます。</p>
+<p class="sub">旗艦ゲーム5本は、同じ主人公で違う物語。舞台は違っても、空でつながった一つの世界。物語を進めると章が開き、やがてゼンはツバサを手に入れて、自由に世界を羽ばたいて巡れるようになります。</p>
 <figure class="keyvisual"><img id="keyvisualImg" alt="夕方の黄金光の丘に立つ主人公ゼン。青いマフラー、小剣と星紋章の丸木盾、崖上の城と滝と湖"></figure>
 
 <div class="hero">
@@ -189,9 +189,17 @@
 </svg>
   <h2>ゼン</h2>
   <div class="catch">空から落ちてきた星の子</div>
-  <p>明るく好奇心旺盛で、食いしん坊。困っている誰かを見ると放っておけない。<br>青いマフラーは空の友だちとの約束のしるし。</p>
+  <p>明るく好奇心旺盛で、食いしん坊。困っている誰かを見ると放っておけない。<br>青いマフラーは空の友だちとの約束のしるし。物語を巡るうちに背へツバサが芽生え、空でつながる世界を自由に羽ばたいて巡る旅が始まる。</p>
   <div class="quote">「ぽよっと行こう！」</div>
 </div>
+
+<section>
+  <h2>🪽 ツバサ</h2>
+  <div class="story-name">物語を巡った先に開く、白と淡金の大きな翼</div>
+  <p class="arasuji">最初はマフラーだけ。旗艦5本の物語の章を合計10章開示すると「ツバサ」が解放され、全旗艦で装備できるようになります。空でつながった一つの世界――アリーナも、地下図書館の井戸の上も、浮島の大会会場も、ほしぞら城も、翼があれば自由に羽ばたいて巡れる。装備は各ゲームの開始画面で「マフラー／ツバサ」を切り替えられます。</p>
+  <p class="arasuji">ツバサ装備中の小さな恩恵：サバイバルアリーナ＝移動速度+5%／ダンジョン探検＝ピコの明かりが広がり視界が少し広い／ほしぞらアドベンチャー＝落下がふわりとゆっくり／カードバトル＝各ウェーブ開始時にブロック+3／まもりの塔＝開始ゴールド+20。</p>
+  <div id="wingsUi" style="text-align:center"></div>
+</section>
 
 <section>
   <h2>Zen サバイバルアリーナ</h2>
@@ -780,6 +788,8 @@
 </div>
 <div style="position:fixed;right:10px;bottom:10px;z-index:9999;font-size:12px"><a href="https://github.com/hiroshi57/R-325-games-zen/issues/new" target="_blank" rel="noopener" style="background:rgba(20,16,43,.85);color:#ffd166;padding:7px 12px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,209,102,.5)">感想・バグ報告</a></div>
 <script src="keyvisual.js"></script>
-<script>(function(){var i=document.getElementById("keyvisualImg");if(i&&window.KEYVISUAL){i.src=window.KEYVISUAL;}})();</script>
+<script src="wings.js"></script>
+<script>(function(){var i=document.getElementById("keyvisualImg");if(i&&window.KEYVISUAL){i.src=window.KEYVISUAL;}
+if(window.ZenWings){ZenWings.check();ZenWings.mount(document.getElementById("wingsUi"),"装備状態は全旗艦で共通です");}})();</script>
 </body>
 </html>

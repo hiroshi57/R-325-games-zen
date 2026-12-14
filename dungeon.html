@@ -132,8 +132,9 @@ canvas{display:block;width:100%;height:100%;border-radius:18px;box-shadow:0 18px
 </svg>
 <div id="storyProgress">これまでの物語: まだ始まっていない</div>
 </div>
-<p id="ovText">村の井戸の底に、星の歴史を記した地下図書館が眠っている。<br>ゼンは失われた「帰り星の地図」を探して地下へ潜る。<br>深層では、地図を守る番人が何百年も待ち続けていた。<br><b>ゼン「ぽよっと行こう！」</b><br>相棒ピコ（ランタンの精）が暗闇を照らし、道案内するよ。<br><span style="opacity:.85">移動／スワイプで進み、敵にぶつかって攻撃。階段で深層へ、薬はQキー</span></p>
+<p id="ovText">村の井戸の底に、星の歴史を記した地下図書館が眠っている。<br>ゼンは失われた「帰り星の地図」を探して地下へ潜る。<br>井戸の上には空でつながる一つの世界——いつか羽ばたいて巡る日を夢見て。<br>深層では、地図を守る番人が何百年も待ち続けていた。<br><b>ゼン「ぽよっと行こう！」</b><br>相棒ピコ（ランタンの精）が暗闇を照らし、道案内するよ。<br><span style="opacity:.85">移動／スワイプで進み、敵にぶつかって攻撃。階段で深層へ、薬はQキー</span></p>
 <div id="result"></div><div id="newBest"></div>
+<div id="wingsMount"></div>
 <button class="btn" id="startBtn">スタート</button>
 </div>
 </div>
@@ -141,6 +142,7 @@ canvas{display:block;width:100%;height:100%;border-radius:18px;box-shadow:0 18px
 <div id="bar"><button id="pauseBtn">⏸ 一時停止</button><button id="restartBtn">↻ リスタート</button></div>
 <div id="hint">矢印／WASD・スワイプ・十字ボタンで移動　Qで薬　.で待機　敵にぶつかると攻撃</div>
 <script src="keyvisual.js"></script>
+<script src="wings.js"></script>
 <script>
 
 "use strict";
@@ -207,7 +209,7 @@ function addScore(n,x,y){score+=n;if(x!==undefined)popup(x,y,'+'+n,'#ffe082',17)
 function doShake(n){shake=Math.max(shake,n);}
 function doFlash(c,a){flashColor=c||'#fff';flash=Math.max(flash,a===undefined?.45:a);}
 function schedule(sec,fn){timers.push({t:sec,fn});}
-function showOverlay(title,text,btn){ovTitle.innerHTML=title;ovText.innerHTML=text;startBtn.textContent=btn||'スタート';const si=$('storyIntro');if(si)si.style.display=(state==='ready')?'':'none';overlay.classList.remove('hidden');}
+function showOverlay(title,text,btn){ovTitle.innerHTML=title;ovText.innerHTML=text;startBtn.textContent=btn||'スタート';const si=$('storyIntro');if(si)si.style.display=(state==='ready')?'':'none';const wm=$('wingsMount');if(wm)wm.style.display=(state==='ready'||state==='over')?'':'none';if(state==='ready'&&window.ZenWings){ZenWings.check();ZenWings.refreshAll();}overlay.classList.remove('hidden');}
 function hideOverlay(){overlay.classList.add('hidden');resultEl.textContent='';newBestEl.textContent='';}
 function endGame(title,reason,win){
  if(state==='over')return;state='over';
@@ -364,7 +366,8 @@ BGM={base:196,tempo:92,wave:'triangle',
  bass:[0,-1,-1,-1,-1,-1,-4,-1,-2,-1,-1,-1,-7,-1,-1,-1, 0,-1,-1,-1,-1,-1,-4,-1,-2,-1,2,-1,0,-1,-1,-1]};
 const GW=36,GH=36,TILE=30,VIEW_Y=104;
 let grid=[],explored=[],rooms=[],enemies=[],items=[],stairs=null,floor=1,turnCount=0;
-let P=null,logs=[],moveCd=0,boonChoice=null,projectiles=[];
+let P=null,logs=[],moveCd=0,boonChoice=null,projectiles=[],wellPos=null;
+function wingsEquipped(){return !!(window.ZenWings&&ZenWings.equipped());}
 const ETYPES=[
  {name:'しずく',body:'#4fc3f7',belly:'#e1f5fe',dark:'#0277bd',hp:12,atk:4,def:0,xp:8,opts:{},slow:true},
  {name:'よるコウモリ',body:'#9575cd',belly:'#d1c4e9',dark:'#512da8',hp:9,atk:5,def:0,xp:10,opts:{wings:'rgba(149,117,205,.8)'},erratic:true},
@@ -377,16 +380,16 @@ const ETYPES=[
 /* ---------- story: 地下探検編「忘れられた星の地下図書館」 ---------- */
 let storyMsg=null,zenHappyT=0,zenHurtT=0;
 const CHAPTERS={
- 1:{n:1,title:'井戸の底の扉',who:'zen',lines:['井戸の底に扉があった…！','ぽよっと行こう！']},
+ 1:{n:1,title:'井戸の底の扉',who:'zen',lines:['井戸の上は空でつながる世界…','その地図を探して、ぽよっと行こう！']},
  2:{n:2,title:'カラカラ騎士の忠誠',who:'piko',lines:['カラカラ騎士は今も誓いを','守ってるの。気をつけて！']},
  3:{n:3,title:'水没書庫のしずくたち',who:'piko',lines:['水没書庫だよ。しずくたちは','本の泡を守ってるんだって']},
  5:{n:4,title:'番人の問い',who:'piko',lines:['番人の声…「帰りたい理由を、','言えるかい？」だって…！']},
- 7:{n:5,title:'地図の最後のページ',who:'zen',lines:['地図の最後のページが近い！','まだまだ、ここから！']}};
+ 7:{n:5,title:'地図の最後のページ',who:'zen',lines:['地図の最後のページが近い！','いつか翼で空を巡るためにも！']}};
 const CHAPTER_TITLES=['','井戸の底の扉','カラカラ騎士の忠誠','水没書庫のしずくたち','番人の問い','地図の最後のページ'];
 function storyChapterDone(){try{return clamp(parseInt(localStorage.getItem('mg_story_dungeon')||'0',10)||0,0,5);}catch(e){return 0;}}
 function updateStoryProgress(){const el=$('storyProgress');if(!el)return;const n=storyChapterDone();
  el.textContent=n>0?('これまでの物語: 第'+n+'章「'+CHAPTER_TITLES[n]+'」まで'):'これまでの物語: まだ始まっていない';}
-function recordChapter(n){if(n>storyChapterDone()){try{localStorage.setItem('mg_story_dungeon',String(n));}catch(e){}}updateStoryProgress();}
+function recordChapter(n){if(n>storyChapterDone()){try{localStorage.setItem('mg_story_dungeon',String(n));}catch(e){}}updateStoryProgress();if(window.ZenWings){ZenWings.check();ZenWings.refreshAll();}}
 function showStory(title,who,lines,dur){storyMsg={title:title,who:who,lines:lines,t:0,dur:dur||4.2};}
 function showChapter(fl){const c=CHAPTERS[fl];if(!c)return;recordChapter(c.n);
  showStory('第'+c.n+'章「'+c.title+'」',c.who,c.lines,4.8);}
@@ -494,6 +497,8 @@ function drawZen(x,y,r,expr,face,flash,moving,atk){
  ctx.save();ctx.translate(x,y);
  dropShadow(0,r*1.47,r*.78*(1+bob/r*.6),r*.19,.36);
  ctx.translate(0,bob);
+ /* ツバサ: behind scarf/body, slightly smaller r so wings stay readable on a tile */
+ if(window.ZenWings)ZenWings.draw(ctx,0,r*.1,r*.62,face,tGlobal*1000);
  /* fluttering scarf tail behind the body */
  const fl=Math.sin(tGlobal*7.5)*r*.16,fl2=Math.sin(tGlobal*7.5-1.2)*r*.22;
  const tail=(lift,wid,c0,c1)=>{const sg=ctx.createLinearGradient(-face*r*.3,-r*.1,-face*r*1.8,r*.9);
@@ -1207,6 +1212,7 @@ function genFloor(){
  const start=rooms[0],far=rooms[rooms.length-1];
  if(!P)P={hp:40,maxhp:40,atk:7,def:1,level:1,xp:0,gold:0,potions:2,kills:0,face:1,flash:0,lungeX:0,lungeY:0};
  P.x=start.cx;P.y=start.cy;P.rx=P.x;P.ry=P.y;
+ if(floor===1)wellPos={x:start.cx,y:start.cy};
  stairs={x:far.cx,y:far.cy};
  const freeCell=farOnly=>{
   for(let k=0;k<200;k++){const r=choice(rooms.slice(farOnly?2:1));
@@ -1246,13 +1252,15 @@ function los(x0,y0,x1,y1){
  }
  return true;
 }
+function sightRadius(){return wingsEquipped()?7.5:6.5;} /* ツバサ恩恵: 視界が少し広い */
 function visible(x,y){
  const d=Math.hypot(x-P.x,y-P.y);
- return d<=6.5&&los(P.x,P.y,x,y);
+ return d<=sightRadius()&&los(P.x,P.y,x,y);
 }
 function updateExplored(){
- for(let y=Math.max(0,P.y-7);y<=Math.min(GH-1,P.y+7);y++)
-  for(let x=Math.max(0,P.x-7);x<=Math.min(GW-1,P.x+7);x++)
+ const R=Math.ceil(sightRadius());
+ for(let y=Math.max(0,P.y-R);y<=Math.min(GH-1,P.y+R);y++)
+  for(let x=Math.max(0,P.x-R);x<=Math.min(GW-1,P.x+R);x++)
    if(visible(x,y))explored[y][x]=true;
 }
 function startGame(){
@@ -1647,6 +1655,38 @@ function drawItemIcon(it,sp){
   drawWoodShield(x,y,10.6,1);
  }
 }
+/* 空の世界観: 井戸の上から差す光の柱と舞う羽根（地下1階） */
+function drawSkyFeather(x,y,sz,rot,alpha){
+ ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.globalAlpha=alpha;
+ const g=ctx.createLinearGradient(-sz,0,sz,0);
+ g.addColorStop(0,'#fff8e8');g.addColorStop(1,'#f0d9a4');ctx.fillStyle=g;
+ ctx.beginPath();ctx.moveTo(-sz,0);
+ ctx.quadraticCurveTo(0,-sz*.55,sz,0);ctx.quadraticCurveTo(0,sz*.4,-sz,0);ctx.fill();
+ ctx.strokeStyle='rgba(160,120,60,.55)';ctx.lineWidth=1;
+ ctx.beginPath();ctx.moveTo(-sz*.9,0);ctx.lineTo(sz*.9,0);ctx.stroke();ctx.restore();}
+function drawWellSky(){
+ if(floor!==1||!wellPos)return;
+ const sp=screenPos(wellPos.x,wellPos.y);
+ if(sp.x<-90||sp.x>W+90||sp.y<VIEW_Y-40)return;
+ ctx.save();ctx.globalCompositeOperation='lighter';
+ const topY=VIEW_Y,botY=sp.y+16;
+ const g=ctx.createLinearGradient(0,topY,0,botY);
+ g.addColorStop(0,'rgba(190,225,255,.34)');g.addColorStop(.7,'rgba(255,230,170,.13)');
+ g.addColorStop(1,'rgba(255,230,170,0)');ctx.fillStyle=g;
+ ctx.beginPath();ctx.moveTo(sp.x-20,topY);ctx.lineTo(sp.x+20,topY);
+ ctx.lineTo(sp.x+42,botY);ctx.lineTo(sp.x-42,botY);ctx.closePath();ctx.fill();
+ /* 柱の上端: 浮島の影 */
+ ctx.globalCompositeOperation='source-over';ctx.fillStyle='rgba(30,26,64,.55)';
+ ctx.beginPath();ctx.ellipse(sp.x,topY+13,30,7,0,0,TAU);ctx.fill();
+ ctx.beginPath();ctx.moveTo(sp.x-24,topY+15);ctx.lineTo(sp.x+24,topY+15);
+ ctx.lineTo(sp.x,topY+34);ctx.closePath();ctx.fill();
+ ctx.restore();
+ for(let i=0;i<7;i++){
+  const prog=((tGlobal*.07)+hash(i*5.1))%1;
+  const fx=sp.x+Math.sin(tGlobal*1.3+i*2.1)*26+(hash(i*3.7)-.5)*36;
+  const fy=VIEW_Y+24+prog*Math.max(40,sp.y-VIEW_Y-10);
+  drawSkyFeather(fx,fy,6+hash(i*9.3)*4,Math.sin(tGlobal*1.8+i)*.7,.75*(1-prog*.55));}
+}
 function draw(){
  vgrad(0,0,W,H,[[0,'#241640'],[.55,'#140e30'],[1,'#07051a']]);
  if(!P||!grid.length)return;
@@ -1670,6 +1710,7 @@ function draw(){
    drawFloorTile(sx,sy,gx,gy,vis);
   }
  }
+ drawWellSky();
  /* stairs: worn stone steps descending into blue dark */
  if(stairs&&explored[stairs.y][stairs.x]){
   const sp=screenPos(stairs.x,stairs.y);
@@ -1704,10 +1745,11 @@ function draw(){
  const hp2=screenPos(P.rx+P.lungeX,P.ry+P.lungeY);
  const pikoX=hp2.x-42,pikoY=hp2.y-38;
  ctx.save();ctx.globalCompositeOperation='lighter';
- const pool=ctx.createRadialGradient(pikoX,pikoY,6,pikoX,pikoY,212);
+ const poolR=wingsEquipped()?238:212;
+ const pool=ctx.createRadialGradient(pikoX,pikoY,6,pikoX,pikoY,poolR);
  pool.addColorStop(0,'rgba(255,208,110,.4)');pool.addColorStop(.5,'rgba(255,166,64,.16)');
  pool.addColorStop(1,'rgba(255,140,40,0)');
- ctx.fillStyle=pool;circle(pikoX,pikoY,212);ctx.fill();
+ ctx.fillStyle=pool;circle(pikoX,pikoY,poolR);ctx.fill();
  const shaft=ctx.createLinearGradient(pikoX-190,pikoY-190,pikoX+120,pikoY+120);
  shaft.addColorStop(0,'rgba(255,200,100,.13)');shaft.addColorStop(.5,'rgba(255,200,100,0)');
  ctx.fillStyle=shaft;ctx.fillRect(0,VIEW_Y,W,H-VIEW_Y);ctx.restore();
@@ -1727,7 +1769,7 @@ function draw(){
   ctx.fillStyle='#ffe9b8';circle(dx,dy,hash(i+2)*1.5+.6);ctx.fill();}
  ctx.restore();ctx.globalAlpha=1;
  /* darkness: lantern range against the deep dark */
- const vg=ctx.createRadialGradient(pikoX,pikoY,54,pikoX,pikoY,352);
+ const vg=ctx.createRadialGradient(pikoX,pikoY,54,pikoX,pikoY,wingsEquipped()?384:352);
  vg.addColorStop(0,'rgba(24,18,58,0)');vg.addColorStop(.42,'rgba(24,18,58,.10)');
  vg.addColorStop(.72,'rgba(18,14,52,.5)');vg.addColorStop(1,'rgba(8,6,34,.84)');
  ctx.fillStyle=vg;ctx.fillRect(0,VIEW_Y,W,H-VIEW_Y);
@@ -1807,6 +1849,7 @@ bindHold('btnL','ArrowLeft');bindHold('btnR','ArrowRight');
 bindHold('btnU','ArrowUp');bindHold('btnD','ArrowDown');
 document.getElementById('btnPot').addEventListener('click',()=>{audio();usePotion();});
 P=null;genFloor();refreshHud();
+if(window.ZenWings){ZenWings.check();ZenWings.mount($('wingsMount'),'🪽 ツバサ装備中：ピコの明かりが広がり、視界が少し広い');}
 
 </script>
 <div style="position:fixed;right:10px;bottom:10px;z-index:9999;font-size:12px"><a href="https://github.com/hiroshi57/R-325-games-zen/issues/new" target="_blank" rel="noopener" style="background:rgba(20,16,43,.85);color:#ffd166;padding:7px 12px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,209,102,.5)">感想・バグ報告</a></div></body>
