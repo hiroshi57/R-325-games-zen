@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Zen Games｜無料ミニゲーム30本 ブラウザで即プレイ</title>
-<meta name="theme-color" content="#14102b">
+<meta name="theme-color" content="#4a3568">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
@@ -12,18 +12,20 @@
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   body {
     font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
-    background: radial-gradient(120% 90% at 50% 0%, #2b1b5e 0%, #14102b 55%, #0b0820 100%);
+    background: radial-gradient(110% 62% at 22% 0%, rgba(255,190,100,.75) 0%, rgba(255,150,90,.24) 44%, rgba(255,150,90,0) 72%), linear-gradient(180deg,#4a3568 0%,#6e3f52 46%,#2e2a4e 100%);
     color:#fff; min-height:100dvh; padding: 20px 16px 90px;
     touch-action: manipulation;
   }
   header { text-align:center; margin: 10px 0 22px; }
   h1 {
     font-size: clamp(28px, 8vw, 42px); font-weight:900; letter-spacing:.04em;
-    background: linear-gradient(90deg,#b388ff,#ff80ab,#ffd180);
+    background: linear-gradient(90deg,#ffd98a,#ff9e7a,#c9a7e8);
     -webkit-background-clip:text; background-clip:text; color:transparent;
-    filter: drop-shadow(0 2px 10px rgba(179,136,255,.35));
+    filter: drop-shadow(0 2px 12px rgba(255,170,80,.5));
   }
-  .sub { color:#bdb4e8; font-size:13px; margin-top:6px; }
+  .sub { color:#f0d9b8; font-size:13px; margin-top:6px; }
+  .keyvisual { max-width:640px; margin:0 auto 22px; }
+  .keyvisual img { width:100%; height:clamp(260px,52vw,380px); object-fit:cover; object-position:50% 30%; display:block; border-radius:24px; border:1px solid rgba(255,209,102,.7); box-shadow:0 20px 48px rgba(42,24,54,.55); }
   .grid {
     display:grid; grid-template-columns: repeat(2, 1fr); gap:14px;
     max-width:640px; margin:0 auto;
@@ -54,7 +56,7 @@
     background:rgba(0,0,0,.28); padding:4px 10px; border-radius:999px;
   }
   .best b { color:#ffd180; }
-  footer { text-align:center; color:#8d83c4; font-size:11px; margin-top:26px; line-height:1.7; }
+  footer { text-align:center; color:#d9c2e0; font-size:11px; margin-top:26px; line-height:1.7; }
   #supportBtn {
     display:none; position:fixed; right:16px; bottom:calc(16px + env(safe-area-inset-bottom));
     z-index:10; border:none; cursor:pointer;
@@ -71,6 +73,8 @@
   <p class="sub">スマホでサクッと遊べるミニゲーム 30本</p>
 </header>
 
+<figure class="keyvisual"><img id="keyvisualImg" alt="夕方の黄金光の丘に立つ主人公ゼン。青いマフラー、小剣と星紋章の丸木盾、崖上の城と滝と湖"></figure>
+
 <main class="grid" id="grid"></main>
 
 <footer>
@@ -82,10 +86,12 @@
 <p style="text-align:center;margin:18px 0 0"><a href="characters.html" style="color:#ffd166;font-weight:700;text-decoration:none">キャラクター紹介｜ゼンと仲間たち・物語 →</a></p>
 <p style="text-align:center;margin:18px 0"><a href="shop.html" style="color:#ffd166;font-weight:700;text-decoration:none">Zen Store｜AIスキル全点¥380・無料サンプルあり →</a></p>
 
+<script src="keyvisual.js"></script>
 <script src="config.js"></script>
 <script>
 (function(){
   "use strict";
+  var kv=document.getElementById("keyvisualImg"); if(kv&&window.KEYVISUAL){kv.src=window.KEYVISUAL;}
   var GAMES = [
     { file:"merge2048.html",    name:"Zen マージ2048",         desc:"スワイプで同じ数字を合体。2048を目指せ", key:"mg_best_merge2048", unit:"点",
       grad:"linear-gradient(145deg,#ff9100,#ff3d00)",
