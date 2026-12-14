@@ -693,21 +693,14 @@ function drawZen(x,y,r,expr,flash){
  ctx.fillStyle=rgrad(-r*.2,-r*.88,r*.1,r*.85,[[0,'#fff8e6'],[.55,'#ffe7c4'],[1,'#edb57e']]);
  ctx.strokeStyle='#a86a38';ctx.lineWidth=lw;
  ctx.beginPath();ctx.ellipse(0,-r*.6,r*.52,r*.47,0,0,TAU);ctx.fill();ctx.stroke();
- /* 横毛束: 小さく頬に沿わせ、耳・角に見せない */
- [-1,1].forEach(sd=>{
-  ctx.fillStyle=grad(sd*r*.38,-r*.8,sd*r*.55,-r*.3,[[0,'#8a5a33'],[1,'#4a2c17']]);
-  ctx.strokeStyle='#2e1a0c';ctx.lineWidth=lw*.75;ctx.lineJoin='round';
-  ctx.beginPath();ctx.moveTo(sd*r*.45,-r*.8);
-  ctx.quadraticCurveTo(sd*r*.57,-r*.56,sd*r*.47,-r*.33);
-  ctx.quadraticCurveTo(sd*r*.4,-r*.54,sd*r*.4,-r*.74);
-  ctx.closePath();ctx.fill();ctx.stroke();});
+ /* サイド毛束は髪本体に統合（頬〜顎まで伸びる長い尖った毛束） */
  [-1,1].forEach(sd=>{
   ctx.fillStyle='rgba(255,140,165,.3)';
   ctx.beginPath();ctx.ellipse(sd*r*.35,-r*.32,r*.1,r*.055,0,0,TAU);ctx.fill();});
  /* --- 顔: 目は顔幅の約1/4、ハイライト1点、眉と小さな口で表情 --- */
  ctx.strokeStyle='#3a2110';ctx.fillStyle='#3a2110';ctx.lineCap='round';
  const ex=r*.2,ey=-r*.49;
- const brow=(mode)=>{ctx.strokeStyle='#5d3a20';ctx.lineWidth=Math.max(2.6,r*.06);
+ const brow=(mode)=>{ctx.strokeStyle='#4a2c10';ctx.lineWidth=Math.max(3.2,r*.075);
   [-1,1].forEach(sd=>{ctx.beginPath();
    if(mode==='angry'){ctx.moveTo(sd*r*.34,-r*.72);ctx.lineTo(sd*r*.09,-r*.64);}
    else if(mode==='up'){ctx.moveTo(sd*r*.34,-r*.68);ctx.quadraticCurveTo(sd*r*.2,-r*.76,sd*r*.08,-r*.69);}
@@ -731,7 +724,7 @@ function drawZen(x,y,r,expr,flash){
    ctx.fillStyle=grad(sd*ex,ey-r*.16,sd*ex,ey+r*.16,[[0,'#241105'],[.45,'#6d3410'],[1,'#c47a2e']]);
    ctx.beginPath();ctx.ellipse(sd*ex,ey,r*.125,r*.155,0,0,TAU);ctx.fill();
    ctx.fillStyle='#160a03';ctx.beginPath();ctx.ellipse(sd*ex,ey+r*.015,r*.055,r*.085,0,0,TAU);ctx.fill();
-   ctx.strokeStyle='#241105';ctx.lineWidth=Math.max(2.8,r*.065);
+   ctx.strokeStyle='#2a1503';ctx.lineWidth=Math.max(3.6,r*.085);
    ctx.beginPath();ctx.arc(sd*ex,ey-r*.02,r*.15,Math.PI*1.08,Math.PI*1.92);ctx.stroke();
    ctx.fillStyle='#fff';circle(sd*ex-r*.04,ey-r*.065,r*.04);ctx.fill();});
   if(expr==='resolve'||expr==='pinch'){brow('angry');
@@ -744,35 +737,51 @@ function drawZen(x,y,r,expr,flash){
    ctx.beginPath();ctx.arc(0,-r*.35,r*.11,Math.PI*.2,Math.PI*.8);ctx.stroke();}}
  ctx.strokeStyle='rgba(170,110,60,.8)';ctx.lineWidth=lw*.6;
  ctx.beginPath();ctx.arc(r*.015,-r*.38,r*.03,.3,2.2);ctx.stroke();
- /* --- 髪: 大きな毛束4つの柔らかいシルエット、前髪は額を出して目にかからない --- */
+ /* --- 髪: 横分け・斜め前髪・中央の尖り・サイドの長い毛束（アニメ塗り） --- */
  const hairPath=()=>{ctx.beginPath();
-  ctx.moveTo(-r*.54,-r*.58);
-  ctx.quadraticCurveTo(-r*.6,-r*.98,-r*.4,-r*1.1);
-  ctx.quadraticCurveTo(-r*.3,-r*1.0,-r*.2,-r*1.02);
-  ctx.quadraticCurveTo(-r*.12,-r*1.24,r*.04,-r*1.22);
-  ctx.quadraticCurveTo(r*.12,-r*1.06,r*.2,-r*1.03);
-  ctx.quadraticCurveTo(r*.32,-r*1.18,r*.44,-r*1.06);
-  ctx.quadraticCurveTo(r*.58,-r*1.0,r*.55,-r*.6);
-  ctx.quadraticCurveTo(r*.46,-r*.8,r*.34,-r*.86);
-  ctx.quadraticCurveTo(r*.2,-r*.94,r*.06,-r*.9);
-  ctx.quadraticCurveTo(-r*.02,-r*.96,-r*.14,-r*.92);
-  ctx.quadraticCurveTo(-r*.3,-r*.96,-r*.42,-r*.84);
-  ctx.quadraticCurveTo(-r*.5,-r*.76,-r*.54,-r*.58);
+  ctx.moveTo(-r*.51,-r*.23);                                  /* 左サイド毛束の先端 */
+  ctx.quadraticCurveTo(-r*.59,-r*.44,-r*.58,-r*.64);
+  ctx.lineTo(-r*.61,-r*.81);ctx.lineTo(-r*.55,-r*.88);        /* 外側レイヤー */
+  ctx.lineTo(-r*.63,-r*.96);ctx.lineTo(-r*.49,-r*1.02);
+  ctx.lineTo(-r*.55,-r*1.11);
+  ctx.quadraticCurveTo(-r*.36,-r*1.2,-r*.09,-r*1.21);
+  ctx.quadraticCurveTo(r*.09,-r*1.23,r*.18,-r*1.2);          /* 横分けの頂点 */
+  ctx.quadraticCurveTo(r*.36,-r*1.18,r*.44,-r*1.13);
+  ctx.quadraticCurveTo(r*.55,-r*1.06,r*.58,-r*.97);
+  ctx.lineTo(r*.53,-r*.86);ctx.lineTo(r*.61,-r*.78);ctx.lineTo(r*.52,-r*.71);
+  ctx.quadraticCurveTo(r*.5,-r*.49,r*.48,-r*.26);             /* 右サイド毛束の先端 */
+  ctx.quadraticCurveTo(r*.43,-r*.44,r*.41,-r*.58);
+  ctx.quadraticCurveTo(r*.42,-r*.71,r*.42,-r*.81);
+  ctx.quadraticCurveTo(r*.37,-r*.82,r*.32,-r*.83);            /* 右の額 */
+  ctx.quadraticCurveTo(r*.2,-r*.79,r*.09,-r*.68);             /* 中央の尖った毛束 */
+  ctx.quadraticCurveTo(r*.13,-r*.9,r*.15,-r*.99);
+  ctx.quadraticCurveTo(r*.02,-r*.86,-r*.13,-r*.71);           /* 斜め前髪の下辺 */
+  ctx.quadraticCurveTo(-r*.23,-r*.79,-r*.32,-r*.75);
+  ctx.quadraticCurveTo(-r*.39,-r*.73,-r*.42,-r*.64);           /* 左の額 */
+  ctx.quadraticCurveTo(-r*.44,-r*.49,-r*.43,-r*.38);
+  ctx.quadraticCurveTo(-r*.47,-r*.29,-r*.51,-r*.23);
   ctx.closePath();};
- ctx.fillStyle=grad(-r*.5,-r*1.16,r*.55,-r*.55,[[0,'#b57a45'],[.4,'#8a5a33'],[.75,'#5d3a20'],[1,'#3a2a4a']]);
- ctx.strokeStyle='#2a180a';ctx.lineWidth=lw;ctx.lineJoin='round';
+ ctx.fillStyle=grad(-r*.5,-r*1.16,r*.55,-r*.55,[[0,'#f0aa54'],[.4,'#c47c34'],[.75,'#8a5424'],[1,'#5d3a3a']]);
+ ctx.strokeStyle='#2a1503';ctx.lineWidth=lw*1.3;ctx.lineJoin='round';
  hairPath();ctx.fill();
  ctx.save();hairPath();ctx.clip();
- ctx.strokeStyle='rgba(255,210,150,.55)';ctx.lineWidth=r*.07;ctx.lineCap='round';
- [[-.34,-1.06,-.26,-.94],[-.02,-1.16,.0,-.98],[.3,-1.1,.26,-.94]].forEach(st=>{
+ /* 2段階セル影（右側の硬い影面・青紫寄り） */
+ ctx.fillStyle='rgba(74,44,94,.38)';
+ ctx.beginPath();ctx.moveTo(r*.2,-r*1.2);
+ ctx.quadraticCurveTo(r*.55,-r*1.12,r*.58,-r*.9);
+ ctx.lineTo(r*.48,-r*.26);ctx.quadraticCurveTo(r*.42,-r*.6,r*.42,-r*.81);
+ ctx.quadraticCurveTo(r*.3,-r*.9,r*.2,-r*.94);ctx.closePath();ctx.fill();
+ ctx.strokeStyle='rgba(255,210,150,.75)';ctx.lineWidth=r*.07;ctx.lineCap='round';
+ [[.14,-1.16,-.3,-1.06],[.12,-1.06,-.28,-.92],[.34,-1.12,.4,-.94]].forEach(st=>{
   ctx.beginPath();ctx.moveTo(st[0]*r,st[1]*r);
-  ctx.quadraticCurveTo((st[0]+st[2])/2*r+r*.04,(st[1]+st[3])/2*r,st[2]*r,st[3]*r);ctx.stroke();});
- ctx.fillStyle='rgba(52,48,140,.26)';
- ctx.beginPath();ctx.ellipse(r*.42,-r*.72,r*.17,r*.26,.4,0,TAU);ctx.fill();
+  ctx.quadraticCurveTo((st[0]+st[2])/2*r,(st[1]+st[3])/2*r-r*.03,st[2]*r,st[3]*r);ctx.stroke();});
+ ctx.strokeStyle='rgba(58,32,8,.6)';ctx.lineWidth=lw*.7;
+ ctx.beginPath();ctx.moveTo(r*.16,-r*1.13);
+ ctx.quadraticCurveTo(-r*.1,-r*1.08,-r*.34,-r*.97);ctx.stroke();
  ctx.restore();hairPath();ctx.stroke();
- ctx.strokeStyle='rgba(255,224,160,.9)';ctx.lineWidth=lw*.8;ctx.lineCap='round';
- ctx.beginPath();ctx.moveTo(-r*.46,-r*1.04);
- ctx.quadraticCurveTo(-r*.2,-r*1.2,r*.06,-r*1.18);ctx.stroke();
+ ctx.strokeStyle='rgba(255,224,160,.95)';ctx.lineWidth=lw*.9;ctx.lineCap='round';
+ ctx.beginPath();ctx.moveTo(-r*.46,-r*1.08);
+ ctx.quadraticCurveTo(-r*.2,-r*1.22,r*.06,-r*1.2);ctx.stroke();
  /* --- マフラー首巻き＋結び目＋短い垂れ（胴体を潰さない） --- */
  ctx.fillStyle=grad(-r*.45,-r*.2,r*.48,r*.12,[[0,'#8fdcfa'],[.45,'#29b6f6'],[1,'#1d4d9e']]);
  ctx.strokeStyle='#17457e';ctx.lineWidth=lw*.9;ctx.lineJoin='round';
@@ -1819,7 +1828,7 @@ refreshHud();
  const zenSvg='<svg width="140" height="161" viewBox="0 0 120 138"><defs>'
  +'<radialGradient id="zg" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#fff6df"/><stop offset=".6" stop-color="#ffe7c4"/><stop offset="1" stop-color="#f2bd8a"/></radialGradient>'
  +'<linearGradient id="zt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4dbfa9"/><stop offset="1" stop-color="#0b5f63"/></linearGradient>'
- +'<linearGradient id="zh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b57a45"/><stop offset="1" stop-color="#4a2c17"/></linearGradient></defs>'
+ +'<linearGradient id="zh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0aa54"/><stop offset="1" stop-color="#6e3f16"/></linearGradient></defs>'
  +'<ellipse cx="60" cy="132" rx="30" ry="5" fill="rgba(0,0,0,.3)"/>'
  /* マフラー: 背後へ斜め下に波打つ（水平に伸ばさない） */
  +'<path d="M44 72 C32 78 24 87 20 97 L31 99 C37 90 43 84 47 80 Z" fill="#0288d1" stroke="#17457e" stroke-width="2.2" stroke-linejoin="round"/>'
@@ -1850,15 +1859,16 @@ refreshHud();
  +'<circle cx="89" cy="63" r="5.5" fill="#ffe3c2" stroke="#c98d5f" stroke-width="1.8"/>'
  /* 頭 */
  +'<ellipse cx="60" cy="42" rx="26" ry="24" fill="url(#zg)" stroke="#a86a38" stroke-width="2.4"/>'
- +'<path d="M36 34 Q33 46 38 56 Q35 44 37 36 Z M84 34 Q87 46 82 56 Q85 44 83 36 Z" fill="#6d4525" stroke="#2e1a0c" stroke-width="1.8" stroke-linejoin="round"/>'
+ /* サイド毛束は髪本体に統合 */
  +'<ellipse cx="43" cy="54" rx="4.6" ry="2.5" fill="#ff8ca5" opacity=".35"/><ellipse cx="77" cy="54" rx="4.6" ry="2.5" fill="#ff8ca5" opacity=".35"/>'
  +'<ellipse cx="50" cy="46" rx="3.6" ry="5" fill="#4a2408"/><ellipse cx="70" cy="46" rx="3.6" ry="5" fill="#4a2408"/>'
  +'<circle cx="48.8" cy="43.8" r="1.4" fill="#fff"/><circle cx="68.8" cy="43.8" r="1.4" fill="#fff"/>'
  +'<path d="M44 38 Q50 35.5 55 38 M65 38 Q70 35.5 76 38" stroke="#5d3a20" stroke-width="2.6" fill="none" stroke-linecap="round"/>'
  +'<path d="M54.5 55 Q60 59 65.5 55" stroke="#3a2110" stroke-width="2.6" fill="none" stroke-linecap="round"/>'
- /* 髪: 大きな毛束・額を出す */
- +'<path d="M34 44 C30 28 36 17 45 13 C47 19 51 21 55 19 C57 11 64 9 68 14 C72 10 79 12 81 18 C88 19 91 30 86 44 C82 34 76 26 70 27 C66 23 59 24 55 27 C49 25 41 27 37 34 C35.5 40 34.5 42 34 44 Z" fill="url(#zh)" stroke="#2a180a" stroke-width="2.4" stroke-linejoin="round"/>'
- +'<path d="M40 18 C48 12 60 10 70 13" stroke="#ffe0a0" stroke-width="2.6" fill="none" stroke-linecap="round"/>'
+ /* 髪: 横分け・斜め前髪・サイドの長い毛束 */
+ +'<path d="M34.5 60.7 Q30.7 50 30.9 40.1 L28.1 31.6 L32.7 28.9 L26.3 24.9 L38.5 22.2 L32.7 17.8 Q42.5 13.2 55.4 13.2 Q64.5 12.4 69.1 13.2 Q77.4 13.7 81.4 16.2 Q86.5 19.6 87.9 24.1 L85.5 30.2 L90.7 34.2 L83.5 37.6 Q84.4 48.4 83.9 59.2 Q81.7 50 79.7 42.7 Q80.4 35.7 80.4 31.6 Q78.2 30.6 75.7 30 Q69.4 32.7 64.7 39.4 Q66.2 28.4 66.9 21.7 Q60.2 28.1 53.2 35.4 Q48.2 32.4 43.9 33.4 Q40.2 34.4 38.9 38.4 Q38.2 46 38.7 52.7 Q36.9 57.7 34.5 60.7Z" fill="url(#zh)" stroke="#2a1503" stroke-width="3" stroke-linejoin="round"/>'
+ +'<path d="M67 15 Q53 16 41 22 M65 20 Q53 22 43 27" stroke="rgba(74,44,20,.55)" stroke-width="2.2" fill="none" stroke-linecap="round"/>'
+ +'<path d="M40 18 C48 12 60 10 70 13" stroke="#ffe0a0" stroke-width="3" fill="none" stroke-linecap="round"/>'
  /* 首巻き＋結び目＋短い垂れ */
  +'<ellipse cx="60" cy="66" rx="21" ry="7.5" fill="#29b6f6" stroke="#17457e" stroke-width="2.4"/>'
  +'<rect x="71" y="69" width="10" height="16" rx="3" fill="#29b6f6" stroke="#17457e" stroke-width="2.2"/>'

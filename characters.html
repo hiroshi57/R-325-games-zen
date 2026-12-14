@@ -77,7 +77,7 @@
 <clipPath id="zen-tunic-clip"><path d="M92 148 Q120 140 148 148 L154 196 Q120 204 86 196Z"/></clipPath>
 <clipPath id="zen-shield-clip"><ellipse cx="184" cy="176" rx="31" ry="39"/></clipPath>
 <radialGradient id="zen-skin" cx=".36" cy=".28" r=".95"><stop offset="0" stop-color="#fff7e2"/><stop offset=".55" stop-color="#ffe3ba"/><stop offset=".85" stop-color="#f4c48d"/><stop offset="1" stop-color="#e0a06e"/></radialGradient>
-<linearGradient id="zen-hair" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0a45c"/><stop offset=".38" stop-color="#b57636"/><stop offset=".75" stop-color="#84501f"/><stop offset="1" stop-color="#5f3a1a"/></linearGradient>
+<linearGradient id="zen-hair" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4b25e"/><stop offset=".38" stop-color="#cf8638"/><stop offset=".75" stop-color="#965a24"/><stop offset="1" stop-color="#6e3f16"/></linearGradient>
 <radialGradient id="zen-eye" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="#e8a34e"/><stop offset=".42" stop-color="#a95e1e"/><stop offset=".78" stop-color="#5d3410"/><stop offset="1" stop-color="#2e1a08"/></radialGradient>
 <radialGradient id="zen-cheek" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffb09a" stop-opacity=".42"/><stop offset=".65" stop-color="#ffb09a" stop-opacity=".2"/><stop offset="1" stop-color="#ffb09a" stop-opacity="0"/></radialGradient>
 <linearGradient id="zen-tunic" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3ec2ae"/><stop offset=".5" stop-color="#14907c"/><stop offset="1" stop-color="#0a5c58"/></linearGradient>
@@ -170,20 +170,21 @@
 <ellipse cx="87" cy="128" rx="9" ry="5" fill="url(#zen-cheek)"/>
 <ellipse cx="153" cy="128" rx="9" ry="5" fill="url(#zen-cheek)"/>
 <!-- 眉 -->
-<path d="M89 107 Q100 102 111 106 M129 106 Q140 102 151 107" stroke="#7a4a20" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+<path d="M89 107 Q100 102 111 106 M129 106 Q140 102 151 107" stroke="#5d3410" stroke-width="4.4" fill="none" stroke-linecap="round"/>
 <!-- 目: 大きく、ハイライト1点 -->
 <g><ellipse cx="100" cy="117" rx="11" ry="13" fill="#fff8ec"/><ellipse cx="100" cy="118" rx="8.6" ry="11.4" fill="url(#zen-eye)"/><ellipse cx="100" cy="119" rx="3.8" ry="5.8" fill="#1e1004"/><circle cx="96.6" cy="112" r="3.2" fill="#fff"/><path d="M88.5 113 Q100 102 111.5 113" stroke="#3a2210" stroke-width="4" fill="none" stroke-linecap="round"/></g>
 <g><ellipse cx="140" cy="117" rx="11" ry="13" fill="#fff8ec"/><ellipse cx="140" cy="118" rx="8.6" ry="11.4" fill="url(#zen-eye)"/><ellipse cx="140" cy="119" rx="3.8" ry="5.8" fill="#1e1004"/><circle cx="136.6" cy="112" r="3.2" fill="#fff"/><path d="M128.5 113 Q140 102 151.5 113" stroke="#3a2210" stroke-width="4" fill="none" stroke-linecap="round"/></g>
 <path d="M120 124 q3 4-1 6.5" stroke="#d99a5f" stroke-width="2.6" fill="none" stroke-linecap="round"/>
 <!-- 口: 小さな笑顔 -->
 <path d="M111 135 Q120 142.5 129 135" stroke="#8a4a2e" stroke-width="3.4" fill="none" stroke-linecap="round"/>
-<!-- 髪: 一枚の柔らかいシルエット。大きな毛束3つ+波打つ前髪(額を出し目にかからない)+小さな横毛 -->
-<path d="M78 118 C70 96 73 74 87 60 C83 45 95 35 105 44 C107 29 125 25 131 39 C141 29 155 37 153 51 C167 59 173 79 169 97 C171 106 168 114 162 118 C159 100 153 90 145 84 Q147 90 140 90 Q133 90 132 78 Q126 90 118 90 Q110 90 109 78 Q103 90 96 89 Q89 88 90 80 Q82 86 80 100 Q79 111 78 118Z" fill="url(#zen-hair)" stroke="#4a2c10" stroke-width="3" stroke-linejoin="round"/>
-<g stroke="#f2c078" stroke-width="3.4" fill="none" stroke-linecap="round" opacity=".8">
-<path d="M88 62 Q100 50 116 48"/><path d="M126 48 Q140 48 150 57"/>
+<!-- 髪: 横分け・斜めに流れる長い前髪・中央の尖った毛束・頬〜顎のサイド毛束。太い輪郭＋セル影 -->
+<path d="M75.9 130.8 Q69.6 113 69.9 94.2 L66.9 79.6 L72.8 74.5 L64.8 68.6 L77.2 63.2 L72.8 55.4 Q88.5 47 111 46.4 Q129 44.6 135.8 45.4 Q151.5 46.9 158.2 50.6 Q167.5 56.5 170.4 63.2 L165.8 73.2 L174.9 80.8 L165.8 86.6 Q164.4 109.8 161.4 125.4 Q157.7 110.5 155.1 100.1 Q155.7 89.6 155.7 79.6 Q151.2 80.9 147.9 80 Q138.3 83.9 128.1 99 Q130.8 74.9 132.6 63.2 Q120.8 77.2 108.8 93 Q100.1 85.9 92.1 90 Q85.8 88.2 84 96 Q82.9 106.3 83.1 115.6 Q79.5 124.9 75.9 130.8Z" fill="url(#zen-hair)" stroke="#2a1503" stroke-width="4" stroke-linejoin="round"/>
+<path d="M138 46 Q158 50 168 66 L161 125 Q155 100 155 80 Q148 72 138 68Z" fill="#4a2c5e" opacity=".32"/>
+<g stroke="#f2c078" stroke-width="4" fill="none" stroke-linecap="round" opacity=".85">
+<path d="M86 60 Q104 49 128 47"/><path d="M132 52 Q146 53 156 61"/>
 </g>
-<g stroke="#5f3a1a" stroke-width="2.8" fill="none" stroke-linecap="round" opacity=".5">
-<path d="M96 78 Q104 72 112 73"/><path d="M130 74 Q138 74 144 80"/>
+<g stroke="#5f3a1a" stroke-width="3.2" fill="none" stroke-linecap="round" opacity=".6">
+<path d="M130 52 Q108 55 88 66"/><path d="M128 60 Q108 64 90 74"/>
 </g>
 </g>
 <!-- 首元のマフラー: 首巻き2段、胴が見える長さ -->

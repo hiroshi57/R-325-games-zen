@@ -59,7 +59,7 @@ canvas{display:block;width:100%;height:100%;border-radius:18px;box-shadow:0 18px
 <svg viewBox="0 0 240 152" role="img" aria-label="ゼンとピコ">
 <defs>
 <linearGradient id="skinG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6e3"/><stop offset=".65" stop-color="#ffe3c2"/><stop offset="1" stop-color="#f2bd8d"/></linearGradient>
-<linearGradient id="hairG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c98a4b"/><stop offset=".55" stop-color="#8a5a2b"/><stop offset="1" stop-color="#5d3a1a"/></linearGradient>
+<linearGradient id="hairG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8a04c"/><stop offset=".55" stop-color="#a86428"/><stop offset="1" stop-color="#6e3f16"/></linearGradient>
 <linearGradient id="tunicG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4db6ac"/><stop offset=".55" stop-color="#17857c"/><stop offset="1" stop-color="#0b4f4a"/></linearGradient>
 <linearGradient id="scarfG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fc3f7"/><stop offset=".55" stop-color="#29b6f6"/><stop offset="1" stop-color="#0288d1"/></linearGradient>
 <linearGradient id="bladeG" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#90a4ae"/><stop offset=".4" stop-color="#eceff1"/><stop offset="1" stop-color="#f5f9fb"/></linearGradient>
@@ -90,9 +90,10 @@ canvas{display:block;width:100%;height:100%;border-radius:18px;box-shadow:0 18px
 <!-- head -->
 <circle cx="43" cy="52" r="6" fill="#ffd9ae"/><circle cx="113" cy="52" r="6" fill="#ffd9ae"/>
 <ellipse cx="78" cy="48" rx="36" ry="33" fill="url(#skinG)" stroke="rgba(146,90,40,.6)" stroke-width="1.8"/>
-<!-- soft hair: a few big rounded lobes, fringe high above the eyes -->
-<path d="M40 58 C36 30 48 16 62 12 Q66 2 78 8 Q90 0 96 10 Q114 14 116 36 Q117 50 114 58 L104 40 Q96 25 86 36 Q78 23 68 36 Q58 25 50 40 Z" fill="url(#hairG)" stroke="#4e2c11" stroke-width="2" stroke-linejoin="round"/>
-<path d="M52 20 Q66 11 84 14" fill="none" stroke="rgba(255,220,170,.6)" stroke-width="4" stroke-linecap="round"/>
+<!-- hair: side-parted diagonal fringe, long pointed side locks, bold outline -->
+<path d="M42.7 71.1 Q37.7 57 37.7 45 L35.5 34.8 L42.2 31.5 L33.1 27.9 L46.2 25.6 L40.2 20 L53.4 16.7 Q66 12.4 78 13.4 L90.6 14.9 Q103.3 17.2 108.3 24.6 L104 31.5 L111.5 34.8 L102.4 38.4 Q103.4 52 99.7 65.6 Q95.7 55 89.7 48 Q90.4 42 88.4 38 Q81.7 40.4 78 46.6 Q80.6 34.8 82.1 28.8 Q74.4 36.1 68.4 42.4 Q62.8 38.4 55.7 41 Q50.1 41.7 49.2 46.4 Q47.2 54 42.7 71.1Z" fill="url(#hairG)" stroke="#2a1503" stroke-width="3" stroke-linejoin="round"/>
+<path d="M82 15 Q64 16 50 24 M80 21 Q66 24 54 30" fill="none" stroke="rgba(74,44,20,.55)" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M52 19 Q66 13 84 15" fill="none" stroke="rgba(255,220,170,.8)" stroke-width="4.4" stroke-linecap="round"/>
 <!-- face: big eyes, one highlight, faint cheeks, small smile -->
 <ellipse cx="50" cy="72" rx="7" ry="4" fill="rgba(255,138,128,.32)"/>
 <ellipse cx="106" cy="72" rx="7" ry="4" fill="rgba(255,138,128,.32)"/>
@@ -482,7 +483,7 @@ function drawWoodShield(cx,cy,rad,face){
  ctx.fillStyle='rgba(255,255,255,.85)';circle(cx-rad*.1,cy-rad*.16,rad*.055);ctx.fill();
  painterlyShade(cx,cy,rad,rad,.14,.26);}
 /* ---- hero ゼン: simplified bold colour masses that read at tile size ---- */
-/* head only (hr = head half-width): soft hair lobes, high fringe, big eyes.
+/* head only (hr = head half-width): side-parted diagonal fringe + long side locks, big strong eyes, bold outline.
    Shared by the in-game sprite and the big dialogue face icon. */
 function drawZenHead(cx,cy,hr,expr,face){
  const look=(face||1)*hr*.05,blink=(tGlobal%3.4)<.12;
@@ -493,25 +494,47 @@ function drawZenHead(cx,cy,hr,expr,face){
  hg.addColorStop(0,'#fff6e3');hg.addColorStop(.62,'#ffe3c2');hg.addColorStop(1,'#f2bd8d');
  ctx.fillStyle=hg;ctx.strokeStyle='rgba(146,90,40,.6)';ctx.lineWidth=lw;
  ell(cx,cy,hr,hr*.9);ctx.fill();ctx.stroke();
- /* hair: 4-5 big rounded lobes, small side locks, fringe well above the eyes */
+ /* hair: side part, diagonal fringe, central point, long side locks */
  const hairG=ctx.createLinearGradient(cx-hr,cy-hr*1.35,cx+hr,cy+hr*.1);
- hairG.addColorStop(0,'#c98a4b');hairG.addColorStop(.55,'#8a5a2b');hairG.addColorStop(1,'#5d3a1a');
- ctx.fillStyle=hairG;ctx.strokeStyle='rgba(62,36,14,.85)';ctx.lineWidth=lw;ctx.lineJoin='round';
- ctx.beginPath();
- ctx.moveTo(cx-hr*1.04,cy+hr*.3);
- ctx.bezierCurveTo(cx-hr*1.1,cy-hr*.45,cx-hr*.85,cy-hr*1.02,cx-hr*.45,cy-hr*1.12);
- ctx.quadraticCurveTo(cx-hr*.34,cy-hr*1.5,cx-hr*.05,cy-hr*1.24);
- ctx.quadraticCurveTo(cx+hr*.16,cy-hr*1.54,cx+hr*.4,cy-hr*1.2);
- ctx.quadraticCurveTo(cx+hr*.78,cy-hr*1.3,cx+hr*.95,cy-hr*.85);
- ctx.bezierCurveTo(cx+hr*1.08,cy-hr*.45,cx+hr*1.06,cy-hr*.02,cx+hr*1.02,cy+hr*.3);
- ctx.lineTo(cx+hr*.8,cy-hr*.24);
- ctx.quadraticCurveTo(cx+hr*.64,cy-hr*.58,cx+hr*.44,cy-hr*.38);
- ctx.quadraticCurveTo(cx+hr*.24,cy-hr*.64,cx+hr*.02,cy-hr*.42);
- ctx.quadraticCurveTo(cx-hr*.2,cy-hr*.66,cx-hr*.42,cy-hr*.4);
- ctx.quadraticCurveTo(cx-hr*.62,cy-hr*.6,cx-hr*.8,cy-hr*.24);
- ctx.closePath();ctx.fill();ctx.stroke();
- /* one soft golden sheen, no strand noise */
- ctx.strokeStyle='rgba(255,220,170,.55)';ctx.lineWidth=Math.max(1.6,hr*.13);ctx.lineCap='round';
+ hairG.addColorStop(0,'#e8a04c');hairG.addColorStop(.55,'#a86428');hairG.addColorStop(1,'#6e3f16');
+ ctx.fillStyle=hairG;ctx.strokeStyle='#2a1503';ctx.lineWidth=lw*1.25;ctx.lineJoin='round';
+ const hairPath=()=>{ctx.beginPath();
+  ctx.moveTo(cx-hr*.98,cy+hr*.7);
+  ctx.quadraticCurveTo(cx-hr*1.13,cy+hr*.2,cx-hr*1.12,cy-hr*.09);
+  ctx.lineTo(cx-hr*1.18,cy-hr*.4);ctx.lineTo(cx-hr*1.05,cy-hr*.56);
+  ctx.lineTo(cx-hr*1.22,cy-hr*.7);ctx.lineTo(cx-hr*.95,cy-hr*.83);
+  ctx.lineTo(cx-hr*1.05,cy-hr);ctx.quadraticCurveTo(cx-hr*.7,cy-hr*1.15,cx-hr*.2,cy-hr*1.17);
+  ctx.quadraticCurveTo(cx+hr*.15,cy-hr*1.22,cx+hr*.35,cy-hr*1.19);
+  ctx.quadraticCurveTo(cx+hr*.68,cy-hr*1.15,cx+hr*.85,cy-hr*1.06);
+  ctx.quadraticCurveTo(cx+hr*1.05,cy-hr*.95,cx+hr*1.12,cy-hr*.77);
+  ctx.lineTo(cx+hr*1.02,cy-hr*.54);ctx.lineTo(cx+hr*1.18,cy-hr*.38);ctx.lineTo(cx+hr,cy-hr*.23);
+  ctx.quadraticCurveTo(cx+hr*.97,cy+hr*.2,cx+hr*.92,cy+hr*.65);
+  ctx.quadraticCurveTo(cx+hr*.83,cy+hr*.3,cx+hr*.78,cy+hr*.05);
+  ctx.quadraticCurveTo(cx+hr*.8,cy-hr*.2,cx+hr*.8,cy-hr*.4);
+  ctx.quadraticCurveTo(cx+hr*.7,cy-hr*.45,cx+hr*.62,cy-hr*.47);
+  ctx.quadraticCurveTo(cx+hr*.4,cy-hr*.38,cx+hr*.18,cy-hr*.14);
+  ctx.quadraticCurveTo(cx+hr*.24,cy-hr*.55,cx+hr*.28,cy-hr*.77);
+  ctx.quadraticCurveTo(cx,cy-hr*.52,cx-hr*.25,cy-hr*.27);
+  ctx.quadraticCurveTo(cx-hr*.45,cy-hr*.44,cx-hr*.62,cy-hr*.36);
+  ctx.quadraticCurveTo(cx-hr*.76,cy-hr*.32,cx-hr*.8,cy-hr*.14);
+  ctx.quadraticCurveTo(cx-hr*.85,cy+hr*.15,cx-hr*.82,cy+hr*.42);
+  ctx.quadraticCurveTo(cx-hr*.9,cy+hr*.58,cx-hr*.98,cy+hr*.7);
+  ctx.closePath();};
+ hairPath();ctx.fill();ctx.stroke();
+ ctx.save();hairPath();ctx.clip();
+ /* 2段階セル影（右側の硬い影面） */
+ ctx.fillStyle='rgba(74,44,94,.38)';ctx.beginPath();
+ ctx.moveTo(cx+hr*.4,cy-hr*1.18);ctx.quadraticCurveTo(cx+hr*1.05,cy-hr, cx+hr*1.12,cy-hr*.5);
+ ctx.lineTo(cx+hr*.92,cy+hr*.65);ctx.quadraticCurveTo(cx+hr*.8,cy, cx+hr*.8,cy-hr*.4);
+ ctx.quadraticCurveTo(cx+hr*.55,cy-hr*.6,cx+hr*.4,cy-hr*.7);ctx.closePath();ctx.fill();
+ ctx.restore();
+ /* 毛流れ＋黄金光 */
+ ctx.strokeStyle='rgba(58,32,8,.6)';ctx.lineWidth=Math.max(1.4,hr*.07);ctx.lineCap='round';
+ ctx.beginPath();ctx.moveTo(cx+hr*.3,cy-hr*1.12);
+ ctx.quadraticCurveTo(cx-hr*.15,cy-hr*1.05,cx-hr*.62,cy-hr*.85);
+ ctx.moveTo(cx+hr*.26,cy-hr*.92);
+ ctx.quadraticCurveTo(cx-hr*.15,cy-hr*.82,cx-hr*.58,cy-hr*.62);ctx.stroke();
+ ctx.strokeStyle='rgba(255,220,170,.8)';ctx.lineWidth=Math.max(1.8,hr*.14);
  ctx.beginPath();ctx.moveTo(cx-hr*.62,cy-hr*.98);
  ctx.quadraticCurveTo(cx-hr*.25,cy-hr*1.18,cx+hr*.14,cy-hr*1.1);ctx.stroke();
  /* faint small cheeks */
@@ -535,13 +558,13 @@ function drawZenHead(cx,cy,hr,expr,face){
   [-1,1].forEach(sd=>{
    const eg=ctx.createRadialGradient(cx+sd*ex+look-hr*.07,ey-hr*.12,hr*.03,cx+sd*ex+look,ey,hr*.34);
    eg.addColorStop(0,'#a9713d');eg.addColorStop(.55,'#5d3a1a');eg.addColorStop(1,'#2d1808');
-   ctx.fillStyle=eg;ell(cx+sd*ex+look,ey,hr*.24,hr*.31);ctx.fill();
+   ctx.fillStyle=eg;ell(cx+sd*ex+look,ey,hr*.27,hr*.34);ctx.fill();
    ctx.fillStyle='#fff';circle(cx+sd*ex+look-hr*.08,ey-hr*.13,hr*.075);ctx.fill();
-   ctx.strokeStyle='rgba(46,26,10,.9)';ctx.lineWidth=Math.max(1.6,hr*.08);
+   ctx.strokeStyle='#2a1503';ctx.lineWidth=Math.max(2.2,hr*.12);
    ctx.beginPath();ctx.arc(cx+sd*ex+look,ey-hr*.04,hr*.26,Math.PI*1.14,Math.PI*1.86);ctx.stroke();});
  }
  /* brows carry the expression */
- ctx.strokeStyle='rgba(93,58,26,.95)';ctx.lineWidth=Math.max(1.8,hr*.1);ctx.lineCap='round';
+ ctx.strokeStyle='rgba(74,40,14,.98)';ctx.lineWidth=Math.max(2.4,hr*.13);ctx.lineCap='round';
  if(expr==='resolve'||expr==='pinch'){
   ctx.beginPath();
   ctx.moveTo(cx-ex-hr*.2,cy-hr*.3);ctx.lineTo(cx-ex+hr*.14,cy-hr*.16);
