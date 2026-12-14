@@ -322,8 +322,13 @@ const CARDS={
  drain:{name:'すいとる',cost:2,icon:'◐',color:'#ec407a',desc:'9ダメージ＋HP4回復'},
  stun:{name:'ひるませる',cost:2,icon:'★',color:'#ffee58',desc:'敵を1ターン止める'},
  bomb:{name:'ほしだま',cost:3,icon:'✺',color:'#7e57c2',desc:'24ダメージ'},
+ pierce:{name:'星札つらぬき',cost:2,icon:'➹',color:'#00acc1',desc:'貫通10ダメージ'},
+ coral:{name:'サンゴの盾',cost:1,icon:'✿',color:'#ff8a65',desc:'ブロック6+反撃6'},
+ seapray:{name:'うみかぜ祈り',cost:1,icon:'≈',color:'#4db6ac',desc:'毒解除+HP6回復'},
+ mark:{name:'星あかり印',cost:1,icon:'☀',color:'#ffb300',desc:'脆弱:被ダメ+3×3'},
+ shieldbash:{name:'盾かえし',cost:1,icon:'⬢',color:'#78909c',desc:'ブロック分ダメージ'},
 };
-const REWARD_POOL=['heavy','flurry','aegis','heal','poison','weaken','draw','surge','power','drain','stun','bomb'];
+const REWARD_POOL=['heavy','flurry','aegis','heal','poison','weaken','draw','surge','power','drain','stun','bomb','pierce','coral','seapray','mark','shieldbash'];
 const ENEMIES=[
  {name:'スライムキング',kind:'slimeking',body:'#66bb6a',belly:'#c8e6c9',dark:'#2e7d32',hp:34,atk:6,opts:{crown:true},lose:'ぷるぷる…魔界へ退散だ！予選突破！'},
  {name:'つのモグラ',kind:'mole',body:'#8d6e63',belly:'#d7ccc8',dark:'#4e342e',hp:46,atk:8,opts:{horns:'#ffe0b2'},lose:'ほりほり…魔界へ帰るでごわす'},
@@ -332,6 +337,13 @@ const ENEMIES=[
  {name:'ほのおキング',kind:'flameking',body:'#ef5350',belly:'#ffcdd2',dark:'#b71c1c',hp:95,atk:13,opts:{crown:true},lose:'ぐぬぬ…先兵の務め、果たせなんだ！'},
 ];
 const MIRA={name:'ミラ',kind:'mira',body:'#8e24aa',belly:'#e1bee7',dark:'#4a148c',opts:{},lose:'やるじゃない、ゼン！本当に強くなったね！'};
+/* ウェーブ11以降の新敵（港町の住人たち。魔界の霧に当てられている） */
+const NEW_ENEMIES=[
+ {name:'かもめ船長',kind:'gull',body:'#eceff1',belly:'#ffffff',dark:'#90a4ae',hp:44,atk:9,opts:{wings:'rgba(236,239,241,.85)',hat:'#1565c0'},lose:'かもめ…札は返すから、霧を晴らしてくれ！'},
+ {name:'くらげ術師',kind:'jelly',body:'#f48fb1',belly:'#fce4ec',dark:'#ad1457',hp:40,atk:10,opts:{hat:'#7b1fa2'},lose:'ぷかぷか…紫霧が、薄れていく…'},
+];
+/* 決勝ボス: 魔界ヴェルノクスの先兵隊長（ウェーブ12・24・36…に乱入） */
+const BOSS={name:'黒札のヴェルガ',kind:'velga',body:'#4a2a6d',belly:'#b39ddb',dark:'#1a0f2e',hp:195,atk:16,boss:true,opts:{horns:'#d1c4e9',crown:true},lose:'ぐっ…星札の記憶は、まだ眠っているはず…魔王様、申し訳…！'};
 /* ---------- story: chapters (wave -> chapter) ---------- */
 const CHAPTERS={
  1:{ch:1,head:'第1章「予選突破」浮島の大会、開幕！',line:'ぷるぷる！予選は通さないぞ！',sub:'カメじい「魔界の先兵じゃ。行動を見るんじゃ」'},
@@ -339,33 +351,65 @@ const CHAPTERS={
  5:{ch:3,head:'第3章「強敵の壁」先兵が押し寄せる',line:'がはは！ここからが本当の勝負だ！',sub:'カメじい「紫霧が濃い。守りも攻めじゃ」'},
  8:{ch:4,head:'第4章「星札の記憶」光が霧を押し返す',line:'キキッ…その星の光、懐かしい…',sub:'カメじい「星札は魔界を退ける鍵じゃ」'},
  10:{ch:5,head:'第5章「決勝の舞台へ」魔城を背に決着！',line:'決勝で会えたね。空を守ろう！',sub:'カメじい「空の国を守るんじゃ、ゼン！」'},
+ 12:{ch:6,head:'第6章「真の決勝」紫霧の先兵、乱入！',line:'星札は渡さぬ。覚悟せよ！',sub:'ミラ「ゼン、こいつが黒幕だよ！」'},
 };
-const CH_TITLES=['','予選突破','ミラとの再会','強敵の壁','星札の記憶','決勝の舞台へ'];
+const CH_TITLES=['','予選突破','ミラとの再会','強敵の壁','星札の記憶','決勝の舞台へ','真の決勝'];
 let storyChapter=parseInt(localStorage.getItem('mg_story_'+SLUG)||'0',10)||0;
 let bubble=null,zenExpr='normal',zenExprT=0;
+/* 連勝・ランク: 勝つたび連勝+1・pt+1(ボス+3)、負けたら連勝0・pt-1(0未満なし) */
+const RANK_KEY='mg_card_rank';
+let rankData={streak:0,bestStreak:0,points:0,wins:0,losses:0},rankLossDone=false;
+try{const rd=JSON.parse(localStorage.getItem(RANK_KEY)||'null');
+ if(rd&&typeof rd==='object')for(const k in rankData)rankData[k]=Math.max(0,parseInt(rd[k],10)||0);}catch(e){}
+function rankName(pt){return pt>=30?'マスター':pt>=15?'ゴールド':pt>=6?'シルバー':'ブロンズ';}
+function saveRank(){try{localStorage.setItem(RANK_KEY,JSON.stringify(rankData));}catch(e){}}
+function rankLine(){return '🏆 '+rankName(rankData.points)+'ランク（'+rankData.points+'pt）　連勝 '+rankData.streak+'（最高 '+rankData.bestStreak+'）';}
+function rankWin(isBoss){rankData.streak++;rankData.wins++;
+ rankData.bestStreak=Math.max(rankData.bestStreak,rankData.streak);
+ rankData.points+=isBoss?3:1;saveRank();}
+function rankLose(){if(rankLossDone)return;rankLossDone=true;
+ rankData.streak=0;rankData.losses++;rankData.points=Math.max(0,rankData.points-1);saveRank();}
 function showBubble(head,who,line,sub,dur){bubble={head:head,who:who,line:line,sub:sub,t:dur||3.4,max:dur||3.4};}
 function storyWave(w){const c=CHAPTERS[w];if(!c)return;
  if(c.ch>storyChapter){storyChapter=c.ch;localStorage.setItem('mg_story_'+SLUG,String(storyChapter));
   if(window.ZenWings){ZenWings.check();ZenWings.refreshAll();}}
  showBubble(c.head,E?E.name.replace(' ★',''):'',c.line,c.sub,3.8);setZenExpr('resolve',2.6);}
 function setZenExpr(e,dur){zenExpr=e;zenExprT=dur||1.1;}
-let P,E,deck,hand,discard,energy,maxEnergy,wave,turn,busy,reward,hover=-1;
+let P,E,deck,hand,discard,energy,maxEnergy,wave,turn,busy,reward,trim,hover=-1;
 let eFlash=0,pFlash=0,eLunge=0,pLunge=0,projectiles=[],logMsg='';
 function refreshHud(){setHud(score,wave||1,P?Math.max(0,P.hp)+'/'+P.maxhp:'-');}
 function newEnemy(){
  const idx=(wave-1)%ENEMIES.length,tier=Math.floor((wave-1)/ENEMIES.length);
- const elite=wave%5===0;
- const base=(wave===3||wave%10===0)?Object.assign({},ENEMIES[idx],MIRA):ENEMIES[idx];
+ const isBoss=wave%12===0;
+ const elite=wave%5===0&&!isBoss;
+ let base;
+ if(isBoss)base=BOSS;
+ else if(wave===3||wave%10===0)base=Object.assign({},ENEMIES[idx],MIRA);
+ else if(wave>=11&&wave%5!==0&&wave%2===1)base=NEW_ENEMIES[Math.floor((wave-11)/2)%NEW_ENEMIES.length];
+ else base=ENEMIES[idx];
  E={name:base.name+(elite?' ★':''),kind:base.kind,lose:base.lose,body:base.body,belly:base.belly,dark:base.dark,opts:base.opts,
    maxhp:Math.round(base.hp*(1+tier*.55)*(elite?1.35:1)+wave*3),
-   atk:base.atk+tier*3+Math.floor(wave/3),block:0,poison:0,str:0,weak:0,stun:0,intent:null,charge:false};
+   atk:base.atk+tier*3+Math.floor(wave/3),block:0,poison:0,str:0,weak:0,stun:0,vuln:0,
+   boss:!!base.boss,enraged:false,act:0,intent:null,charge:false};
+ if(isBoss){const lap=Math.floor(wave/12)-1; /* ボスは専用スケール */
+  E.maxhp=BOSS.hp+lap*70;E.atk=BOSS.atk+lap*3;}
  E.hp=E.maxhp;pickIntent();
 }
 function pickIntent(){
  if(E.stun>0){E.intent={type:'stun',label:'ひるんで動けない'};return;}
- if(E.charge){E.intent={type:'big',label:'ため攻撃 '+(E.atk*2+E.str)+'ダメージ！'};return;}
+ if(E.charge){E.intent={type:'big',label:'ため攻撃 '+(E.atk*2+E.str-E.weak)+'ダメージ！'};return;}
+ if(E.boss){ /* 固有行動パターン(6拍): 攻撃→星札封じ→紫霧→ため→ため攻撃→紫霧の盾 */
+  const a=E.act%6;
+  if(a===0)E.intent={type:'attack',label:'黒札斬り '+Math.max(0,E.atk+E.str-E.weak)+'ダメージ'};
+  else if(a===1)E.intent={type:'seal',label:'星札封じ（次の手札-2枚）'};
+  else if(a===2)E.intent={type:'mist',label:'紫霧（貫通6＋毒3）'};
+  else if(a===3)E.intent={type:'charge',label:'紫霧をためている…'};
+  else E.intent={type:'ward',label:'紫霧の盾（ブロック+14）'};
+  return;}
  const r=Math.random();
- if(E.hp<E.maxhp*.35&&r<.3)E.intent={type:'defend',label:'まもる（ブロック+10）'};
+ if(E.kind==='gull'&&r<.3)E.intent={type:'steal',label:'札をかっさらう（手札-1）'};
+ else if(E.kind==='jelly'&&r<.3)E.intent={type:'jelly',label:'ぷかぷか回復（HP+12）'};
+ else if(E.hp<E.maxhp*.35&&r<.3)E.intent={type:'defend',label:'まもる（ブロック+10）'};
  else if(r<.55)E.intent={type:'attack',label:'攻撃 '+(E.atk+E.str-E.weak)+'ダメージ'};
  else if(r<.72)E.intent={type:'charge',label:'力をためている…'};
  else if(r<.87)E.intent={type:'buff',label:'つよくなろうとしている'};
@@ -384,19 +428,21 @@ function startTurn(){
  if(P.block>0)popup(112,196,'🪽 ツバサの風 ブロック+3','#8be9fd',15);
  if(P.poison>0){hurtPlayer(P.poison,'毒');P.poison=Math.max(0,P.poison-1);if(state!=='play')return;}
  if(E.poison>0){damageEnemy(E.poison,true);E.poison=Math.max(0,E.poison-1);if(!E||E.hp<=0)return;}
- drawCards(5);busy=false;logMsg='あなたのターン';
+ const pen=P.drawPenalty||0;P.drawPenalty=0;
+ drawCards(Math.max(3,5-pen));busy=false;logMsg=pen>0?'札を封じられた…手札が少ない！':'あなたのターン';
 }
 function startGame(){
- score=0;wave=1;turn=0;maxEnergy=3;reward=null;busy=false;timers=[];particles=[];popups=[];projectiles=[];
- bubble=null;zenExpr='normal';zenExprT=0;
- P={hp:62,maxhp:62,block:0,str:0,poison:0};
+ score=0;wave=1;turn=0;maxEnergy=3;reward=null;trim=null;busy=false;timers=[];particles=[];popups=[];projectiles=[];
+ bubble=null;zenExpr='normal';zenExprT=0;rankLossDone=false;
+ P={hp:62,maxhp:62,block:0,str:0,poison:0,reflect:0,drawPenalty:0};
  deck=shuffle(['strike','strike','strike','strike','guard','guard','guard','guard','heavy','heal','draw','poison']);
  hand=[];discard=[];newEnemy();state='play';hideOverlay();startTurn();refreshHud();
  popup(W/2,178,'ウェーブ 1','#ffe082',30);storyWave(1);
 }
-function damageEnemy(n,ignoreBlock){
+function damageEnemy(n,ignoreBlock,useStr){
  if(!E||E.hp<=0)return;
- let dmg=n+(ignoreBlock?0:P.str);
+ let dmg=n+((!ignoreBlock||useStr)?P.str:0);
+ if(!ignoreBlock&&E.vuln>0){dmg+=3;E.vuln--;popup(300,228,'脆弱 +3','#ffcc80',15);}
  if(!ignoreBlock&&E.block>0){const b=Math.min(E.block,dmg);E.block-=b;dmg-=b;if(b>0)popup(300,205,'ブロック -'+b,'#8be9fd',15);}
  E.hp-=dmg;eFlash=1;addScore(dmg,300,180);
  popup(300,168,'-'+dmg,dmg>=14?'#ff5252':'#fff',dmg>=14?30:23);
@@ -404,6 +450,8 @@ function damageEnemy(n,ignoreBlock){
  if(dmg>=14){doShake(7);hitstop=.06;sHit();setZenExpr('joy',1.2);}else tone(520,.1,'triangle',.12,240);
  refreshHud();
  if(E.hp<=0)winWave();
+ else if(E.boss&&!E.enraged&&E.hp<=E.maxhp/2){E.enraged=true;E.atk+=3;
+  popup(300,150,'ヴェルガが怒った！攻撃+3','#ff8a80',19);doShake(8);sHurt();pickIntent();}
 }
 function hurtPlayer(n,src){
  let dmg=Math.max(0,n);
@@ -411,11 +459,12 @@ function hurtPlayer(n,src){
  P.hp-=dmg;pFlash=1;
  if(dmg>0){popup(112,168,'-'+dmg,'#ff8a80',24);burst(112,250,'#ef5350',14,3.4);doShake(6);sHurt();setZenExpr('hurt',.9);}
  refreshHud();
- if(P.hp<=0){P.hp=0;burst(112,260,'#ffca28',40,5);doFlash('#ef5350',.5);
-  schedule(.7,()=>endGame('ゲームオーバー',(src?src+'で':'')+'力尽きた… ウェーブ'+wave+'まで到達\n——魔界の先兵は、まだ浮島にいる。\nカメじい「ほっほ、負けも修行のうちじゃ」\nゼン「まだまだ、ここから！」'));busy=true;}
+ if(P.hp<=0){P.hp=0;burst(112,260,'#ffca28',40,5);doFlash('#ef5350',.5);rankLose();
+  schedule(.7,()=>endGame('ゲームオーバー',(src?src+'で':'')+'力尽きた… ウェーブ'+wave+'まで到達\n'+rankLine()+'\n——魔界の先兵は、まだ浮島にいる。\nカメじい「ほっほ、負けも修行のうちじゃ」\nゼン「まだまだ、ここから！」'));busy=true;}
 }
 function winWave(){
- busy=true;setZenExpr('joy',2.2);
+ busy=true;setZenExpr('joy',2.2);rankWin(!!E.boss);
+ popup(W/2,432,rankLine()+(E.boss?'　ボス撃破+3pt！':''),'#ffe082',15);
  showBubble('勝利！',E.name.replace(' ★',''),E.lose||'まいった…！',
   wave%5===0?'ゼン「先兵を退けた！まだまだ、ここから！」':'ゼン「ぽよっと行こう！次も勝つよ！」',3.2);
  const bonus=100+wave*30;addScore(bonus,210,300);
@@ -427,7 +476,7 @@ function winWave(){
  });
 }
 function playCard(i){
- if(state!=='play'||busy||reward||i<0||i>=hand.length)return;
+ if(state!=='play'||busy||reward||trim||i<0||i>=hand.length)return;
  const id=hand[i],c=CARDS[id];
  if(c.cost>energy){popup(W/2,470,'コストが足りない！','#ff8a80',17);tone(180,.15,'sawtooth',.1,120);return;}
  energy-=c.cost;hand.splice(i,1);discard.push(id);pLunge=1;
@@ -449,11 +498,18 @@ function playCard(i){
   case 'drain':hit(9);schedule(.3,()=>{P.hp=Math.min(P.maxhp,P.hp+4);popup(112,185,'HP +4','#f8bbd0',17);refreshHud();});break;
   case 'stun':schedule(.18,()=>{E.stun=1;popup(300,185,'ひるんだ！','#fff59d',20);pickIntent();burst(300,205,'#ffee58',18,3.4);});break;
   case 'bomb':schedule(.22,()=>{doFlash('#b388ff',.4);damageEnemy(24);});break;
+  case 'pierce':schedule(.18,()=>{if(E&&E.hp>0)damageEnemy(10,true,true);});break;
+  case 'coral':P.block+=6;P.reflect=(P.reflect||0)+6;popup(112,190,'ブロック+6 反撃+6','#ffab91',17);tone(440,.18,'sine',.13,660);burst(112,250,'#ff8a65',14,2.8);break;
+  case 'seapray':P.poison=0;P.hp=Math.min(P.maxhp,P.hp+6);popup(112,180,'毒解除 HP+6','#80cbc4',18);burst(112,240,'#4db6ac',16,2.4,.9,-60);tone(660,.25,'sine',.12,990);break;
+  case 'mark':schedule(.18,()=>{if(E&&E.hp>0){E.vuln+=3;popup(300,190,'脆弱 +3回','#ffcc80',19);burst(300,250,'#ffb300',16,3);}});break;
+  case 'shieldbash':{const amt=Math.min(18,P.block);
+   if(amt>0)schedule(.18,()=>{if(E&&E.hp>0)damageEnemy(amt);});
+   else popup(112,190,'ブロックがない！','#ff8a80',16);}break;
  }
  refreshHud();
 }
 function endTurn(){
- if(state!=='play'||busy||reward)return;
+ if(state!=='play'||busy||reward||trim)return;
  busy=true;discard.push(...hand);hand=[];logMsg=E.name+'のターン';sClick();
  schedule(.65,()=>{
   if(!E||E.hp<=0)return;
@@ -462,22 +518,57 @@ function endTurn(){
    const dmg=Math.max(0,(it.type==='big'?E.atk*2:E.atk)+E.str-E.weak);
    projectiles.push({x:270,y:250,tx:120,ty:250,t:0,color:'#ef5350',icon:'✦'});
    schedule(.2,()=>hurtPlayer(dmg,E.name+'の攻撃'));E.charge=false;
+   if(P.reflect>0){const rf=P.reflect;P.reflect=0;
+    schedule(.42,()=>{if(P.hp>0&&E&&E.hp>0){popup(300,190,'反撃 '+rf+'！','#ffab91',18);damageEnemy(rf,true);}});}
   }else if(it.type==='charge'){E.charge=true;setZenExpr('resolve',1.5);popup(300,185,'力をためた！','#ffcc80',19);tone(220,.4,'sawtooth',.09,440);burst(300,250,'#ffa726',14,2.4);}
   else if(it.type==='defend'){E.block+=10;popup(300,190,'ブロック +10','#8be9fd',18);tone(440,.2,'sine',.12,660);}
   else if(it.type==='buff'){E.str+=2;popup(300,185,'攻撃 +2','#ffcc80',19);burst(300,250,'#ffa726',14,3);}
   else if(it.type==='poison'){P.poison+=3;popup(112,185,'毒を受けた！','#b9f6ca',19);burst(112,250,'#9ccc65',16,3);sHurt();}
   else if(it.type==='stun'){popup(300,185,'動けない…','#fff59d',18);E.stun=0;}
+  else if(it.type==='steal'){P.drawPenalty=(P.drawPenalty||0)+1;popup(112,185,'札をかっさらわれた！','#ffe082',17);tone(880,.16,'triangle',.11,440);}
+  else if(it.type==='jelly'){E.hp=Math.min(E.maxhp,E.hp+12);popup(300,185,'HP +12','#f8bbd0',19);burst(300,250,'#f48fb1',16,2.6,.9,-60);refreshHud();}
+  else if(it.type==='seal'){P.drawPenalty=(P.drawPenalty||0)+2;popup(112,185,'星札を封じられた！','#ce93d8',18);doFlash('#7e57c2',.3);tone(330,.3,'sawtooth',.1,165);}
+  else if(it.type==='mist'){P.poison+=3;burst(112,250,'#9ccc65',18,3);
+   schedule(.2,()=>{const sv=P.block;P.block=0;hurtPlayer(6,'紫霧');P.block=Math.max(P.block,sv);});}
+  else if(it.type==='ward'){E.block+=14;E.str+=2;popup(300,185,'ブロック+14 攻撃+2','#ce93d8',17);burst(300,250,'#7e57c2',18,3);}
+  if(E.boss&&it.type!=='stun')E.act++;
   schedule(.75,()=>{if(state==='play'&&P.hp>0&&E.hp>0){pickIntent();startTurn();refreshHud();}});
  });
 }
 function chooseReward(i){
  if(!reward)return;
  if(i>=0&&i<3){deck.push(reward[i]);popup(W/2,300,'「'+CARDS[reward[i]].name+'」を獲得！','#ffe082',20);sPow();}
- reward=null;wave++;
+ reward=null;
+ /* デッキ構築: 3ウェーブごとの勝利後に、カードを1枚外してデッキを薄くできる */
+ const total=deck.length+hand.length+discard.length;
+ if(wave%3===0&&total>8){
+  const cnt={};deck.concat(hand,discard).forEach(id=>cnt[id]=(cnt[id]||0)+1);
+  trim=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).slice(0,3);
+  logMsg='デッキ調整: 外すカードを選ぼう';return;
+ }
+ advanceWave();
+}
+function chooseTrim(i){
+ if(!trim)return;
+ if(i>=0&&i<trim.length){const id=trim[i];
+  let at=deck.indexOf(id);if(at>=0)deck.splice(at,1);
+  else{at=discard.indexOf(id);if(at>=0)discard.splice(at,1);
+   else{at=hand.indexOf(id);if(at>=0)hand.splice(at,1);}}
+  popup(W/2,300,'「'+CARDS[id].name+'」をデッキから外した','#8be9fd',18);sClick();}
+ trim=null;advanceWave();
+}
+function advanceWave(){
+ wave++;
  if(wave%4===1&&wave>1){maxEnergy=Math.min(5,maxEnergy+1);popup(W/2,340,'最大コスト UP！','#8be9fd',20);}
- newEnemy();busy=false;turn=0;discard.push(...hand);hand=[];deck=shuffle(deck.concat(discard));discard=[];
- startTurn();refreshHud();popup(W/2,178,'ウェーブ '+wave,wave%5===0?'#ff8a80':'#ffe082',30);storyWave(wave);
- if(wave%5===0){popup(W/2,186,'★ 魔界の先兵あらわる ★','#ff8a80',17);setZenExpr('resolve',2.2);}
+ newEnemy();busy=false;turn=0;P.drawPenalty=0;discard.push(...hand);hand=[];deck=shuffle(deck.concat(discard));discard=[];
+ startTurn();refreshHud();popup(W/2,178,'ウェーブ '+wave,(wave%5===0||E.boss)?'#ff8a80':'#ffe082',30);storyWave(wave);
+ if(E.boss){popup(W/2,206,'★ 決勝ボス 魔界の先兵あらわる ★','#ff8a80',17);setZenExpr('resolve',2.2);}
+ else if(wave%5===0){popup(W/2,206,'★ 魔界の先兵あらわる ★','#ff8a80',17);setZenExpr('resolve',2.2);}
+}
+/* 途中でリスタートしたら敗北扱い（連勝リセット・pt-1） */
+function onRestart(){
+ if(state==='play'&&P&&P.hp>0&&(wave>1||turn>1||score>0))rankLose();
+ startGame();
 }
 function cardRect(i,n){const cw=76,ch=112,gap=Math.min(84,(W-24)/Math.max(n,1));
  const total=gap*(n-1)+cw,x0=(W-total)/2;
@@ -1750,7 +1841,7 @@ function draw(){
   E=E||{kind:'slimeking',body:'#66bb6a',belly:'#c8e6c9',dark:'#2e7d32',opts:{crown:true},stun:0};
   drawEnemyChar(322,300,50,0);return;}
  /* intent bubble */
- if(E&&E.hp>0&&!reward){
+ if(E&&E.hp>0&&!reward&&!trim){
   const danger=E.intent.type==='attack'||E.intent.type==='big';
   ctx.fillStyle=danger?'rgba(183,28,28,.88)':'rgba(30,27,80,.88)';
   rr(196,26,208,44,14);ctx.fill();
@@ -1776,11 +1867,12 @@ function draw(){
  txt('ゼン',112,372,14,'#ffe082');
  bar(52,384,120,15,P.hp/P.maxhp,'#66bb6a','#aed581');
  txt(Math.max(0,P.hp)+' / '+P.maxhp,112,392,12,'#fff');
- if(P.str>0)txt('攻撃力 +'+P.str,112,416,13,'#ffcc80');
+ const pst=[];if(P.str>0)pst.push('攻撃力 +'+P.str);if(P.reflect>0)pst.push('反撃 '+P.reflect);
+ if(pst.length)txt(pst.join('　'),112,416,13,'#ffcc80');
  if(P.poison>0)txt('☠ 毒 '+P.poison,112,436,13,'#b9f6ca');
  /* enemy */
  if(E&&E.hp>0){
-  const bobE=Math.sin(tGlobal*2.4+1)*4,er=wave%5===0?60:(E.kind==='slimeking'?58:52);
+  const bobE=Math.sin(tGlobal*2.4+1)*4,er=E.boss?64:(wave%5===0?60:(E.kind==='slimeking'?58:52));
   drawEnemyChar(300-eLunge*30,296+bobE,er,eFlash);
   if(E.charge){drawSparkle(300+rand(-46,46),250+rand(-40,50),rand(7,13),'#ffb74d',tGlobal*5);}
   if(E.block>0){ctx.strokeStyle='rgba(100,200,255,.75)';ctx.lineWidth=3;
@@ -1789,7 +1881,7 @@ function draw(){
   txt(E.name,300,372,14,'#ffcdd2');
   bar(238,384,124,15,E.hp/E.maxhp,'#ef5350','#ff8a65');
   txt(Math.max(0,E.hp)+' / '+E.maxhp,300,392,12,'#fff');
-  const st=[];if(E.poison>0)st.push('☠毒'+E.poison);if(E.str>0)st.push('攻撃+'+E.str);if(E.weak>0)st.push('攻撃-'+E.weak);
+  const st=[];if(E.poison>0)st.push('☠毒'+E.poison);if(E.str>0)st.push('攻撃+'+E.str);if(E.weak>0)st.push('攻撃-'+E.weak);if(E.vuln>0)st.push('脆弱'+E.vuln);if(E.enraged)st.push('怒り');
   if(st.length)txt(st.join('　'),300,416,13,'#ce93d8');
  }
  projectiles.forEach(p=>{drawSparkle(p.x,p.y,15,p.color,tGlobal*7);txt(p.icon,p.x,p.y,15,'#fff');});
@@ -1803,10 +1895,10 @@ function draw(){
  txt('コスト '+energy+'/'+maxEnergy,30+maxEnergy*30+34,472,13,'#8be9fd','left');
  txt('山札 '+deck.length+'　捨札 '+discard.length,W-14,472,12.5,'rgba(255,255,255,.7)','right');
  /* hand */
- if(!reward)hand.forEach((id,i)=>{const r=cardRect(i,hand.length);
+ if(!reward&&!trim)hand.forEach((id,i)=>{const r=cardRect(i,hand.length);
   drawCard(r.x,r.y,r.w,r.h,id,CARDS[id].cost>energy||busy,hover===i?1.07:1);});
  /* end turn */
- if(!reward){
+ if(!reward&&!trim){
   const en=!busy&&state==='play';
   ctx.fillStyle=en?'#ff8f00':'rgba(255,255,255,.16)';
   if(en){ctx.shadowColor='rgba(255,143,0,.7)';ctx.shadowBlur=14;}
@@ -1814,40 +1906,41 @@ function draw(){
   txt('ターン終了 ▶',353,621.5,14.5,en?'#fff':'rgba(255,255,255,.5)');
   txt('ターン '+turn,18,621,13,'rgba(255,255,255,.65)','left');
  }
- /* reward */
- if(reward){
+ /* reward / deck trim */
+ if(reward||trim){
+  const opts=reward||trim;
   ctx.fillStyle='rgba(8,8,36,.72)';ctx.fillRect(0,0,W,H);
-  txtO('勝利！ カードを選ぼう',W/2,172,25,'#ffe082');
-  txt('デッキが強くなるよ',W/2,196,14,'rgba(255,255,255,.85)');
-  reward.forEach((id,i)=>{const x=26+i*128,y=210+Math.sin(tGlobal*2.6+i)*4;
+  txtO(reward?'勝利！ カードを選ぼう':'デッキ調整：1枚外そう',W/2,172,25,'#ffe082');
+  txt(reward?'デッキが強くなるよ':'薄いデッキは強い札を引きやすい（外さなくてもOK）',W/2,196,trim?12.5:14,'rgba(255,255,255,.85)');
+  opts.forEach((id,i)=>{const x=26+i*128,y=210+Math.sin(tGlobal*2.6+i)*4;
    drawCard(x,y,112,164,id,false,hover===100+i?1.05:1);});
   ctx.fillStyle='rgba(255,255,255,.16)';rr(150,428,120,36,18);ctx.fill();
-  txt('受け取らない',210,446.5,14,'#fff');
+  txt(reward?'受け取らない':'外さない',210,446.5,14,'#fff');
  }
  drawBubble();
 }
 function onMove(p){hover=-1;
- if(reward){reward.forEach((id,i)=>{const x=26+i*128;
+ if(reward||trim){(reward||trim).forEach((id,i)=>{const x=26+i*128;
    if(p.x>=x&&p.x<=x+112&&p.y>=200&&p.y<=390)hover=100+i;});return;}
  hand&&hand.forEach((id,i)=>{const r=cardRect(i,hand.length);
   if(p.x>=r.x&&p.x<=r.x+r.w&&p.y>=r.y-14&&p.y<=r.y+r.h)hover=i;});}
 function onDown(p){
  if(state!=='play')return;
- if(reward){
+ if(reward||trim){
   for(let i=0;i<3;i++){const x=26+i*128;
-   if(p.x>=x&&p.x<=x+112&&p.y>=200&&p.y<=390){chooseReward(i);return;}}
-  if(p.x>=150&&p.x<=270&&p.y>=428&&p.y<=464)chooseReward(-1);
+   if(p.x>=x&&p.x<=x+112&&p.y>=200&&p.y<=390){if(reward)chooseReward(i);else chooseTrim(i);return;}}
+  if(p.x>=150&&p.x<=270&&p.y>=428&&p.y<=464){if(reward)chooseReward(-1);else chooseTrim(-1);}
   return;}
  if(p.x>=300&&p.y>=600){endTurn();return;}
  for(let i=hand.length-1;i>=0;i--){const r=cardRect(i,hand.length);
   if(p.x>=r.x&&p.x<=r.x+r.w&&p.y>=r.y-16&&p.y<=r.y+r.h+8){playCard(i);return;}}
 }
 function onKey(e){
- if(reward){if(['Digit1','Digit2','Digit3'].includes(e.code))chooseReward(+e.code.slice(-1)-1);return;}
+ if(reward||trim){if(['Digit1','Digit2','Digit3'].includes(e.code)){const i=+e.code.slice(-1)-1;if(reward)chooseReward(i);else chooseTrim(i);}return;}
  if(['Digit1','Digit2','Digit3','Digit4','Digit5','Digit6','Digit7','Digit8'].includes(e.code))playCard(+e.code.slice(-1)-1);
  else if(e.code==='Space'||e.code==='Enter')endTurn();
 }
-P=null;E=null;deck=[];hand=[];discard=[];energy=3;maxEnergy=3;wave=1;turn=0;busy=false;reward=null;
+P=null;E=null;deck=[];hand=[];discard=[];energy=3;maxEnergy=3;wave=1;turn=0;busy=false;reward=null;trim=null;
 refreshHud();
 /* ---------- start screen: synopsis, faces (inline SVG), story progress ---------- */
 (function(){
@@ -1933,6 +2026,8 @@ refreshHud();
   +'<b style="color:#ffe082">ゼン「空の国は守る。ぽよっと行こう！」</b><br>'
   +'カメじい「ほっほ、ワシが師匠じゃ。読みを教えよう」<br>'
   +'<span style="color:#8be9fd">'+prog+'</span><br>'
+  +'<b style="color:#ffd54f">'+rankLine()+'</b><br>'
+  +'<span style="opacity:.85;font-size:11.5px">勝つたび連勝+1・pt+1（決勝ボス+3）。負けたら連勝0・pt-1。シルバー6pt→ゴールド15pt→マスター30pt。3ウェーブごとにデッキから1枚外せる。</span><br>'
   +'<span style="opacity:.8;font-size:12px">カードをタップして戦うデッキ構築バトル。敵の「次の行動」を見て攻めるか守るか選ぼう。勝つたびカードを1枚追加、HPが尽きたら終了。</span></span>';
  /* ツバサ装備切替UI（開始画面・スタートボタン直上）＋解放チェック */
  if(window.ZenWings){ZenWings.check();

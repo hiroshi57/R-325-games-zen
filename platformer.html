@@ -70,6 +70,11 @@ canvas{display:block;width:100%;height:100%;border-radius:18px;box-shadow:0 18px
 #overlay p{font-size:12.5px;line-height:1.5}
 @media (max-height:700px){#overlay p{font-size:11.5px;line-height:1.42}#keyvisual{width:min(104px,34%)}}
 @media (max-height:600px){#keyvisual{display:none}}
+#starProg{font-size:12px;color:#b3e5fc;font-weight:700;background:rgba(79,195,247,.14);border:1px solid rgba(79,195,247,.45);padding:5px 14px;border-radius:999px}
+#stageSelect{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:440px}
+#stageSelect button{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:7px 11px;cursor:pointer;font-family:inherit}
+#stageSelect button.cleared{border-color:#ffe082;color:#ffe082}
+#stageSelect button:disabled{opacity:.45;cursor:default}
 </style>
 </head>
 <body>
@@ -91,6 +96,8 @@ canvas{display:block;width:100%;height:100%;border-radius:18px;box-shadow:0 18px
 <img id="keyvisual" alt="Zen ほしぞらアドベンチャー キービジュアル">
 <p id="ovText">空の国・森・海・砂漠・雪山・紅葉の谷…<br>いろんな地域からなる世界の、その先の一地域が魔界。<br>ある夜、星々が落ち、魔界から先兵がやって来た。<br>星の子ゼンは丘と谷を巡り、星のかけらを集める旅へ。<br>星を集めたカラスのカラスケの心とは…？<br><b style="color:#ffe082">ゼン「空の国は守る。ぽよっと行こう！」</b><br>相棒ソラ「右の遠くに見えるのが魔界だよ」<br><span style="font-size:12.5px;opacity:.85">◀▶移動　A／Spaceジャンプ　敵は踏む　★を集めてゴールへ</span></p>
 <div id="storyProg">これまでの物語：まだ始まったばかり</div>
+<div id="starProg">★ スター 0/18</div>
+<div id="stageSelect" aria-label="ステージ選択"></div>
 <div id="result"></div><div id="newBest"></div>
 <div id="wingsMount"></div>
 <button class="btn" id="startBtn">スタート</button>
@@ -325,7 +332,7 @@ BGM={base:392,tempo:138,wave:'triangle',
  bass:[0,-1,-1,-1,-5,-1,-1,-1,-3,-1,-1,-1,-7,-1,-1,-1, 0,-1,-1,-1,-5,-1,-1,-1,-3,-1,-7,-1,0,-1,-1,-1]};
 const T=36,GRAV=1850;
 let stage=1,coinsGot=0,hearts=3,stageTime=0,camX=0,shakeT=0;
-let solids=[],coins=[],enemies=[],spikes=[],springs=[],levelW=0,goalX=0,checkX=0,checkOn=false,palette=null,stageName='';
+let solids=[],coins=[],enemies=[],spikes=[],springs=[],stars=[],winds=[],levelW=0,goalX=0,checkX=0,checkOn=false,palette=null,stageName='';
 let P=null,clearing=0;
 const PALETTES=[
  {sky:['#2e4a9e','#6d7fc2','#d98f7e','#ffd9a0'],hill1:'#5b6fb4',hill2:'#33507e',
@@ -340,15 +347,68 @@ const PALETTES=[
   far:'#2c5288',mid:'#1a3560',near:'#14384a',leaf:'#1e5a52',leafDark:'#123f3a',leafHi:'#3f8a7a',
   trunk:'#263238',ground:'#245e58',groundTop:'#57b8a6',dirt:'#33424a',dirtDark:'#1c262c',
   rock:'#7a8a96',cloud:'190,215,255',starA:.95,cel:'moon',snow:.9,name:'ステージ3 まよなかの城壁'},
+ {sky:['#16365e','#3a6ea8','#9fd4e8','#ffe9c4'],hill1:'#4a7ab0',hill2:'#2c5484',
+  far:'#a8c8e4',mid:'#5e8ab8',near:'#3a6a8a',leaf:'#4a8a9a',leafDark:'#2c5a6a',leafHi:'#c8ecf4',
+  trunk:'#4a3a34',ground:'#7fb8d8',groundTop:'#e8f6ff',dirt:'#5a7a96',dirtDark:'#38506a',
+  rock:'#b8d4e4',cloud:'235,248,255',starA:.55,cel:'sun',snow:1,name:'ステージ4 凍った湖'},
+ {sky:['#12082e','#3a1a5e','#6e2f7e','#c46a8a'],hill1:'#341a52',hill2:'#221038',
+  far:'#5e3d78',mid:'#3d2458',near:'#2c1c42',leaf:'#4a3560',leafDark:'#2c1e3e',leafHi:'#8a6ab0',
+  trunk:'#241832',ground:'#4a3560',groundTop:'#9a7ab8',dirt:'#38284a',dirtDark:'#201430',
+  rock:'#6a5a82',cloud:'210,180,240',starA:.9,cel:'moon',snow:.35,name:'ステージ5 紫霧の峰'},
+ {sky:['#2a3a7e','#7a5aa8','#e88a7e','#ffe9a8'],hill1:'#5e4a96',hill2:'#3d3272',
+  far:'#a88ac2',mid:'#6a5296',near:'#3a6a5e',leaf:'#4a9a72',leafDark:'#2c6a4e',leafHi:'#ffe082',
+  trunk:'#5d4037',ground:'#3e8a5e',groundTop:'#a8e47e',dirt:'#6b4630',dirtDark:'#472c1d',
+  rock:'#c2b2d4',cloud:'255,240,220',starA:.7,cel:'sun',snow:.2,name:'隠しステージ 星屑の浮島'},
  ];
 /* ---------- story & characters: ゼン / ソラ / イガグリ / カラスケ（全てオリジナル） ---------- */
-const CHAPTERS=['','第1章「はじまりの丘」','第2章「夕焼けの谷」','第3章「星降る頂」','終章「カラスケの本当の気持ち」'];
+const CHAPTERS=['','第1章「はじまりの丘」','第2章「夕焼けの谷」','第3章「星降る頂」',
+ '第4章「凍った湖」','第5章「紫霧の峰」','終章「カラスケの本当の気持ち」'];
 let storyChapter=0,wingsRefresh=null;
 try{storyChapter=parseInt(localStorage.getItem('mg_story_platformer')||'0',10)||0;}catch(e){}
+/* ---------- スター収集と解放要素 ----------
+   mg_platformer_stars: {ステージ番号:[取得済みスターid,...]}（各面3個・全18個）
+   mg_platformer_cleared: [クリア済みステージ番号,...]
+   合計10個で隠しステージ「星屑の浮島」解放。合計で称号も変わる。 */
+const STAR_TOTAL=18,HIDDEN_NEED=10;
+let starData={},clearedData=[];
+try{const v=JSON.parse(localStorage.getItem('mg_platformer_stars')||'{}');
+ if(v&&typeof v==='object')starData=v;}catch(e){}
+try{const v=JSON.parse(localStorage.getItem('mg_platformer_cleared')||'[]');
+ if(Array.isArray(v))clearedData=v.filter(n=>n>=1&&n<=6);}catch(e){}
+function starCountStage(s){return Array.isArray(starData[s])?starData[s].length:0;}
+function totalStars(){let n=0;for(let s=1;s<=6;s++)n+=starCountStage(s);return n;}
+function hiddenUnlocked(){return totalStars()>=HIDDEN_NEED;}
+function starTitle(n){return n>=18?'伝説の星の子':n>=15?'星空の守り手':n>=10?'星屑の旅人'
+ :n>=6?'星あつめ名人':n>=3?'星ひろい':'星あつめ見習い';}
+function saveStars(){try{localStorage.setItem('mg_platformer_stars',JSON.stringify(starData));}catch(e){}}
+function saveCleared(){try{localStorage.setItem('mg_platformer_cleared',JSON.stringify(clearedData));}catch(e){}}
+function markCleared(s){if(!clearedData.includes(s)){clearedData.push(s);saveCleared();}refreshStarUI();}
+/* 旧版で終章（4）まで見た人は、終章を新しい番号（6）へ移行して完結状態を保つ */
+try{if(!localStorage.getItem('mg_platformer_story_v2')){
+ if(storyChapter>=4){storyChapter=6;
+  localStorage.setItem('mg_story_platformer','6');
+  [1,2,3].forEach(s=>{if(!clearedData.includes(s))clearedData.push(s);});saveCleared();}
+ localStorage.setItem('mg_platformer_story_v2','1');}}catch(e){}
+const stageBtns=[];
+(function(){const wrap=$('stageSelect');if(!wrap)return;
+ for(let s=1;s<=6;s++){const b=document.createElement('button');b.type='button';
+  b.addEventListener('click',e=>{e.stopPropagation();
+   if(s===6&&!hiddenUnlocked())return;audio();sClick();startGame(s);});
+  wrap.appendChild(b);stageBtns.push(b);}})();
+function refreshStarUI(){const n=totalStars(),el=$('starProg');
+ if(el)el.textContent='★ スター '+n+'/'+STAR_TOTAL+'　称号：'+starTitle(n)
+  +(hiddenUnlocked()?'　隠しステージ解放中！':'　隠しまであと'+(HIDDEN_NEED-n)+'個');
+ stageBtns.forEach((b,i)=>{const s=i+1,locked=s===6&&!hiddenUnlocked();
+  b.disabled=locked;
+  b.className=clearedData.includes(s)?'cleared':'';
+  b.textContent=locked?'🔒隠し ★'+n+'/'+HIDDEN_NEED
+   :(s===6?'隠し':'S'+s)+(clearedData.includes(s)?' ✓':'')+' ★'+starCountStage(s)+'/3';
+  b.title=PALETTES[s-1].name;});}
 function refreshStartStory(){const el=$('storyProg');if(!el)return;
  el.textContent=storyChapter<=0?'これまでの物語：まだ始まったばかり'
-  :storyChapter>=4?'これまでの物語：終章まで（完結！）'
+  :storyChapter>=6?'これまでの物語：終章まで（完結！）'
   :'これまでの物語：第'+storyChapter+'章まで';
+ refreshStarUI();
  if(window.ZenWings){ZenWings.check();if(wingsRefresh)wingsRefresh();}}
 function unlockChapter(n){if(n>storyChapter){storyChapter=n;
  try{localStorage.setItem('mg_story_platformer',String(n));}catch(e){}}refreshStartStory();}
@@ -362,16 +422,26 @@ function updateBubbles(dt){
 const STAGE_INTRO=[null,
  {zen:'星のかけらを集めるぞ！\nぽよっと行こう！',sora:'右の遠くが魔界だよ。\n先兵イガグリに気をつけて！'},
  {zen:'夕焼けの谷…魔城が\n少し大きく見える',sora:'魔界は世界の先の一地域。\n先兵が増えてるよ、ゼン！'},
- {zen:'頂上でカラスケに聞く。\n空の国は、守る！',sora:'魔界の影が濃いよ…\nあと少し、がんばろう！'}];
+ {zen:'頂上でカラスケに聞く。\n空の国は、守る！',sora:'魔界の影が濃いよ…\nあと少し、がんばろう！'},
+ {zen:'カラスケは湖の向こうへ…\n氷、滑るぞ！',sora:'凍った湖だよ。止まりにくいから\n早めにブレーキしてね！'},
+ {zen:'紫霧の峰…魔界の気配が濃い。\nでも、カラスケを連れて帰る！',sora:'風が強いよ！ 風向きを見て\nジャンプを合わせて！'},
+ {zen:'星屑の浮島だ！\n星がたくさん眠ってる',sora:'ごほうびの島だよ、ゼン！\n落っこちないでね'}];
 const STAGE_CLEAR_LINE=[null,
  {zen:'丘を越えた！\n星が少し戻った気がする',sora:'次は夕焼けの谷だよ！'},
  {zen:'谷を抜けた！\nカラスケ、待ってて',sora:'頂上はもうすぐそこ！'},
- {zen:'星が空に帰っていく…！',sora:'紫霧が晴れていくよ、ゼン！'}];
+ {zen:'頂上を越えた！\nカラスケ、湖の方へ逃げた！',sora:'凍った湖を追いかけよう！'},
+ {zen:'湖を渡りきった！',sora:'次は紫霧の峰、風に注意だよ！'},
+ {zen:'星が空に帰っていく…！',sora:'紫霧が晴れていくよ、ゼン！'},
+ {zen:'星屑いっぱい！',sora:'すごいごほうびだったね！'}];
 const KARASUKE_LINE=[null,
  'この星はわたしのもの…\nあっ、見つかった！',
  '魔界の闇が怖くて…\n星があれば寂しくないんだ',
- 'もう少しで星がそろうのに…\nついてこないで！'];
-function stageIntro(s){unlockChapter(s);zenResolveT=2.6;popup(W/2,148,CHAPTERS[s],'#ffe082',23);
+ 'もう少しで星がそろうのに…\nついてこないで！',
+ '氷の上は滑って追いつけないはず…\nなんで来るの！？',
+ '紫霧の向こうは魔界だよ…\nぼくは、ここで星と暮らすんだ',
+ 'わたしの秘密の島まで…\n星、きれいでしょう？'];
+function stageIntro(s){if(s<=5)unlockChapter(s);zenResolveT=2.6;
+ popup(W/2,148,s>=6?'番外章「星屑の浮島」':CHAPTERS[s],'#ffe082',23);
  const L=STAGE_INTRO[s];if(L){say('zen',L.zen,2.6);say('sora',L.sora,2.4);}}
 /* ---------- 描画ヘルパー（光源は左上統一） ---------- */
 function ell(x,y,rx,ry,rot){ctx.beginPath();ctx.ellipse(x,y,rx,ry,rot||0,0,TAU);}
@@ -1025,13 +1095,20 @@ function coinLine(x,y,n,dx,dy){for(let i=0;i<n;i++)coins.push({x:(x+i*(dx||1))*T
 function coinArc(x,y,n){for(let i=0;i<n;i++){const t=i/(n-1);
  coins.push({x:(x+i)*T+T/2,y:(y-Math.sin(t*Math.PI)*2.2)*T+T/2,got:false,ph:i*.4});}}
 function buildStage(s){
- solids=[];coins=[];enemies=[];spikes=[];springs=[];checkOn=false;stageTime=0;clearing=0;
+ solids=[];coins=[];enemies=[];spikes=[];springs=[];stars=[];winds=[];checkOn=false;stageTime=0;clearing=0;
  palette=PALETTES[s-1];stageName=palette.name;
  const G=(x,w,top)=>solids.push({x:x*T,y:top*T,w:w*T,h:(18-top)*T,ground:true});
  const PL=(x,y,w)=>solids.push({x:x*T,y:y*T,w:w*T,h:16,ground:false});
  const E=(x,y,type)=>enemies.push({x:x*T,y:y*T,w:32,h:30,vx:type==='fly'?0:-45,vy:0,type,baseY:y*T,ph:rand(0,TAU),dead:0,flash:0,dir:-1});
  const SP=(x,y,w)=>{for(let i=0;i<w;i++)spikes.push({x:(x+i)*T,y:(y-1)*T});};
  const SR=(x,y)=>springs.push({x:x*T+4,y:y*T+18,w:28,h:18,anim:0});
+ /* ギミック: ICE=滑る床 / MV=動く床（dx,dyタイル分を往復）/ WIND=横風区間 / ST=大きなスター */
+ const ICE=(x,w,top)=>solids.push({x:x*T,y:top*T,w:w*T,h:(18-top)*T,ground:true,ice:true});
+ const MV=(x,y,w,dx,dy,period)=>solids.push({x:x*T,y:y*T,w:w*T,h:16,ground:false,mover:true,
+  baseX:x*T,baseY:y*T,dx:dx*T,dy:dy*T,period:period||3.2,ph:0,ddx:0,ddy:0});
+ const WIND=(x,y,w,h,force)=>winds.push({x:x*T,y:y*T,w:w*T,h:h*T,force});
+ const ST=(x,y,id)=>{const saved=Array.isArray(starData[s])&&starData[s].includes(id);
+  stars.push({x:x*T+T/2,y:y*T+T/2,id,got:saved,ph:id*1.3});};
  if(s===1){
   levelW=96*T;goalX=90*T;checkX=52*T;
   G(0,16,14);G(19,14,14);G(36,12,13);G(51,15,14);G(69,10,13);G(82,14,14);
@@ -1040,6 +1117,7 @@ function buildStage(s){
   coinArc(48,12,5);coinLine(58,8,4);coinLine(70,11,4);coinArc(79,12,5);coinLine(86,12,3);
   E(11,13,'walk');E(27,13,'walk');E(43,12,'walk');E(55,13,'fly');E(61,13,'walk');E(74,12,'walk');E(86,13,'fly');
   SP(38,13,2);SR(65,13);coinLine(66,6,3);
+  ST(31,6,0);ST(65,6,1);ST(80,9,2);
  }else if(s===2){
   levelW=110*T;goalX=104*T;checkX=54*T;
   G(0,13,14);G(17,11,13);G(32,10,14);G(46,12,13);G(62,10,14);G(76,12,13);G(92,18,14);
@@ -1051,7 +1129,8 @@ function buildStage(s){
   E(9,13,'walk');E(21,12,'walk');E(26,12,'fly');E(36,13,'walk');E(50,12,'walk');E(56,12,'fly');
   E(66,13,'walk');E(80,12,'walk');E(85,12,'fly');E(99,13,'walk');
   SP(34,14,3);SP(64,14,3);SP(94,14,2);SR(41,13);SR(71,13);
- }else{
+  ST(29,6,0);ST(71,6,1);ST(98,8,2);
+ }else if(s===3){
   levelW=122*T;goalX=116*T;checkX=60*T;
   G(0,12,14);G(16,10,13);G(30,9,14);G(43,11,13);G(58,10,14);G(72,11,13);G(87,10,14);G(101,21,13);
   PL(12,11,4);PL(21,10,3);PL(26,8,3);PL(34,11,4);PL(39,9,3);PL(49,10,4);PL(54,11,3);
@@ -1062,21 +1141,61 @@ function buildStage(s){
   E(8,13,'walk');E(19,12,'fly');E(24,12,'walk');E(34,13,'walk');E(47,12,'walk');E(52,12,'fly');
   E(62,13,'walk');E(76,12,'walk');E(81,12,'fly');E(91,13,'walk');E(104,12,'walk');E(110,12,'fly');
   SP(32,14,3);SP(60,14,3);SP(89,14,3);SP(103,13,2);SR(38,13);SR(67,13);SR(96,13);
+  ST(27,6,0);ST(67,6,1);ST(107,8,2);
+ }else if(s===4){ /* 凍った湖: 氷（滑る）＋動く床 */
+  levelW=118*T;goalX=112*T;checkX=58*T;
+  G(0,12,14);ICE(15,13,14);G(31,10,13);ICE(44,14,14);G(61,10,13);ICE(74,11,14);G(90,10,13);ICE(103,15,14);
+  PL(12,11,3);PL(24,10,4);PL(35,10,3);PL(41,11,3);PL(64,10,4);PL(77,10,3);PL(93,10,4);PL(100,11,3);
+  MV(58,12,3,0,-2,3.4);MV(85,12,3,2,0,3);
+  coinLine(4,12,4);coinArc(12,12,5);coinLine(24,8,4);coinArc(28,12,5);coinLine(35,8,3);
+  coinArc(41,12,5);coinLine(47,12,4);coinArc(58,10,5);coinLine(64,8,4);coinArc(71,12,5);
+  coinLine(77,8,3);coinArc(85,10,5);coinLine(93,8,4);coinArc(100,12,5);coinLine(107,12,3);
+  E(8,13,'walk');E(20,13,'walk');E(26,12,'fly');E(36,12,'walk');E(50,13,'walk');E(55,12,'fly');
+  E(66,12,'walk');E(80,13,'walk');E(95,12,'walk');E(100,11,'fly');E(108,13,'walk');
+  SP(33,13,2);SP(63,13,2);SP(92,13,2);SR(52,13);SR(82,13);
+  ST(25,8,0);ST(52,7,1);ST(86,9,2);
+ }else if(s===5){ /* 紫霧の峰: 風（追い風・向かい風）＋動く床 */
+  levelW=124*T;goalX=118*T;checkX=62*T;
+  G(0,12,14);G(16,11,13);G(31,10,14);G(45,11,13);G(60,10,14);G(78,11,13);G(93,10,14);G(107,17,13);
+  PL(12,11,4);PL(21,10,3);PL(35,9,3);PL(41,11,3);PL(50,10,4);PL(64,10,3);PL(83,10,4);PL(89,11,3);PL(98,10,3);PL(110,10,4);
+  MV(27,11,3,0,-2,3);MV(71,12,3,3,0,3.6);
+  WIND(45,8,11,6,-430);WIND(68,8,12,7,520);WIND(93,8,10,6,460);WIND(107,8,10,6,-340);
+  coinLine(4,12,4);coinArc(12,12,6);coinLine(21,8,3);coinArc(27,10,5);coinLine(35,7,3);
+  coinArc(41,12,5);coinLine(50,8,4);coinArc(56,12,5);coinLine(64,8,3);coinArc(71,10,6);
+  coinLine(83,8,4);coinArc(89,12,5);coinLine(98,8,3);coinArc(103,12,5);coinLine(110,8,4);coinLine(114,11,3);
+  E(8,13,'walk');E(20,12,'fly');E(24,12,'walk');E(36,13,'walk');E(49,12,'walk');E(53,11,'fly');
+  E(65,13,'walk');E(82,12,'walk');E(86,11,'fly');E(97,13,'walk');E(112,12,'walk');E(116,11,'fly');
+  SP(33,14,3);SP(62,14,3);SP(95,14,2);SP(109,13,2);SR(39,13);SR(67,13);SR(101,13);
+  ST(36,7,0);ST(74,8,1);ST(111,8,2);
+ }else{ /* 隠し: 星屑の浮島（動く床・風・氷の総まとめ） */
+  levelW=100*T;goalX=94*T;checkX=50*T;
+  G(0,11,14);G(15,9,13);ICE(28,10,14);G(42,9,13);G(59,9,14);G(72,9,13);G(85,15,14);
+  PL(11,11,4);PL(18,9,3);PL(24,11,3);PL(33,10,4);PL(46,10,3);PL(62,10,4);PL(76,10,3);PL(88,10,4);
+  MV(24,12,3,0,-2,3);MV(52,12,3,3.5,0,3.8);MV(68,12,3,0,-2.5,3.2);
+  WIND(50,8,11,7,500);
+  coinLine(3,12,4);coinArc(11,12,5);coinLine(18,7,3);coinArc(24,10,5);coinLine(33,8,4);
+  coinArc(38,12,5);coinLine(46,8,3);coinArc(52,10,6);coinLine(62,8,4);coinArc(68,10,5);
+  coinLine(76,8,3);coinArc(81,12,5);coinLine(88,8,4);
+  E(7,13,'walk');E(19,12,'fly');E(33,13,'walk');E(46,12,'walk');E(49,11,'fly');
+  E(64,13,'walk');E(77,12,'walk');E(90,13,'walk');
+  SP(30,14,2);SP(61,14,2);SR(36,13);SR(79,12);
+  ST(19,7,0);ST(55,8,1);ST(89,8,2);
  }
- P={x:2*T,y:11*T,w:28,h:36,vx:0,vy:0,face:1,ground:false,coyote:0,jbuf:0,invuln:0,squash:0,runPh:0,dead:0,joyT:0,hurtT:0};
+ P={x:2*T,y:11*T,w:28,h:36,vx:0,vy:0,face:1,ground:false,coyote:0,jbuf:0,invuln:0,squash:0,runPh:0,dead:0,joyT:0,hurtT:0,onIce:false,onMover:null};
  sora={x:P.x-34,y:P.y-26,vx:0,vy:0,face:1};karasukeMet=false;goalWarned=false;zenResolveT=0;
  camX=0;
 }
-function refreshHud(){setHud(score,coinsGot,stage+' / 3');}
-function startGame(){
- score=0;coinsGot=0;hearts=4;stage=1;timers=[];particles=[];popups=[];
+function refreshHud(){setHud(score,coinsGot,stage>=6?'隠し':stage+' / 5');}
+function startGame(s0){
+ score=0;coinsGot=0;hearts=4;stage=s0||1;timers=[];particles=[];popups=[];
  bubbleQueue=[];bubbleNow=null;
- buildStage(1);state='play';hideOverlay();refreshHud();
+ buildStage(stage);state='play';hideOverlay();refreshHud();
  popup(W/2,182,stageName,'#fff',17);
- stageIntro(1);
+ stageIntro(stage);
 }
+function onRestart(){startGame(stage);}
 function respawn(){
- P.x=(checkOn?checkX:2*T);P.y=10*T;P.vx=0;P.vy=0;P.invuln=1.6;P.dead=0;
+ P.x=(checkOn?checkX:2*T);P.y=10*T;P.vx=0;P.vy=0;P.invuln=1.6;P.dead=0;P.onIce=false;P.onMover=null;
  sora.x=P.x-34;sora.y=P.y-26;sora.vx=0;sora.vy=0;
  camX=clamp(P.x-W/2,0,Math.max(0,levelW-W));
 }
@@ -1108,17 +1227,24 @@ function stageClear(){
  clearing=1;P.joyT=2.2;const bonus=500+hearts*200+Math.max(0,600-Math.floor(stageTime)*5);
  addScore(bonus,W/2,230);sWin();
  for(let i=0;i<5;i++)burst(60+i*75,200+rand(-40,60),choice(['#ffe082','#8be9fd','#ffab91','#a5d6a7']),26,4.6);
- popup(W/2,170,stage<3?'ステージクリア！':'全ステージクリア！','#ffe082',30);
+ markCleared(stage);
+ popup(W/2,170,stage<5?'ステージクリア！':stage===5?'全ステージクリア！':'隠しステージクリア！','#ffe082',30);
  popup(W/2,202,'ボーナス +'+bonus,'#fff',18);
  const CL=STAGE_CLEAR_LINE[stage];
  if(CL){say('zen',CL.zen,1.8);say('sora',CL.sora,1.8);}
- if(stage>=3)unlockChapter(4);
+ if(stage===5)unlockChapter(6);
  schedule(1.7,()=>{
-  if(stage>=3){endGame('🏆 クリア！','コイン '+coinsGot+'枚集めて星空を制覇！',true);
-   ovText.innerHTML='<b>'+CHAPTERS[4]+'</b><br>'
+  if(stage===5){endGame('🏆 クリア！','コイン '+coinsGot+'枚　スター '+totalStars()+'/'+STAR_TOTAL+'　称号：'+starTitle(totalStars()),true);
+   ovText.innerHTML='<b>'+CHAPTERS[6]+'</b><br>'
     +'カラスケ「ひとりぼっちが寂しくて、<br>星を集めちゃったんだ…」<br>'
     +'<b style="color:#ffe082">ゼン「じゃあ、これからは一緒に星を見よう！」</b><br>'
     +'星々は空へ帰り、紫霧は晴れ、先兵は魔界へ退いた。<br>カラスケは新しい友だちになった。<br>― おしまい ―　ぽよっと、また会おう！';
+   refreshStartStory();}
+  else if(stage>=6){endGame('★ 隠しクリア！','スター '+totalStars()+'/'+STAR_TOTAL+'　称号：'+starTitle(totalStars()),true);
+   ovText.innerHTML='<b>番外章「星屑の浮島」</b><br>'
+    +'カラスケ「星って、集めるより<br>一緒に見る方がきれいだね」<br>'
+    +'<b style="color:#ffe082">ゼン「ぽよっと、また星を見に行こう！」</b><br>'
+    +'星屑の浮島に、友だちの笑い声が響いた。';
    refreshStartStory();}
   else{stage++;hearts=Math.min(5,hearts+1);buildStage(stage);refreshHud();
    popup(W/2,182,stageName,'#fff',17);popup(W/2,212,'♥ 回復！','#ffab91',17);
@@ -1130,15 +1256,28 @@ function update(dt){
  if(!P||P.dead)return;
  stageTime+=dt;
  updateBubbles(dt);
+ /* 動く床を進め、乗っているプレイヤーを一緒に運ぶ */
+ solids.forEach(s2=>{if(!s2.mover)return;s2.ph+=dt*TAU/s2.period;
+  const k=(Math.sin(s2.ph-Math.PI/2)+1)/2,nx=s2.baseX+s2.dx*k,ny=s2.baseY+s2.dy*k;
+  s2.ddx=nx-s2.x;s2.ddy=ny-s2.y;s2.x=nx;s2.y=ny;});
+ if(P.ground&&P.onMover){P.x+=P.onMover.ddx;P.y+=P.onMover.ddy;}
  if(P.joyT>0)P.joyT-=dt;
  if(P.hurtT>0)P.hurtT-=dt;
  if(zenResolveT>0)zenResolveT-=dt;
  const left=keys.ArrowLeft||keys.KeyA,right=keys.ArrowRight||keys.KeyD;
  const jumpHeld=keys.Space||keys.KeyZ||keys.KeyX||keys.ArrowUp;
+ const acc=(P.ground&&P.onIce)?950:2600; /* 氷の上は加速も止まるのも鈍い */
+ /* 風区間: 横に押される。最高速度自体が風で変わる（追い風で速く、向かい風で遅く） */
+ let windForce=0;
+ winds.forEach(w=>{if(P.x+14>w.x&&P.x+14<w.x+w.w&&P.y+18>w.y&&P.y+18<w.y+w.h)windForce+=w.force;});
+ const windCap=clamp(windForce*.35,-170,170),capR=272+windCap,capL=-272+windCap;
  if(clearing>0){P.vx=lerp(P.vx,120,dt*3);}
- else if(left&&!right){P.vx=Math.max(P.vx-2600*dt,-272);P.face=-1;}
- else if(right&&!left){P.vx=Math.min(P.vx+2600*dt,272);P.face=1;}
- else P.vx*=Math.pow(P.ground?.0001:.08,dt);
+ else if(left&&!right){P.vx=P.vx>capL?Math.max(P.vx-acc*dt,capL):Math.min(capL,P.vx+900*dt);P.face=-1;}
+ else if(right&&!left){P.vx=P.vx<capR?Math.min(P.vx+acc*dt,capR):Math.max(capR,P.vx-900*dt);P.face=1;}
+ else P.vx*=Math.pow(P.ground?(P.onIce?.16:windForce?.02:.0001):.08,dt);
+ if(windForce&&clearing===0){P.vx=clamp(P.vx+windForce*dt,-440,440);
+  if(Math.random()<dt*20)particles.push({x:P.x+14-camX+rand(-110,110),y:P.y+rand(-30,40),
+   vx:windForce*.85,vy:rand(-14,14),life:1,max:.55,color:'rgba(220,240,255,.75)',r:rand(1.6,2.8),grav:0,star:false});}
  if(P.ground)P.coyote=.11;else P.coyote-=dt;
  if(P.jbuf>0)P.jbuf-=dt;
  if(P.jbuf>0&&P.coyote>0&&clearing===0){
@@ -1152,9 +1291,10 @@ function update(dt){
  P.x=clamp(P.x,0,levelW-P.w);
  /* Y move + collide */
  const prevBottom=P.y+P.h;
- P.y+=P.vy*dt;const wasGround=P.ground;P.ground=false;
+ P.y+=P.vy*dt;const wasGround=P.ground;P.ground=false;P.onIce=false;P.onMover=null;
  solids.forEach(s=>{if(rectHit(P,s)){
-  if(P.vy>=0&&prevBottom<=s.y+14){P.y=s.y-P.h;if(!wasGround&&P.vy>420)P.squash=-.28;P.vy=0;P.ground=true;}
+  if(P.vy>=0&&prevBottom<=s.y+14){P.y=s.y-P.h;if(!wasGround&&P.vy>420)P.squash=-.28;P.vy=0;P.ground=true;
+   P.onIce=!!s.ice;P.onMover=s.mover?s:null;}
   else if(P.vy<0&&s.ground){P.y=s.y+s.h;P.vy=30;}
  }});
  P.squash=lerp(P.squash,0,dt*11);
@@ -1176,6 +1316,18 @@ function update(dt){
   if(d<34){c.got=true;coinsGot++;P.joyT=Math.max(P.joyT,.55);addScore(100,c.x-camX,c.y-16);sCoin();
    burst(c.x-camX,c.y,'#ffd54f',10,2.8,.55,60);refreshHud();
    if(coinsGot%25===0){hearts=Math.min(5,hearts+1);popup(W/2,150,'コイン25枚！ ♥+1','#ffab91',20);sPow();}}});
+ /* 大きなスター: 取得したら即保存（各面3個・合計で隠し解放） */
+ stars.forEach(st=>{if(st.got)return;
+  const d=Math.hypot((P.x+14)-st.x,(P.y+18)-st.y);
+  if(d<38){st.got=true;
+   if(!Array.isArray(starData[stage]))starData[stage]=[];
+   if(!starData[stage].includes(st.id))starData[stage].push(st.id);
+   saveStars();addScore(500,st.x-camX,st.y-24);sPow();
+   burst(st.x-camX,st.y,'#ffe082',26,4.4,.8,60);
+   popup(W/2,140,'★ スターゲット！ '+totalStars()+'/'+STAR_TOTAL,'#ffe082',21);
+   if(totalStars()===HIDDEN_NEED){popup(W/2,172,'隠しステージ「星屑の浮島」解放！','#8be9fd',19);
+    say('sora','スターが'+HIDDEN_NEED+'個！ 開始画面から\n隠しステージに行けるよ！',2.6);}
+   refreshStarUI();refreshHud();}});
  /* checkpoint + goal */
  if(!goalWarned&&clearing===0&&P.x>goalX*.82){goalWarned=true;zenResolveT=2.4;
   say('sora','ゴールは近いよ！\n遠くの魔城、少し大きく見えるね',2.4);}
@@ -1477,8 +1629,8 @@ function drawBirdFlocks(pal){
 /* ---------- 遠くの魔界（一地域）: 世界の多様な地域の先、遠景右の一角に小さく ----------
    空の国・森・海・砂漠・雪山・紅葉の谷などからなる世界の中で、魔界はその先の一地域。
    進行（ステージ＋ゴール接近）で少しだけ大きく・濃く見える程度に抑える。 */
-function demonK(){const raw=clamp(((stage-1)+clamp(P?P.x/Math.max(1,goalX):0,0,1))/3,0,1);
- return raw;} /* 0=ステージ1開始 … 1=ステージ3ゴール接近 */
+function demonK(){const raw=clamp(((stage-1)+clamp(P?P.x/Math.max(1,goalX):0,0,1))/5,0,1);
+ return raw;} /* 0=ステージ1開始 … 1=ステージ5ゴール接近（隠しは1） */
 function demonDeadTree(x,y,h,alpha,seed){
  ctx.save();ctx.globalAlpha=alpha;ctx.strokeStyle='#160d26';ctx.lineCap='round';
  const branch=(bx,by,ang,len,w,dep)=>{
@@ -1678,9 +1830,29 @@ function draw(){
    if(Math.abs(s.x+ (tx-x)-goalX)<70||Math.abs(s.x+(tx-x)-checkX)<60)continue;
    if(hash(seed+5)>.42)drawTree(tx,s.y+3,.72+hash(seed+9)*.4,pal,seed);
    else drawBush(tx,s.y+2,.9+hash(seed+9)*.5,pal,seed);}});
+ /* 風区間: 薄い帯＋流れる筋＋向き表示 */
+ winds.forEach(w=>{const x=w.x-camX;if(x+w.w<-10||x>W+10)return;
+  ctx.fillStyle=w.force>0?'rgba(140,220,255,.10)':'rgba(200,160,255,.12)';
+  rr(x,w.y,w.w,w.h,14);ctx.fill();
+  ctx.strokeStyle='rgba(230,245,255,.55)';ctx.lineWidth=2.2;ctx.lineCap='round';
+  for(let i=0;i<8;i++){const span=w.w+70,sp=w.force>0?210:-210;
+   const sx=x+(((tGlobal*sp+i*83)%span)+span)%span-35;
+   const sy=w.y+18+hash(i*7.1+w.x)*Math.max(20,w.h-36);
+   ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(sx+(w.force>0?30:-30),sy);ctx.stroke();}
+  txt(w.force>0?'風 →→':'←← 風',x+w.w/2,w.y+16,13,'rgba(255,255,255,.85)');});
  /* solids：土・石・草の質感 */
  solids.forEach(s=>{const x=s.x-camX;if(x+s.w<-10||x>W+10)return;
-  if(s.ground){
+  if(s.mover){ /* 動く床: 木の台＋金の縁＋進行方向の印 */
+   dropShadow(x+s.w/2,s.y+30,s.w*.44,6,.22);
+   ctx.fillStyle=linG(x,s.y,x,s.y+18,[[0,'#c98a4b'],[.55,'#9a6a38'],[1,'#6d4520']]);
+   rr(x,s.y,s.w,16,6);ctx.fill();
+   ctx.strokeStyle='rgba(62,39,20,.7)';ctx.lineWidth=1.6;rr(x,s.y,s.w,16,6);ctx.stroke();
+   ctx.strokeStyle='rgba(255,213,79,.9)';ctx.lineWidth=2.4;
+   ctx.beginPath();ctx.moveTo(x+3,s.y+2);ctx.lineTo(x+s.w-3,s.y+2);ctx.stroke();
+   ctx.strokeStyle='rgba(62,39,20,.45)';ctx.lineWidth=1.4;
+   for(let px=18;px<s.w;px+=18){ctx.beginPath();ctx.moveTo(x+px,s.y+3);ctx.lineTo(x+px,s.y+14);ctx.stroke();}
+   txt(s.dx!==0?'⇔':'⇕',x+s.w/2,s.y+9,12,'#fff3b0');
+  }else if(s.ground){
    ctx.fillStyle=linG(x,s.y,x,s.y+s.h,[[0,pal.dirt],[.35,pal.dirt],[1,pal.dirtDark]]);
    ctx.fillRect(x,s.y,s.w,s.h);
    /* 地層 */
@@ -1727,6 +1899,15 @@ function draw(){
    /* 側面の影 */
    ctx.fillStyle='rgba(0,0,0,.26)';ctx.fillRect(x+s.w-7,s.y,7,s.h);
    ctx.fillStyle='rgba(255,240,210,.13)';ctx.fillRect(x,s.y,5,s.h);
+   if(s.ice){ /* 氷の上面: 青白い光沢＋ひび＋きらめき */
+    ctx.fillStyle='rgba(185,232,255,.62)';rr(x-2,s.y-4.5,s.w+4,14,6);ctx.fill();
+    ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=2.2;
+    ctx.beginPath();ctx.moveTo(x,s.y-3.6);ctx.lineTo(x+s.w,s.y-3.6);ctx.stroke();
+    ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=1.5;
+    for(let px=14;px<s.w;px+=46){const seed=s.x+px*1.3;
+     ctx.beginPath();ctx.moveTo(x+px,s.y+7);
+     ctx.lineTo(x+px+12+hash(seed)*14,s.y+2);ctx.lineTo(x+px+22+hash(seed+1)*12,s.y+8);ctx.stroke();
+     if(hash(seed+2)>.5)drawSparkle(x+px+8,s.y-1,4.5,'rgba(255,255,255,.9)',tGlobal*2+px);}}
   }else{
    /* 苔むした石の足場＋草＋垂れる蔦 */
    dropShadow(x+s.w/2,s.y+30,s.w*.44,6,.22);
@@ -1826,6 +2007,14 @@ function draw(){
   txt('★',0,1,13,'#b26a00');
   ctx.fillStyle='rgba(255,255,255,.8)';circle(-4.6,-5.4,2);ctx.fill();
   ctx.restore();});
+ /* 大きなスター（取得済みは薄く表示） */
+ stars.forEach(st=>{const x=st.x-camX;if(x<-40||x>W+40)return;
+  const y=st.y+Math.sin(tGlobal*2.6+st.ph)*4;
+  ctx.save();if(st.got)ctx.globalAlpha=.3;
+  if(!st.got){ctx.shadowColor='#ffd54f';ctx.shadowBlur=18;}
+  drawStar5(x,y,17,Math.sin(tGlobal*2+st.ph)*.25,st.got?'#90a4ae':undefined);
+  ctx.restore();
+  if(!st.got)drawSparkle(x+15,y-15,6,'#fff3b0',tGlobal*3+st.ph);});
  /* enemies */
  enemies.forEach(e=>{if(e.dead>0&&e.dead<.44)return;
   const x=e.x+16-camX;if(x<-70||x>W+70)return;
@@ -1863,6 +2052,7 @@ function draw(){
  ctx.fillStyle='rgba(10,8,40,.5)';rr(W-132,12,120,40,13);ctx.fill();
  txt('★ '+coinsGot,W-72,33,19,'#ffe082');
  txt(stageName,W/2,70,13.5,'rgba(255,255,255,.85)');
+ txt('スター '+'★'.repeat(starCountStage(stage))+'☆'.repeat(3-starCountStage(stage)),W/2,90,13,'#ffe082');
  /* progress */
  ctx.fillStyle='rgba(10,8,40,.45)';rr(70,H-26,W-140,12,6);ctx.fill();
  ctx.fillStyle='#ffd54f';rr(72,H-24,(W-144)*clamp(P.x/goalX,0,1),8,4);ctx.fill();

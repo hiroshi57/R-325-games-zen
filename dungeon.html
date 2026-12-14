@@ -40,6 +40,8 @@ canvas{display:block;width:100%;height:100%;border-radius:18px;box-shadow:0 18px
 #storyIntro svg{width:min(196px,54vw);height:auto}
 #keyVisual{display:none;width:min(118px,36vw);aspect-ratio:16/10;object-fit:cover;object-position:50% 28%;border-radius:12px;border:2px solid rgba(255,209,102,.75);box-shadow:0 10px 26px rgba(0,0,0,.55),0 0 22px rgba(255,170,60,.28)}
 #storyProgress{font-size:12.5px;font-weight:800;color:#ffe082;background:rgba(255,213,79,.14);border:1px solid rgba(255,213,79,.4);padding:4px 14px;border-radius:999px}
+#gearInfo{font-size:11.5px;font-weight:700;line-height:1.5;color:#d9f6ff;background:rgba(79,195,247,.13);border:1px solid rgba(129,212,250,.45);padding:5px 14px;border-radius:14px;white-space:pre-line;max-width:min(94vw,430px)}
+@media (max-height:700px){#gearInfo{font-size:10.5px;padding:4px 10px;line-height:1.4}}
 
 /* 開始画面レイアウト修正: 盤面内ではなく画面全体に表示し、
    ロゴ上端とスタートボタンがスクロールなしで収まるようにする */
@@ -154,7 +156,8 @@ canvas{display:block;width:100%;height:100%;border-radius:18px;box-shadow:0 18px
 </svg>
 <div id="storyProgress">これまでの物語: まだ始まっていない</div>
 </div>
-<p id="ovText">空の国や森や海、雪山や紅葉の谷——いろんな地域からなる世界。<br>そのはるか先の魔界地域から来た先兵が、村の井戸の底の地下図書館にも入り込んだ。<br>ゼンは失われた「帰り星の地図」を探して地下へ潜る。<br>深層では、地図を守る番人が何百年も待ち続けていた。<br><b>ゼン「空の国は守る。ぽよっと行こう！」</b><br>相棒ピコ（ランタンの精）が暗闇を照らし、道案内するよ。<br><span style="opacity:.85">移動／スワイプで進み、敵にぶつかって攻撃。階段で深層へ、薬はQキー</span></p>
+<div id="gearInfo">持ち帰り装備：読み込み中…</div>
+<p id="ovText">空の国や森や海、雪山や紅葉の谷——いろんな地域からなる世界。<br>そのはるか先の魔界地域から来た先兵が、村の井戸の底の地下図書館にも入り込んだ。<br>ゼンは失われた「帰り星の地図」を探して地下へ潜る。<br>深層では、地図を守る番人が何百年も待ち続けていた。<br><b>ゼン「空の国は守る。ぽよっと行こう！」</b><br>相棒ピコ（ランタンの精）が暗闇を照らし、道案内するよ。<br><span style="opacity:.85">移動／スワイプで進み、敵にぶつかって攻撃。宝箱の✨で持ち帰り装備を強化。地下10階にはボスが待つ。薬はQキー</span></p>
 <div id="result"></div><div id="newBest"></div>
 <div id="wingsMount"></div>
 <button class="btn" id="startBtn">スタート</button>
@@ -162,7 +165,7 @@ canvas{display:block;width:100%;height:100%;border-radius:18px;box-shadow:0 18px
 </div>
 <div id="controls"><button id="btnL">◀</button><button id="btnU">▲</button><button id="btnD">▼</button><button id="btnR">▶</button><button id="btnPot">薬</button></div>
 <div id="bar"><button id="pauseBtn">⏸ 一時停止</button><button id="restartBtn">↻ リスタート</button></div>
-<div id="hint">矢印／WASD・スワイプ・十字ボタンで移動　Qで薬　.で待機　敵にぶつかると攻撃</div>
+<div id="hint">矢印／WASD・スワイプ・十字ボタンで移動　Qで薬　.で待機　敵にぶつかると攻撃・宝箱で装備強化</div>
 <script src="keyvisual.js"></script>
 <script src="wings.js"></script>
 <script>
@@ -231,7 +234,7 @@ function addScore(n,x,y){score+=n;if(x!==undefined)popup(x,y,'+'+n,'#ffe082',17)
 function doShake(n){shake=Math.max(shake,n);}
 function doFlash(c,a){flashColor=c||'#fff';flash=Math.max(flash,a===undefined?.45:a);}
 function schedule(sec,fn){timers.push({t:sec,fn});}
-function showOverlay(title,text,btn){ovTitle.innerHTML=title;ovText.innerHTML=text;startBtn.textContent=btn||'スタート';const si=$('storyIntro');if(si)si.style.display=(state==='ready')?'':'none';const wm=$('wingsMount');if(wm)wm.style.display=(state==='ready'||state==='over')?'':'none';if(state==='ready'&&window.ZenWings){ZenWings.check();ZenWings.refreshAll();}overlay.classList.remove('hidden');}
+function showOverlay(title,text,btn){ovTitle.innerHTML=title;ovText.innerHTML=text;startBtn.textContent=btn||'スタート';const si=$('storyIntro');if(si)si.style.display=(state==='ready')?'':'none';const wm=$('wingsMount');if(wm)wm.style.display=(state==='ready'||state==='over')?'':'none';const gi=$('gearInfo');if(gi){gi.style.display=(state==='ready'||state==='over')?'':'none';if(typeof updateGearInfo==='function')updateGearInfo();}if(state==='ready'&&window.ZenWings){ZenWings.check();ZenWings.refreshAll();}overlay.classList.remove('hidden');}
 function hideOverlay(){overlay.classList.add('hidden');resultEl.textContent='';newBestEl.textContent='';}
 function endGame(title,reason,win){
  if(state==='over')return;state='over';
@@ -388,6 +391,7 @@ BGM={base:196,tempo:92,wave:'triangle',
  bass:[0,-1,-1,-1,-1,-1,-4,-1,-2,-1,-1,-1,-7,-1,-1,-1, 0,-1,-1,-1,-1,-1,-4,-1,-2,-1,2,-1,0,-1,-1,-1]};
 const GW=36,GH=36,TILE=30,VIEW_Y=104;
 let grid=[],explored=[],rooms=[],enemies=[],items=[],stairs=null,floor=1,turnCount=0;
+let traps=[],lockedDoor=null,bossSealed=false,trapWarned=false;
 let P=null,logs=[],moveCd=0,boonChoice=null,projectiles=[],wellPos=null;
 function wingsEquipped(){return !!(window.ZenWings&&ZenWings.equipped());}
 const ETYPES=[
@@ -397,6 +401,9 @@ const ETYPES=[
  {name:'まほうつかい',body:'#7e57c2',belly:'#d1c4e9',dark:'#4527a0',hp:15,atk:8,def:0,xp:20,opts:{hat:'#4527a0'},ranged:true},
  {name:'モグーラ',body:'#8d6e63',belly:'#d7ccc8',dark:'#4e342e',hp:30,atk:10,def:2,xp:28,opts:{}},
  {name:'モグーラ（番人）',body:'#795548',belly:'#efebe9',dark:'#3e2723',hp:70,atk:14,def:3,xp:80,opts:{},boss:true},
+ {name:'ヴェルノクスの霧霊',body:'#7e57c2',belly:'#d1c4e9',dark:'#311b92',hp:16,atk:9,def:0,xp:30,opts:{},ranged:true,erratic:true},
+ {name:'ページゴーレム',body:'#8a5f33',belly:'#f3e3bd',dark:'#4e342e',hp:42,atk:11,def:3,xp:36,opts:{},slow:true},
+ {name:'霧縛のルクス',body:'#eceff1',belly:'#ffffff',dark:'#4a148c',hp:90,atk:17,def:3,xp:150,opts:{},boss:true,mistBolt:true},
 ];
 
 /* ---------- story: 地下探検編「忘れられた星の地下図書館」 ---------- */
@@ -407,8 +414,8 @@ const CHAPTERS={
  3:{n:3,title:'水没書庫のしずくたち',who:'piko',lines:['水没書庫だよ。しずくたちは','魔界の霧から本を守ってるの']},
  5:{n:4,title:'番人の問い',who:'piko',lines:['番人の声…「魔界の先兵が来る今','帰りたい理由を言えるかい？」']},
  7:{n:5,title:'地図の最後のページ',who:'zen',expr:'resolve',lines:['地図の最後のページが近い！','空の国を守るため、進もう！']}};
-const CHAPTER_TITLES=['','井戸の底の扉','カラカラ騎士の忠誠','水没書庫のしずくたち','番人の問い','地図の最後のページ'];
-function storyChapterDone(){try{return clamp(parseInt(localStorage.getItem('mg_story_dungeon')||'0',10)||0,0,5);}catch(e){return 0;}}
+const CHAPTER_TITLES=['','井戸の底の扉','カラカラ騎士の忠誠','水没書庫のしずくたち','番人の問い','地図の最後のページ','霧縛の騎士長と地図の間'];
+function storyChapterDone(){try{return clamp(parseInt(localStorage.getItem('mg_story_dungeon')||'0',10)||0,0,6);}catch(e){return 0;}}
 function updateStoryProgress(){const el=$('storyProgress');if(!el)return;const n=storyChapterDone();
  el.textContent=n>0?('これまでの物語: 第'+n+'章「'+CHAPTER_TITLES[n]+'」まで'):'これまでの物語: まだ始まっていない';}
 function recordChapter(n){if(n>storyChapterDone()){try{localStorage.setItem('mg_story_dungeon',String(n));}catch(e){}}updateStoryProgress();if(window.ZenWings){ZenWings.check();ZenWings.refreshAll();}}
@@ -416,11 +423,57 @@ function showStory(title,who,lines,dur,expr){storyMsg={title:title,who:who,lines
 function showChapter(fl){const c=CHAPTERS[fl];if(!c)return;recordChapter(c.n);
  showStory('第'+c.n+'章「'+c.title+'」',c.who,c.lines,4.8,c.expr);}
 function storyGameOverText(){
+ if(floor>=10)return '地図の間まであと一歩…霧縛のルクスの誓いとヴェルノクスの霧が、帰り星の地図をまだ離さない。<br>ピコ「装備は持ち帰れたよ。次こそルクスを正気に戻そう！」';
+ if(floor>=8)return '霧の書庫の奥で、紫の霧がピコの明かりを押し返した…地下10階の地図の間は、もうすぐそこだ。<br>ピコ「持ち帰った装備で強くなって、もう一度潜ろう」';
  if(floor>=7)return '地図の最後のページに手が届きかけた…魔界の先兵を退ける答えは、まだ見つからない。<br>ピコ「ゼン、起きて…！ 次こそ一緒に、答えを見つけよう」';
  if(floor>=5)return '番人の問いと魔界の霧が暗闇に響いたまま消えていく…帰り星の地図は、まだ深層で待っている。<br>ピコ「大丈夫、道は覚えてるよ。もう一度潜ろう」';
  if(floor>=3)return '水没書庫の泡が、ピコの明かりを映して揺れた。魔界の先兵の気配は、もう少し先にあるはず。<br>ピコ「しずくたちも心配してるよ。次はもっと深く行こう」';
  return '井戸の底の扉は静かに閉じた…けれど遠くの魔界地域と帰り星の地図の気配は、確かに地下から伝わってくる。<br>ピコ「ゼン、まだ終わりじゃないよ。ぽよっと、もう一回！」';}
 updateStoryProgress();
+/* ---------- 持ち帰り装備: 宝箱・深層・ボスの✨星のかけらで自動強化 ----------
+   保存は新キー mg_dungeon_gear のみ。既存キーには触らない。
+   剣Lvごとに攻撃+1(最大+3) / 鎧Lvごとに最大HP+4(最大+12) /
+   ランタンLvごとに視界+0.25(最大+0.5、ツバサ恩恵と加算)。控えめな上限。 */
+const GEAR_UPGRADES=[
+ {id:'sword',tier:1,cost:3,label:'⚔ 星剣Lv1（攻撃+1）'},
+ {id:'armor',tier:1,cost:3,label:'🛡 星鎧Lv1（最大HP+4）'},
+ {id:'lantern',tier:1,cost:4,label:'🏮 ピコランタンLv1（視界+0.25）'},
+ {id:'sword',tier:2,cost:5,label:'⚔ 星剣Lv2（攻撃+2）'},
+ {id:'armor',tier:2,cost:5,label:'🛡 星鎧Lv2（最大HP+8）'},
+ {id:'lantern',tier:2,cost:6,label:'🏮 ピコランタンLv2（視界+0.5）'},
+ {id:'sword',tier:3,cost:8,label:'⚔ 星剣Lv3（攻撃+3）'},
+ {id:'armor',tier:3,cost:8,label:'🛡 星鎧Lv3（最大HP+12）'}];
+function loadGear(){
+ const g={v:1,shards:0,sword:0,armor:0,lantern:0,bestFloor:0,bossClears:0};
+ try{const raw=JSON.parse(localStorage.getItem('mg_dungeon_gear')||'null');
+  if(raw&&typeof raw==='object'){
+   g.shards=clamp(parseInt(raw.shards,10)||0,0,999);
+   g.sword=clamp(parseInt(raw.sword,10)||0,0,3);
+   g.armor=clamp(parseInt(raw.armor,10)||0,0,3);
+   g.lantern=clamp(parseInt(raw.lantern,10)||0,0,2);
+   g.bestFloor=clamp(parseInt(raw.bestFloor,10)||0,0,999);
+   g.bossClears=clamp(parseInt(raw.bossClears,10)||0,0,999);}}catch(e){}
+ return g;}
+let gear=loadGear();
+function saveGear(){try{localStorage.setItem('mg_dungeon_gear',JSON.stringify(gear));}catch(e){}}
+function gearBonuses(){return{atk:gear.sword,hp:gear.armor*4,sight:gear.lantern*.25};}
+function nextGearUpgrade(){return GEAR_UPGRADES.find(u=>gear[u.id]<u.tier)||null;}
+function updateGearInfo(){const el=$('gearInfo');if(!el)return;const b=gearBonuses(),nx=nextGearUpgrade();
+ el.textContent='持ち帰り装備：⚔剣Lv'+gear.sword+'(攻+'+b.atk+')　🛡鎧Lv'+gear.armor+'(HP+'+b.hp+')　🏮ランタンLv'+gear.lantern+'(視界+'+b.sight+')'
+  +'\n✨星のかけら '+gear.shards+(nx?'（次の強化「'+nx.label+'」まであと'+Math.max(0,nx.cost-gear.shards)+'）':'（強化MAX）')
+  +(gear.bestFloor>0?'・最深 地下'+gear.bestFloor+'階':'')
+  +(gear.bossClears>0?'・ルクス撃破'+gear.bossClears+'回':'');}
+function gainShards(n,src){if(!n||n<=0)return;gear.shards+=n;
+ if(P){const sp=screenPos(P.x,P.y);popup(sp.x,sp.y-52,'✨ 星のかけら+'+n,'#b9f6ff',18);}
+ log('✨星のかけら+'+n+(src?'（'+src+'）':'')+'　所持'+gear.shards);
+ let nx=nextGearUpgrade();
+ while(nx&&gear.shards>=nx.cost){gear.shards-=nx.cost;gear[nx.id]=nx.tier;
+  if(P){if(nx.id==='sword')P.atk+=1;else if(nx.id==='armor'){P.maxhp+=4;P.hp=Math.min(P.maxhp,P.hp+4);}}
+  sPow();popup(W/2,196,'持ち帰り装備 強化！ '+nx.label,'#ffe082',20);
+  log('装備強化！ '+nx.label+'（次回も有効）');
+  nx=nextGearUpgrade();}
+ saveGear();updateGearInfo();refreshHud();}
+updateGearInfo();
 /* ---------- original characters: ゼン / ピコ / 敵 ---------- */
 function drawStarShape(x,y,r,rot,color){ctx.save();ctx.translate(x,y);ctx.rotate(rot||0);
  ctx.fillStyle=color||'#ffb300';ctx.strokeStyle='#8a5a12';ctx.lineWidth=Math.max(1,r*.12);ctx.lineJoin='round';
@@ -1185,6 +1238,81 @@ function drawMage(x,y,r,e){
  seg(-r*.52,hy-r*.56,r*.52,hy-r*.56,r*.15,'#ffb300');
  drawStarShape(r*.9,hy-r*1.42,r*.16,tGlobal*.8,'#ffe082');
  ctx.restore();enemyFlash(x,y,r,e.flash);}
+
+/* ---- ヴェルノクスの霧霊: 紫霧の体に赤い目、裾がほどける ---- */
+function drawMistSpirit(x,y,r,e){
+ const look=Math.sign(P.x-e.x)||1;
+ const bob=Math.sin(tGlobal*3.4+e.x*2)*r*.14;
+ ctx.save();ctx.translate(x,y+bob);
+ dropShadow(0,r*1.25-bob,r*.8,r*.2,.3);
+ /* 漂う霧 */
+ ctx.fillStyle='rgba(124,58,190,.28)';
+ for(let i=0;i<3;i++){ell(Math.sin(tGlobal*2+i*2.1)*r*.7,r*.75+i*r*.22,r*(.85-i*.16),r*.3);ctx.fill();}
+ const g=ctx.createRadialGradient(-r*.35,-r*.6,r*.15,0,0,r*1.35);
+ g.addColorStop(0,'#d1c4e9');g.addColorStop(.5,'#7e57c2');g.addColorStop(1,'rgba(49,27,146,.55)');
+ ctx.fillStyle=g;ctx.beginPath();
+ ctx.moveTo(-r*.82,r*.95);
+ ctx.quadraticCurveTo(-r*1.02,-r*.55,-r*.4,-r*.95);
+ ctx.quadraticCurveTo(0,-r*1.22,r*.45,-r*.92);
+ ctx.quadraticCurveTo(r*1.02,-r*.5,r*.8,r*.95);
+ for(let i=0;i<4;i++){const wx=r*.8-i*r*.53;
+  ctx.quadraticCurveTo(wx-r*.16,r*(1.18+((i%2)?.16:-.02)),wx-r*.36,r*.95);}
+ ctx.closePath();ctx.fill();
+ ctx.strokeStyle='rgba(38,16,84,.65)';ctx.lineWidth=1.8;ctx.stroke();
+ /* 小さな角と腕 */
+ ctx.fillStyle='#311b92';
+ [-1,1].forEach(sd=>{ctx.beginPath();
+  ctx.moveTo(sd*r*.42,-r*.88);ctx.quadraticCurveTo(sd*r*.78,-r*1.3,sd*r*.6,-r*.62);
+  ctx.quadraticCurveTo(sd*r*.42,-r*.72,sd*r*.42,-r*.88);ctx.fill();
+  ell(sd*r*.92,r*.18+Math.sin(tGlobal*5+sd)*r*.08,r*.3,r*.16,sd*.5);ctx.fill();});
+ /* 赤い目と牙の口 */
+ [-1,1].forEach(sd=>{ctx.fillStyle='#ff3b4e';
+  ell(sd*r*.34+look*r*.06,-r*.28,r*.13,r*.19);ctx.fill();
+  ctx.fillStyle='#fff';circle(sd*r*.3+look*r*.06,-r*.36,r*.045);ctx.fill();});
+ ctx.fillStyle='rgba(24,6,48,.85)';ell(look*r*.05,r*.22,r*.3,r*.2);ctx.fill();
+ ctx.fillStyle='#fff';
+ [-.16,.14].forEach(off=>{ctx.beginPath();
+  ctx.moveTo(off*r,r*.1);ctx.lineTo((off+.09)*r,r*.1);ctx.lineTo((off+.045)*r,r*.3);
+  ctx.closePath();ctx.fill();});
+ ctx.restore();enemyFlash(x,y+bob,r,e.flash);}
+/* ---- ページゴーレム: 積み上がった本の巨体、栞のリボン ---- */
+function drawBookGolem(x,y,r,e){
+ const look=Math.sign(P.x-e.x)||1,moving=enemyMoving(e);
+ const phase=tGlobal*7+e.x*2;
+ const bob=moving?-Math.abs(Math.sin(phase))*r*.05:Math.sin(tGlobal*1.8+e.x)*r*.02;
+ ctx.save();ctx.translate(x,y+bob);
+ dropShadow(0,r*1.42-bob,r*1.05,r*.24,.36);
+ const book=(cx,cy,w,h,col,rot)=>{ctx.save();ctx.translate(cx,cy);ctx.rotate(rot||0);
+  const bg=ctx.createLinearGradient(-w/2,-h/2,w/2,h/2);
+  bg.addColorStop(0,col);bg.addColorStop(1,'rgba(0,0,0,.42)');
+  ctx.fillStyle=col;rr(-w/2,-h/2,w,h,3);ctx.fill();
+  ctx.fillStyle=bg;rr(-w/2,-h/2,w,h,3);ctx.fill();
+  ctx.strokeStyle='rgba(46,26,10,.8)';ctx.lineWidth=1.6;rr(-w/2,-h/2,w,h,3);ctx.stroke();
+  ctx.fillStyle='#f3e3bd';ctx.fillRect(-w/2+3,-h/2+2.4,w-6,2.2);
+  ctx.fillStyle='rgba(255,224,150,.85)';ctx.fillRect(-w/2+3,h/2-4.6,w-6,1.6);
+  ctx.restore();};
+ /* 脚と腕は分厚い本 */
+ [-1,1].forEach(sd=>{
+  const sw=moving?Math.sin(phase+(sd>0?0:Math.PI))*r*.14:0;
+  book(sd*r*.44+look*sw,r*1.18,r*.62,r*.52,sd>0?'#3a63a8':'#7a4a8e',sd*.06);
+  book(sd*r*1.02,r*.34+(moving?Math.sin(phase+sd)*r*.1:0),r*.52,r*.86,sd>0?'#a63d40':'#2f7d5c',sd*.22);});
+ /* 胴体: 大きな本 + 栞 */
+ book(0,r*.42,r*1.5,r*1.06,'#8a5f33',0);
+ ctx.fillStyle='#c62828';ctx.beginPath();
+ ctx.moveTo(r*.34,-r*.1);ctx.lineTo(r*.52,-r*.1);ctx.lineTo(r*.52,r*.72);
+ ctx.lineTo(r*.43,r*.58);ctx.lineTo(r*.34,r*.72);ctx.closePath();ctx.fill();
+ drawStarShape(-r*.34,r*.42,r*.3,0,'#ffd54f');
+ /* 頭: 開いた本の顔 */
+ book(0,-r*.52,r*1.34,r*.86,'#5d3d8e',0);
+ ctx.fillStyle='#fff8e1';rr(-r*.56,-r*.86,r*1.12,r*.68,4);ctx.fill();
+ ctx.strokeStyle='rgba(120,90,50,.6)';ctx.lineWidth=1;
+ [-.68,-.5].forEach(off=>{ctx.beginPath();ctx.moveTo(-r*.46,off*r);ctx.lineTo(r*.46,off*r);ctx.stroke();});
+ [-1,1].forEach(sd=>{ctx.fillStyle='#3e2723';
+  ell(sd*r*.3+look*r*.05,-r*.56,r*.1,r*.14);ctx.fill();
+  ctx.fillStyle='#fff';circle(sd*r*.27+look*r*.05,-r*.62,r*.035);ctx.fill();});
+ ctx.strokeStyle='#3e2723';ctx.lineWidth=2;ctx.lineCap='round';
+ ctx.beginPath();ctx.moveTo(-r*.16,-r*.3);ctx.lineTo(r*.16,-r*.3);ctx.stroke();
+ ctx.restore();enemyFlash(x,y+bob,r*1.1,e.flash);}
 function drawStoryMsg(){
  if(!storyMsg)return;
  const m=storyMsg,a=clamp(Math.min(m.t*4,(m.dur-m.t)*2.2),0,1);
@@ -1205,12 +1333,57 @@ function drawStoryMsg(){
 function log(t){logs.push(t);if(logs.length>4)logs.shift();}
 function refreshHud(){setHud(score,floor+'F',P?P.level:'-');}
 function isWall(x,y){return x<0||y<0||x>=GW||y>=GH||grid[y][x]===1;}
+
+/* 鍵付き宝物庫: 既存の壁の中に 3x2 の小部屋を掘り、入口1マスだけを
+   鍵付き扉(grid=1のまま)にする。周囲が全て壁の場所だけを選ぶので、
+   扉以外の出入口はできず、階段への道も塞がない(宝物庫は任意の寄り道)。 */
+function carveVault(start,far){
+ const dirs=[[1,0],[-1,0],[0,1],[0,-1]],cands=[];
+ for(let y=1;y<GH-1;y++)for(let x=1;x<GW-1;x++){
+  if(grid[y][x]!==0)continue;
+  if((x===start.x&&y===start.y)||(x===stairs.x&&y===stairs.y))continue;
+  for(const d of dirs){
+   const dx=d[0],dy=d[1],px=dy,py=dx;
+   const door={x:x+dx,y:y+dy};
+   if(door.x<1||door.y<1||door.x>=GW-1||door.y>=GH-1||grid[door.y][door.x]!==1)continue;
+   /* 扉の左右は壁(横から回り込めない) */
+   if(grid[door.y+py][door.x+px]!==1||grid[door.y-py][door.x-px]!==1)continue;
+   const cells=[];let ok=true;
+   for(let a=0;a<2&&ok;a++)for(let b=-1;b<=1;b++){
+    const cx=x+(2+a)*dx+b*px,cy=y+(2+a)*dy+b*py;
+    if(cx<1||cy<1||cx>=GW-1||cy>=GH-1||grid[cy][cx]!==1){ok=false;break;}
+    cells.push({x:cx,y:cy});}
+   if(!ok)continue;
+   /* 小部屋の周囲は扉以外すべて壁か小部屋自身 */
+   for(const c of cells){for(const d2 of dirs){
+    const nx=c.x+d2[0],ny=c.y+d2[1];
+    if(nx===door.x&&ny===door.y)continue;
+    if(cells.some(o=>o.x===nx&&o.y===ny))continue;
+    if(grid[ny][nx]!==1){ok=false;break;}}if(!ok)break;}
+   if(!ok)continue;
+   const dist=Math.abs(x-start.cx)+Math.abs(y-start.cy);
+   cands.push({door:door,cells:cells,score:dist+Math.random()*10,
+    chest:{x:x+3*dx,y:y+3*dy}});}}
+ if(!cands.length)return null;
+ cands.sort((a,b)=>b.score-a.score);
+ const v=cands[0];
+ v.cells.forEach(c=>{grid[c.y][c.x]=0;});
+ return{door:{x:v.door.x,y:v.door.y,open:false},chest:v.chest};}
+/* 地下10階ボスは階段のある最奥の部屋で階段を守る */
+function bossSpawnCell(far){
+ let best=null,bestD=-1;
+ for(let y=far.y;y<far.y+far.h;y++)for(let x=far.x;x<far.x+far.w;x++){
+  if(x===stairs.x&&y===stairs.y)continue;
+  const d=Math.abs(x-stairs.x)+Math.abs(y-stairs.y);
+  if(d>bestD){bestD=d;best={x:x,y:y};}}
+ return best;}
 function genFloor(){
  grid=Array.from({length:GH},()=>Array(GW).fill(1));
  explored=Array.from({length:GH},()=>Array(GW).fill(false));
- rooms=[];enemies=[];items=[];projectiles=[];
+ rooms=[];enemies=[];items=[];projectiles=[];traps=[];lockedDoor=null;bossSealed=false;trapWarned=false;
  let tries=0;
- while(rooms.length<10&&tries<260){tries++;
+ const roomTarget=floor>=8?11:10;
+ while(rooms.length<roomTarget&&tries<320){tries++;
   const w=randi(4,8),h=randi(4,7),x=randi(1,GW-w-2),y=randi(1,GH-h-2);
   if(rooms.some(r=>x<r.x+r.w+1&&x+w+1>r.x&&y<r.y+r.h+1&&y+h+1>r.y))continue;
   rooms.push({x,y,w,h,cx:x+Math.floor(w/2),cy:y+Math.floor(h/2)});
@@ -1229,34 +1402,63 @@ function genFloor(){
   }
  }
  const start=rooms[0],far=rooms[rooms.length-1];
- if(!P)P={hp:40,maxhp:40,atk:7,def:1,level:1,xp:0,gold:0,potions:2,kills:0,face:1,flash:0,lungeX:0,lungeY:0};
+ if(!P){const gb=gearBonuses();P={hp:40+gb.hp,maxhp:40+gb.hp,atk:7+gb.atk,def:1,level:1,xp:0,gold:0,potions:2,kills:0,face:1,flash:0,lungeX:0,lungeY:0,keys:0};}
+ if(P.keys===undefined)P.keys=0;
  P.x=start.cx;P.y=start.cy;P.rx=P.x;P.ry=P.y;
  if(floor===1)wellPos={x:start.cx,y:start.cy};
  stairs={x:far.cx,y:far.cy};
+ /* 地下6階から鍵付き宝物庫、地下10階はボスが階段を封印 */
+ const vault=floor>=6?carveVault(start,far):null;
+ lockedDoor=vault?vault.door:null;
+ if(vault)items.push({x:vault.chest.x,y:vault.chest.y,kind:'vaultChest',ph:0});
+ const bossCell=floor===10?bossSpawnCell(far):null;
+ bossSealed=!!bossCell;
  const freeCell=farOnly=>{
   for(let k=0;k<200;k++){const r=choice(rooms.slice(farOnly?2:1));
    const x=randi(r.x,r.x+r.w-1),y=randi(r.y,r.y+r.h-1);
    if(grid[y][x]===0&&!(x===P.x&&y===P.y)&&!(x===stairs.x&&y===stairs.y)&&
+      !(bossCell&&x===bossCell.x&&y===bossCell.y)&&
+      !(lockedDoor&&x===lockedDoor.x&&y===lockedDoor.y)&&
+      !traps.some(t=>t.x===x&&t.y===y)&&
       !enemies.some(e=>e.x===x&&e.y===y)&&!items.some(i=>i.x===x&&i.y===y))return{x,y};}
   return null;};
  const nEnemy=Math.min(5+floor*2,20);
  for(let i=0;i<nEnemy;i++){
-  const c=freeCell(true);if(!c)continue;
+  const isBoss10=floor===10&&i===0&&bossCell;
+  const c=isBoss10?bossCell:freeCell(true);if(!c)continue;
   let ti;
   const r=Math.random();
-  if(floor>=5&&i===0)ti=5;
+  if(isBoss10)ti=8; /* 霧縛のルクス(地下10階ボス) */
+  else if(floor>=5&&i===0)ti=5;
+  else if(floor>=8){ /* 深層: 霧霊とページゴーレムが加わる */
+   if(r<.16)ti=7;else if(r<.34)ti=6;else if(r<.48)ti=3;
+   else if(r<.60)ti=4;else if(r<.78)ti=2;else ti=r<.89?0:1;}
   else if(floor>=4&&r<.18)ti=4;
   else if(floor>=3&&r<.38)ti=3;
   else if(floor>=2&&r<.58)ti=2;
   else ti=r<.72?0:1;
-  const b=ETYPES[ti],scale=.9+(floor-1)*.2;
+  const b=ETYPES[ti];
+  /* 8階以降は1体あたりの強さを7階水準で頭打ちにし、数と種類・罠で深くする */
+  const scale=Math.min(.9+(floor-1)*.2,2.1),atkScale=Math.min(.92+(floor-1)*.15,1.82);
+  const hp=isBoss10?140:Math.round(b.hp*scale);
   enemies.push({x:c.x,y:c.y,rx:c.x,ry:c.y,type:ti,name:b.name,
-   hp:Math.round(b.hp*scale),maxhp:Math.round(b.hp*scale),
-   atk:Math.round(b.atk*(.92+(floor-1)*.15)),def:b.def,xp:b.xp+floor*2,
-   flash:0,lungeX:0,lungeY:0,awake:false,turnParity:randi(0,1)});
+   hp:hp,maxhp:hp,
+   atk:isBoss10?19:Math.round(b.atk*atkScale),def:b.def,xp:b.xp+floor*2,
+   flash:0,lungeX:0,lungeY:0,awake:false,enraged:false,turnParity:randi(0,1)});
  }
  const itemDefs=['potion','gold','gold','heart','weapon','armor','gold','potion'];
+ if(floor>=8)itemDefs.push('potion','gold');
  itemDefs.forEach(kind=>{const c=freeCell(false);if(c)items.push({x:c.x,y:c.y,kind,ph:rand(0,TAU)});});
+ /* 宝箱(地下4階から)・宝物庫の鍵(地下6階から、必ず到達できる部屋に置く) */
+ if(floor>=4){const c=freeCell(false);if(c)items.push({x:c.x,y:c.y,kind:'chest',ph:rand(0,TAU)});}
+ if(lockedDoor){const c=freeCell(false);
+  if(c)items.push({x:c.x,y:c.y,kind:'key',ph:rand(0,TAU)});
+  else{lockedDoor.open=true;grid[lockedDoor.y][lockedDoor.x]=0;}} /* 鍵が置けない時は開けて詰み防止 */
+ /* 罠: 地下4階からトゲ床、地下8階から矢の罠も。踏むと1回だけ作動 */
+ const nTrap=floor>=10?6:floor>=8?5:floor>=6?4:floor>=4?2:0;
+ for(let i=0;i<nTrap;i++){const c=freeCell(false);if(!c)continue;
+  traps.push({x:c.x,y:c.y,kind:(floor>=8&&i%2===1)?'arrow':'spike',
+   revealed:false,triggered:false,dir:Math.random()<.5?-1:1,ph:rand(0,TAU)});}
  updateExplored();
 }
 function los(x0,y0,x1,y1){
@@ -1271,7 +1473,7 @@ function los(x0,y0,x1,y1){
  }
  return true;
 }
-function sightRadius(){return wingsEquipped()?7.5:6.5;} /* ツバサ恩恵: 視界が少し広い */
+function sightRadius(){return (wingsEquipped()?7.5:6.5)+gearBonuses().sight;} /* ツバサ恩恵+ピコランタン: 視界が少し広い */
 function visible(x,y){
  const d=Math.hypot(x-P.x,y-P.y);
  return d<=sightRadius()&&los(P.x,P.y,x,y);
@@ -1287,6 +1489,9 @@ function startGame(){
  genFloor();state='play';hideOverlay();refreshHud();
  zenHappyT=0;zenHurtT=0;storyMsg=null;
  log('地下1階。魔界の先兵に気をつけて深層へ！');
+ const gb0=gearBonuses();
+ if(gb0.atk||gb0.hp||gb0.sight)log('持ち帰り装備：攻+'+gb0.atk+' HP+'+gb0.hp+' 視界+'+gb0.sight);
+ updateGearInfo();
  popup(W/2,220,'地下 1階','#8be9fd',32);
  showChapter(1);
 }
@@ -1308,17 +1513,28 @@ function gainXp(n){
   log('レベルアップ！ ごほうびを選ぼう');}
  refreshHud();
 }
-function hurtPlayer(raw,src){
+function hurtPlayer(raw,src,kind){
  const dmg=Math.max(1,raw-P.def+randi(-1,1));
  P.hp-=dmg;P.flash=1;zenHurtT=.7;doShake(6);sHurt();
  const sp=screenPos(P.x,P.y);
  popup(sp.x,sp.y-34,'-'+dmg,'#ff8a80',23);
  burst(sp.x,sp.y,'#ef5350',14,3.4);
- log(src+'の攻撃！ '+dmg+'ダメージ');
+ log(kind==='trap'?(src+'！ '+dmg+'ダメージ'):(src+'の攻撃！ '+dmg+'ダメージ'));
  refreshHud();
  if(P.hp<=0){P.hp=0;burst(sp.x,sp.y,'#ffe082',42,5.2);doFlash('#ef5350',.5);
   schedule(.8,()=>endGame('ゲームオーバー','地下'+floor+'階で'+src+'に倒された…\n討伐 '+P.kills+'体　金貨 '+P.gold+'枚'));}
 }
+function triggerTrap(t){
+ t.triggered=true;t.revealed=true;
+ const sp=screenPos(t.x,t.y);
+ if(t.kind==='arrow'){
+  log('矢の罠が作動！');tone(1180,.16,'sawtooth',.09,420);
+  projectiles.push({x:sp.x-115*t.dir,y:sp.y-12,tx:sp.x,ty:sp.y,t:0});
+  const raw=7+Math.ceil(floor/2);
+  schedule(.22,()=>{if(P&&P.hp>0)hurtPlayer(raw,'矢の罠','trap');});
+ }else{
+  burst(sp.x,sp.y+8,'#b0bec5',12,3);noiseBurst(.1,.16,1400);
+  hurtPlayer(6+Math.ceil(floor/2),'トゲ床の罠','trap');}}
 function attackEnemy(e){
  const crit=Math.random()<.12;
  let dmg=Math.max(1,P.atk-e.def+randi(-1,2));
@@ -1334,8 +1550,24 @@ function attackEnemy(e){
   const pts=40+floor*15+e.xp;addScore(pts,sp.x,sp.y-58);
   burst(sp.x,sp.y,'#ffe082',26,4.4);sPow();
   log(e.name+'を倒した！ 経験値+'+e.xp);
-  if(Math.random()<.24)items.push({x:e.x,y:e.y,kind:choice(['gold','potion','heart']),ph:0});
+  if(floor>=8&&e.type>=6&&Math.random()<.35)items.push({x:e.x,y:e.y,kind:'shard',ph:0});
+  else if(Math.random()<.24)items.push({x:e.x,y:e.y,kind:choice(['gold','potion','heart']),ph:0});
   gainXp(e.xp);
+  if(e.type===5&&floor>=8)gainShards(1,'番人モグーラ撃破');
+  if(e.type===8){ /* 地下10階ボス撃破: 封印解除+第6章開示 */
+   bossSealed=false;gear.bossClears++;saveGear();updateGearInfo();
+   addScore(1000,sp.x,sp.y-78);P.potions+=2;
+   P.hp=Math.min(P.maxhp,P.hp+Math.round(P.maxhp*.3));
+   doFlash('#ffe082',.5);burst(sp.x,sp.y,'#ffe082',44,5);
+   log('霧縛のルクスを倒した！ 階段の封印が解けた');
+   gainShards(3,'ルクス撃破');
+   recordChapter(6);
+   showStory('第6章「霧縛の騎士長と地図の間」','piko',
+    ['ルクス「霧が…晴れた。地図は君に託す」','帰り星の地図がそろった！ 空へ帰れる！'],5.4,'happy');}
+ }else if(e.type===8&&!e.enraged&&e.hp<=e.maxhp/2){
+  e.enraged=true;e.atk+=2;doShake(7);
+  log('ルクス「まだだ…誓いは、霧より重い！」攻撃が上がった');
+  showStory('霧縛のルクス','piko',['霧が濃くなった！ ルクスの本気だよ','ピコの明かりで、霧を払って！'],3.6,'pinch');
  }
 }
 function enemyTurn(){
@@ -1355,6 +1587,12 @@ function enemyTurn(){
   if(b.slow&&(turnCount+e.turnParity)%2===0)return;
   if(d===1){e.lungeX=Math.sign(P.x-e.x)*.35;e.lungeY=Math.sign(P.y-e.y)*.35;
    hurtPlayer(e.atk,e.name);return;}
+  if(b.mistBolt&&d>1&&d<=4&&los(e.x,e.y,P.x,P.y)&&turnCount%3===0){
+   const sp=screenPos(e.x,e.y),tp=screenPos(P.x,P.y);
+   projectiles.push({x:sp.x,y:sp.y,tx:tp.x,ty:tp.y,t:0});
+   tone(520,.26,'sawtooth',.09,180);
+   schedule(.22,()=>{if(P.hp>0)hurtPlayer(e.atk-5,'ルクスの霧弾');});
+   return;}
   if(b.ranged&&d<=4&&los(e.x,e.y,P.x,P.y)){
    const sp=screenPos(e.x,e.y),tp=screenPos(P.x,P.y);
    projectiles.push({x:sp.x,y:sp.y,tx:tp.x,ty:tp.y,t:0});
@@ -1375,7 +1613,11 @@ function enemyTurn(){
  });
 }
 function afterPlayerTurn(){
- turnCount++;updateExplored();if(!boonChoice)enemyTurn();refreshHud();
+ turnCount++;updateExplored();
+ if(!trapWarned&&traps.some(t=>!t.triggered&&visible(t.x,t.y)&&Math.hypot(t.x-P.x,t.y-P.y)<=3.5)){
+  trapWarned=true;traps.forEach(t=>{if(Math.hypot(t.x-P.x,t.y-P.y)<=3.5)t.revealed=true;});
+  log('ピコ「罠の気配…足元をよく見て！」');}
+ if(!boonChoice)enemyTurn();refreshHud();
 }
 function tryMove(dx,dy){
  if(state!=='play'||boonChoice||P.hp<=0)return;
@@ -1383,17 +1625,40 @@ function tryMove(dx,dy){
  const nx=P.x+dx,ny=P.y+dy;
  const e=enemies.find(e=>e.x===nx&&e.y===ny);
  if(e){attackEnemy(e);afterPlayerTurn();return;}
+ if(bossSealed&&stairs&&nx===stairs.x&&ny===stairs.y){
+  tone(180,.16,'sawtooth',.1,90);P.lungeX=dx*.14;P.lungeY=dy*.14;
+  popup(W/2,220,'🔒 霧の封印！ ルクスを倒そう','#ce93d8',20);
+  log('階段はヴェルノクスの霧に封印されている');return;}
+ if(lockedDoor&&!lockedDoor.open&&nx===lockedDoor.x&&ny===lockedDoor.y){
+  if((P.keys||0)>0){P.keys--;lockedDoor.open=true;grid[ny][nx]=0;
+   const sp=screenPos(nx,ny);sPow();burst(sp.x,sp.y,'#ffd54f',22,3.6);
+   popup(sp.x,sp.y-34,'🔑 宝物庫を開けた！','#ffe082',20);
+   log('鍵で宝物庫の扉を開けた！');updateExplored();afterPlayerTurn();}
+  else{tone(150,.12,'square',.08,90);P.lungeX=dx*.14;P.lungeY=dy*.14;
+   popup(W/2,220,'🔑 鍵付き扉！ 鍵を探そう','#ffe082',20);
+   log('鍵付き扉だ。この階のどこかに鍵があるはず');}
+  return;}
  if(isWall(nx,ny)){tone(140,.08,'square',.06,100);P.lungeX=dx*.14;P.lungeY=dy*.14;return;}
  P.x=nx;P.y=ny;tone(300+Math.random()*80,.05,'sine',.035,240);
  const idx=items.findIndex(i=>i.x===nx&&i.y===ny);
  if(idx>=0){const it=items[idx];items.splice(idx,1);pickup(it);}
+ const trap=traps.find(t=>t.x===nx&&t.y===ny&&!t.triggered);
+ if(trap)triggerTrap(trap);
+ if(P.hp<=0){afterPlayerTurn();return;}
  if(stairs&&nx===stairs.x&&ny===stairs.y){
   floor++;const bonus=200+floor*60;addScore(bonus,W/2,240);
   P.hp=Math.min(P.maxhp,P.hp+6);
   genFloor();sPow();doFlash('#8be9fd',.35);
   popup(W/2,210,'地下 '+floor+'階','#8be9fd',34);
   log('階段を降りた！ HP回復。魔界の霧が濃い…');
-  zenHappyT=Math.max(zenHappyT,.9);showChapter(floor);
+  if(floor>gear.bestFloor){gear.bestFloor=floor;saveGear();updateGearInfo();}
+  if(floor===8){log('地下8階「霧の書庫」。霧霊と矢の罠に注意！');gainShards(1,'地下8階到達');}
+  else if(floor===9){log('地下9階「鍵の回廊」。ページゴーレムがうろつく…');gainShards(1,'地下9階到達');}
+  else if(floor>10)log('地下'+floor+'階。地図の間の先も、霧は続いている…');
+  zenHappyT=Math.max(zenHappyT,.9);
+  if(floor===10)showStory('地下10階「地図の間」','piko',
+   ['霧縛のルクスが階段を封じてる！','ルクス「地図は渡さぬ…霧の命だ」'],5,'pinch');
+  else showChapter(floor);
   refreshHud();return;
  }
  afterPlayerTurn();
@@ -1408,6 +1673,17 @@ function pickup(it){
   burst(sp.x,sp.y,'#ff80ab',16,3,.8,-60);tone(660,.2,'sine',.12,990);log('ハートで回復！');}
  else if(it.kind==='weapon'){P.atk+=2;popup(sp.x,sp.y-26,'⚔ 攻撃+2','#ffcc80',19);sPow();log('強い武器を手に入れた！ 攻撃'+P.atk);}
  else if(it.kind==='armor'){P.def+=1;popup(sp.x,sp.y-26,'🛡 防御+1','#8be9fd',19);sPow();log('頑丈な鎧を手に入れた！ 防御'+P.def);}
+ else if(it.kind==='key'){P.keys=(P.keys||0)+1;popup(sp.x,sp.y-26,'🔑 鍵+1','#ffe082',20);sPow();
+  burst(sp.x,sp.y,'#ffd54f',18,3.4);log('宝物庫の鍵を手に入れた！（所持'+P.keys+'）');}
+ else if(it.kind==='shard'){gainShards(1,'深層の敵');burst(sp.x,sp.y,'#b9f6ff',16,3.4);}
+ else if(it.kind==='chest'||it.kind==='vaultChest'){
+  const vault=it.kind==='vaultChest';
+  const g=(vault?70:35)+floor*10+randi(0,20);P.gold+=g;addScore(g,sp.x,sp.y-26);
+  if(vault)P.potions+=1;
+  sPow();burst(sp.x,sp.y,'#ffd54f',30,4.2);doFlash('#ffd54f',.25);
+  popup(sp.x,sp.y-44,(vault?'宝物庫の宝箱！ ':'宝箱！ ')+'金貨'+g,'#ffe082',20);
+  log((vault?'宝物庫の宝箱':'宝箱')+'を開けた！ 金貨'+g+(vault?'・薬+1':''));
+  gainShards(vault?2:1,vault?'宝物庫の宝箱':'宝箱');}
  refreshHud();
 }
 function usePotion(){
@@ -1672,8 +1948,83 @@ function drawItemIcon(it,sp){
   drawSparkle(x+8.4,y-8.4,5.4,'#ffe082',tGlobal*3);
  }else if(it.kind==='armor'){
   drawWoodShield(x,y,10.6,1);
+ }else if(it.kind==='chest'||it.kind==='vaultChest'){
+  const vault=it.kind==='vaultChest';
+  ctx.save();ctx.translate(x,y);
+  const bg=ctx.createLinearGradient(-12,-8,12,12);
+  bg.addColorStop(0,vault?'#a9713a':'#8a5f33');bg.addColorStop(1,'#4e2f16');
+  ctx.fillStyle=bg;ctx.strokeStyle='#2e1a08';ctx.lineWidth=1.8;
+  rr(-12,-2,24,13,3);ctx.fill();ctx.stroke();
+  ctx.beginPath();ctx.moveTo(-12,-2);ctx.quadraticCurveTo(0,-15,12,-2);ctx.closePath();
+  ctx.fillStyle=vault?'#c98f3d':'#a9713a';ctx.fill();ctx.stroke();
+  ctx.fillStyle=vault?'#ffd54f':'#c98f3d';
+  ctx.fillRect(-12,-3.4,24,3);ctx.fillRect(-2.4,-11,4.8,22);
+  ctx.strokeStyle='rgba(46,26,8,.7)';ctx.lineWidth=1;
+  ctx.strokeRect(-2.4,-11,4.8,22);
+  circle(0,1,3.6);ctx.fillStyle='#ffe082';ctx.fill();ctx.stroke();
+  ctx.fillStyle='#5d3a1a';circle(0,.4,1.3);ctx.fill();ctx.fillRect(-.8,.4,1.6,2.6);
+  if(vault)drawStarShape(0,-8.6,3.4,0,'#fff3c4');
+  drawSparkle(11,-11,5,'#ffe082',tGlobal*3+it.ph);
+  ctx.restore();
+ }else if(it.kind==='key'){
+  ctx.save();ctx.translate(x,y);ctx.rotate(-.6+Math.sin(tGlobal*3+it.ph)*.12);
+  ctx.strokeStyle='#ffb300';ctx.lineWidth=3.4;ctx.lineCap='round';
+  circle(-6,-4,5);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(-2.4,-.6);ctx.lineTo(9,8);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(5.4,4.6);ctx.lineTo(9.4,2.6);
+  ctx.moveTo(8,7);ctx.lineTo(12,5);ctx.stroke();
+  ctx.strokeStyle='rgba(255,243,196,.9)';ctx.lineWidth=1.2;
+  circle(-6,-4,5);ctx.stroke();
+  ctx.restore();
+  drawSparkle(x+9,y-10,4.6,'#ffe082',tGlobal*3.4);
+ }else if(it.kind==='shard'){
+  drawStarShape(x,y,10,tGlobal*1.6,'#b9f6ff');
+  drawSparkle(x+8,y-9,5,'#fff',tGlobal*4);
  }
 }
+/* 罠の描画: 近づくと見える。作動後は跡が残る */
+function drawTrap(sp,t){
+ const near=Math.hypot(t.x-P.x,t.y-P.y)<=3.5;
+ if(!t.triggered&&!t.revealed&&!near)return;
+ ctx.save();ctx.translate(sp.x,sp.y);
+ if(t.kind==='spike'){
+  ctx.fillStyle=t.triggered?'rgba(38,30,58,.9)':'rgba(58,44,84,.92)';
+  rr(-13,4,26,8,2);ctx.fill();
+  ctx.strokeStyle='rgba(255,213,79,.5)';ctx.lineWidth=1;rr(-13,4,26,8,2);ctx.stroke();
+  const up=t.triggered?11:7+Math.sin(tGlobal*4+t.ph)*1.4;
+  [-9,-3,3,9].forEach(off=>{
+   const g=ctx.createLinearGradient(off-up*.3,5,off+up*.3,5-up);
+   g.addColorStop(0,'#78909c');g.addColorStop(1,'#eceff1');
+   ctx.fillStyle=g;ctx.beginPath();
+   ctx.moveTo(off-3,5);ctx.lineTo(off,5-up);ctx.lineTo(off+3,5);ctx.closePath();ctx.fill();});
+ }else{
+  /* 矢の罠: 床の圧力板と壁側の矢穴の印 */
+  ctx.fillStyle=t.triggered?'rgba(38,30,58,.9)':'rgba(84,52,44,.94)';
+  rr(-11,-11,22,22,3);ctx.fill();
+  ctx.strokeStyle='rgba(255,138,101,.75)';ctx.lineWidth=1.4;rr(-11,-11,22,22,3);ctx.stroke();
+  ctx.strokeStyle='#ffab91';ctx.lineWidth=2;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(-6*t.dir,0);ctx.lineTo(6*t.dir,0);
+  ctx.moveTo(2*t.dir,-4);ctx.lineTo(6*t.dir,0);ctx.lineTo(2*t.dir,4);ctx.stroke();
+  if(!t.triggered)drawSparkle(9,-10,4,'#ffab91',tGlobal*3+t.ph);
+ }
+ ctx.restore();}
+/* 鍵付き扉: 石枠+鉄扉+金の鍵穴、隙間から紫霧 */
+function drawLockedDoor(sx,sy,vis){
+ const cx=sx+TILE/2,cy=sy+TILE/2;
+ ctx.fillStyle='#241e42';ctx.fillRect(sx,sy,TILE,TILE);
+ const g=ctx.createLinearGradient(sx+4,sy,sx+TILE-4,sy+TILE);
+ g.addColorStop(0,'#6d4c41');g.addColorStop(.55,'#4e342e');g.addColorStop(1,'#2a1a2e');
+ ctx.fillStyle=g;rr(sx+4,sy+1.5,TILE-8,TILE-3,5);ctx.fill();
+ ctx.strokeStyle='#8a5a12';ctx.lineWidth=2;rr(sx+4,sy+1.5,TILE-8,TILE-3,5);ctx.stroke();
+ ctx.strokeStyle='rgba(20,10,6,.65)';ctx.lineWidth=1.2;
+ [-6,0,6].forEach(off=>{ctx.beginPath();ctx.moveTo(cx+off,sy+3);ctx.lineTo(cx+off,sy+TILE-3);ctx.stroke();});
+ ctx.fillStyle='#37474f';ctx.fillRect(sx+4,sy+6,TILE-8,3.4);ctx.fillRect(sx+4,sy+TILE-9.4,TILE-8,3.4);
+ ctx.fillStyle='rgba(124,58,190,'+(.28+.18*Math.sin(tGlobal*3.2))+')';
+ ell(cx,sy+TILE-2.4,11,3);ctx.fill();
+ circle(cx,cy,4.6);ctx.fillStyle='#ffd54f';ctx.fill();
+ ctx.strokeStyle='#8a5a12';ctx.lineWidth=1.2;circle(cx,cy,4.6);ctx.stroke();
+ ctx.fillStyle='#4a2600';circle(cx,cy-1,1.6);ctx.fill();ctx.fillRect(cx-1,cy-1,2,3.6);
+ if(!vis){ctx.fillStyle='rgba(10,10,34,.52)';ctx.fillRect(sx,sy,TILE,TILE);}}
 /* 空の世界観: 井戸の上から差す光の柱と舞う羽根（地下1階） */
 function drawSkyFeather(x,y,sz,rot,alpha){
  ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.globalAlpha=alpha;
@@ -1737,7 +2088,7 @@ function drawWellSky(){
    気配が地下の闇の右端にもうっすら漂う。左はピコの黄金の明かり、右の
    闇の一角に黒い魔城・赤い稲妻・紫霧・枯れ木の根・黒い浮島・翼ある
    魔物の影を小さく描く。階層が深いほど（地下7階で最大）少し濃くなる。 */
-function demonApproach(){return clamp((floor-1)/6,0,1);}
+function demonApproach(){return clamp((floor-1)/9,0,1);} /* 地下10階で最大 */
 function drawDemonRealm(){
  const d=demonApproach(),k=.3+.7*d;
  ctx.save();
@@ -1862,13 +2213,16 @@ function draw(){
     circle(sx+8+tileSeed(gx,gy,33)*14,sy+8+tileSeed(gx,gy,35)*14,2.2);ctx.fill();}
    continue;}
   const wall=!inMap||grid[gy][gx]===1;
-  if(wall){
+  if(inMap&&lockedDoor&&!lockedDoor.open&&gx===lockedDoor.x&&gy===lockedDoor.y){
+   drawLockedDoor(sx,sy,vis);
+  }else if(wall){
    const face=inMap&&gy+1<GH&&grid[gy+1][gx]===0;
    drawWallTile(sx,sy,gx,gy,vis,face);
   }else{
    drawFloorTile(sx,sy,gx,gy,vis);
   }
  }
+ traps.forEach(t=>{if(explored[t.y][t.x]&&visible(t.x,t.y))drawTrap(screenPos(t.x,t.y),t);});
  drawWellSky();
  /* stairs: worn stone steps descending into blue dark */
  if(stairs&&explored[stairs.y][stairs.x]){
@@ -1885,26 +2239,41 @@ function draw(){
    ctx.fillRect(sp.x-ww/2,yy,ww,1.3);}
   ctx.fillStyle='rgba(90,180,255,.14)';rr(sp.x-12,sp.y+6,24,7,3);ctx.fill();
   if(visible(stairs.x,stairs.y))drawSparkle(sp.x+11,sp.y-13,8,'#8be9fd',tGlobal*2.6);
+  if(bossSealed){ctx.save();
+   ctx.fillStyle='rgba(124,58,190,'+(.34+.14*Math.sin(tGlobal*3.4))+')';
+   circle(sp.x,sp.y,17);ctx.fill();
+   ctx.strokeStyle='rgba(206,147,216,.9)';ctx.lineWidth=2;circle(sp.x,sp.y,17);ctx.stroke();
+   txtO('霧の封印',sp.x,sp.y-24,12,'#ce93d8');ctx.restore();}
  }
  items.forEach(it=>{if(!explored[it.y][it.x])return;
   drawItemIcon(it,screenPos(it.x,it.y));});
  /* enemies (only when visible), chibi with textured gear */
  enemies.forEach(e=>{if(!visible(e.x,e.y))return;
   const sp=screenPos(e.rx+e.lungeX,e.ry+e.lungeY);
-  const b=ETYPES[e.type],r=b.boss?19:14.5;
+  const b=ETYPES[e.type],r=e.type===8?21:(b.boss?19:14.5);
+  if(e.type===8){ctx.save(); /* ルクスを包むヴェルノクスの紫霧 */
+   const ag=ctx.createRadialGradient(sp.x,sp.y-6,4,sp.x,sp.y-6,52);
+   ag.addColorStop(0,'rgba(149,117,205,.42)');ag.addColorStop(1,'rgba(74,20,140,0)');
+   ctx.fillStyle=ag;circle(sp.x,sp.y-6,52);ctx.fill();
+   ctx.fillStyle='rgba(124,58,190,.3)';
+   for(let i=0;i<3;i++){ell(sp.x+Math.sin(tGlobal*2.2+i*2.1)*26,sp.y+12+i*5,22,6);ctx.fill();}
+   ctx.restore();}
   if(e.type===0)drawShizuku(sp.x,sp.y-3,r,e);
   else if(e.type===1)drawBat(sp.x,sp.y-3,r,e);
-  else if(e.type===2)drawKarakara(sp.x,sp.y-3,r,e);
+  else if(e.type===2||e.type===8)drawKarakara(sp.x,sp.y-3,r,e);
   else if(e.type===3)drawMage(sp.x,sp.y-3,r,e);
+  else if(e.type===6)drawMistSpirit(sp.x,sp.y-3,r,e);
+  else if(e.type===7)drawBookGolem(sp.x,sp.y-3,r,e);
   else drawMogura(sp.x,sp.y-3,b.boss?r:r*1.18,e,b.boss);
-  if(e.hp<e.maxhp)bar(sp.x-15,sp.y-(b.boss?44:40),30,5.5,e.hp/e.maxhp,'#ef5350','#ff8a65');
-  if(b.boss)txtO('番人',sp.x,sp.y-54,12.5,'#ffe082');});
+  if(e.hp<e.maxhp)bar(sp.x-(b.boss?22:15),sp.y-(e.type===8?50:(b.boss?44:40)),b.boss?44:30,5.5,e.hp/e.maxhp,'#ef5350','#ff8a65');
+  if(e.type===8)txtO('霧縛のルクス',sp.x,sp.y-62,13,'#ce93d8');
+  else if(b.boss)txtO('番人',sp.x,sp.y-54,12.5,'#ffe082');});
  projectiles.forEach(p=>drawSparkle(p.x,p.y,13,'#b388ff',tGlobal*8));
  /* hero + companion, warm lantern light pool */
  const hp2=screenPos(P.rx+P.lungeX,P.ry+P.lungeY);
  const pikoX=hp2.x-42,pikoY=hp2.y-38;
  ctx.save();ctx.globalCompositeOperation='lighter';
- const poolR=wingsEquipped()?238:212;
+ const poolR=(wingsEquipped()?238:212)+gear.lantern*16;
  const pool=ctx.createRadialGradient(pikoX,pikoY,6,pikoX,pikoY,poolR);
  pool.addColorStop(0,'rgba(255,208,110,.4)');pool.addColorStop(.5,'rgba(255,166,64,.16)');
  pool.addColorStop(1,'rgba(255,140,40,0)');
@@ -1928,7 +2297,7 @@ function draw(){
   ctx.fillStyle='#ffe9b8';circle(dx,dy,hash(i+2)*1.5+.6);ctx.fill();}
  ctx.restore();ctx.globalAlpha=1;
  /* darkness: lantern range against the deep dark */
- const vg=ctx.createRadialGradient(pikoX,pikoY,54,pikoX,pikoY,wingsEquipped()?384:352);
+ const vg=ctx.createRadialGradient(pikoX,pikoY,54,pikoX,pikoY,(wingsEquipped()?384:352)+gear.lantern*18);
  vg.addColorStop(0,'rgba(24,18,58,0)');vg.addColorStop(.42,'rgba(24,18,58,.10)');
  vg.addColorStop(.72,'rgba(18,14,52,.5)');vg.addColorStop(1,'rgba(8,6,34,.84)');
  ctx.fillStyle=vg;ctx.fillRect(0,VIEW_Y,W,H-VIEW_Y);
@@ -1945,7 +2314,7 @@ function draw(){
  ctx.fillStyle='rgba(0,0,0,.5)';ctx.fillRect(0,VIEW_Y-1,W,1);
  drawStarShape(24,21,8,0,'#ffb300');
  txt('地下'+floor+'階',38,22,17,'#8be9fd','left');
- txt('Lv'+P.level+'　攻'+P.atk+'　防'+P.def+'　金'+P.gold+'　薬'+P.potions,W-16,22,14.5,'#fff','right');
+ txt('Lv'+P.level+' 攻'+P.atk+' 防'+P.def+' 金'+P.gold+' 薬'+P.potions+' 鍵'+(P.keys||0)+' ✨'+gear.shards,W-16,22,13.5,'#fff','right');
  bar(16,38,210,16,P.hp/P.maxhp,P.hp/P.maxhp<.3?'#ef5350':'#66bb6a',P.hp/P.maxhp<.3?'#ff8a65':'#aed581');
  txt('HP '+Math.max(0,P.hp)+' / '+P.maxhp,121,46.5,12.5,'#fff');
  bar(236,38,168,16,P.xp/(P.level*40),'#ba68c8','#7e57c2');
@@ -1961,6 +2330,10 @@ function draw(){
   ctx.fillRect(mmx+x*mm,mmy+y*mm,mm-.6,mm-.6);}
  if(stairs&&explored[stairs.y][stairs.x]){ctx.fillStyle='#29b6f6';
   ctx.fillRect(mmx+stairs.x*mm-1,mmy+stairs.y*mm-1,mm+2,mm+2);}
+ if(lockedDoor&&!lockedDoor.open&&explored[lockedDoor.y][lockedDoor.x]){
+  ctx.fillStyle='#ce93d8';ctx.fillRect(mmx+lockedDoor.x*mm-1,mmy+lockedDoor.y*mm-1,mm+2,mm+2);}
+ items.forEach(it=>{if((it.kind==='chest'||it.kind==='vaultChest'||it.kind==='key')&&explored[it.y][it.x]){
+  ctx.fillStyle='#ffd54f';ctx.fillRect(mmx+it.x*mm-.6,mmy+it.y*mm-.6,mm+1.2,mm+1.2);}});
  ctx.fillStyle='#ffd54f';ctx.strokeStyle='#8a5a12';ctx.lineWidth=1.2;
  circle(mmx+P.x*mm+mm/2,mmy+P.y*mm+mm/2,3.8);ctx.fill();ctx.stroke();
  /* boon choice */
