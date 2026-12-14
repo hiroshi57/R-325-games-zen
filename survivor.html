@@ -45,6 +45,32 @@ canvas{display:block;width:100%;height:100%;border-radius:20px;box-shadow:0 20px
 #kvRow{display:flex;align-items:center;gap:10px;text-align:left;max-width:100%}
 #keyVisual{width:64px;height:80px;object-fit:cover;border-radius:12px;border:2px solid rgba(255,209,102,.75);box-shadow:0 8px 22px rgba(0,0,0,.55),0 0 18px rgba(255,170,60,.35);flex:none}
 #kvText{display:flex;flex-direction:column;gap:3px;min-width:0}
+
+/* 開始画面レイアウト修正: 盤面内ではなく画面全体に表示し、
+   ロゴ上端とスタートボタンがスクロールなしで収まるようにする */
+#overlay{position:fixed;inset:0;z-index:50;border-radius:0;justify-content:flex-start;overflow-y:auto;gap:6px;padding:calc(10px + env(safe-area-inset-top)) 16px calc(12px + env(safe-area-inset-bottom))}
+#overlay>*{flex:none}
+#overlay>:first-child{margin-top:auto}
+#overlay>:last-child{margin-bottom:auto}
+#overlay h1{font-size:clamp(24px,7vw,34px);line-height:1.15;padding:2px 0}
+#overlay .btn{padding:11px 38px;font-size:17px}
+#overlay>#result:empty,#overlay>#newBest:empty{display:none}
+#overlay .zen-wings-ui{margin:2px auto 0!important}
+@media (max-height:700px){
+ #overlay{gap:4px;padding-top:calc(6px + env(safe-area-inset-top));padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+ #overlay h1{font-size:clamp(21px,6vw,28px)}
+ #overlay .btn{padding:9px 34px;font-size:16px}
+}
+@media (max-height:600px){
+ #overlay{gap:3px}
+ #overlay h1{font-size:clamp(19px,5.5vw,24px)}
+}
+
+#keyVisual{width:52px;height:65px}
+#storyBox{gap:3px}
+#ovText{font-size:13px;line-height:1.5}
+@media (max-height:700px){#storyBox p{font-size:11px;line-height:1.42}#ovText{font-size:12px;line-height:1.45}#keyVisual{width:44px;height:55px}}
+@media (max-height:600px){#keyVisual{display:none}#storyCv{width:min(272px,78vw)}}
 </style></head><body>
 <div id="top"><a href="index.html">← トップ</a><div class="ttl">Zen サバイバルアリーナ</div><button id="soundBtn">音 ON</button></div>
 <div id="hud">

@@ -45,6 +45,31 @@ canvas{display:block;width:100%;height:100%;border-radius:18px;box-shadow:0 18px
 #result{font-size:15px}
 #keyvisual{display:block;width:min(148px,46%);aspect-ratio:16/10;object-fit:cover;object-position:center 38%;border-radius:14px;border:2px solid rgba(255,213,79,.65);box-shadow:0 10px 26px rgba(0,0,0,.5),0 0 0 4px rgba(255,213,79,.12)}
 #keyvisual:not([src]){display:none}
+
+/* 開始画面レイアウト修正: 盤面内ではなく画面全体に表示し、
+   ロゴ上端とスタートボタンがスクロールなしで収まるようにする */
+#overlay{position:fixed;inset:0;z-index:50;border-radius:0;justify-content:flex-start;overflow-y:auto;gap:6px;padding:calc(10px + env(safe-area-inset-top)) 16px calc(12px + env(safe-area-inset-bottom))}
+#overlay>*{flex:none}
+#overlay>:first-child{margin-top:auto}
+#overlay>:last-child{margin-bottom:auto}
+#overlay h1{font-size:clamp(24px,7vw,34px);line-height:1.15;padding:2px 0}
+#overlay .btn{padding:11px 38px;font-size:17px}
+#overlay>#result:empty,#overlay>#newBest:empty{display:none}
+#overlay .zen-wings-ui{margin:2px auto 0!important}
+@media (max-height:700px){
+ #overlay{gap:4px;padding-top:calc(6px + env(safe-area-inset-top));padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+ #overlay h1{font-size:clamp(21px,6vw,28px)}
+ #overlay .btn{padding:9px 34px;font-size:16px}
+}
+@media (max-height:600px){
+ #overlay{gap:3px}
+ #overlay h1{font-size:clamp(19px,5.5vw,24px)}
+}
+
+#keyvisual{width:min(128px,40%)}
+#overlay p{font-size:12.5px;line-height:1.5}
+@media (max-height:700px){#overlay p{font-size:11.5px;line-height:1.42}#keyvisual{width:min(104px,34%)}}
+@media (max-height:600px){#keyvisual{display:none}}
 </style>
 </head>
 <body>
