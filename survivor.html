@@ -57,9 +57,9 @@ canvas{display:block;width:100%;height:100%;border-radius:20px;box-shadow:0 20px
 <div id="overlay"><h1 id="ovTitle">Zen<br>サバイバルアリーナ</h1>
 <div id="storyBox"><canvas id="storyCv" width="280" height="104"></canvas>
 <div id="kvRow"><img id="keyVisual" alt="Zen サバイバルアリーナ キービジュアル">
-<div id="kvText"><p class="synopsis">100年に一度の星屑アリーナ杯、開幕！<br>優勝賞品は願いが叶う星屑トロフィー。<br>空でつながる世界を羽ばたいて巡る日へ、<br>空へ帰る手がかりを求め、ゼンが挑む！</p>
-<p class="zenLine">ゼン「ぽよっと行こう！」</p>
-<p class="mimiiLine">実況ミミィ（ミミズク）「毒舌実況で応援するわよ！」</p></div></div>
+<div id="kvText"><p class="synopsis">100年に一度の星屑アリーナ杯、開幕！<br>空の国や森や海が広がる世界のはるか先、魔界地域から先兵が来た——<br>願いが叶う星屑トロフィーを狙う魔界の先兵を退け、<br>空へ帰る手がかりを求め、ゼンが挑む！</p>
+<p class="zenLine">ゼン「空の国は守る。ぽよっと行こう！」</p>
+<p class="mimiiLine">実況ミミィ（ミミズク）「魔界の先兵も毒舌実況で迎え撃つわよ！」</p></div></div>
 <p id="storyProgress"></p><p id="achProgress" style="color:#fde68a;font-weight:800;font-size:12px"></p></div>
 <p id="ovText">ドラッグで移動、攻撃は自動！<br>ジェムを集めてレベルアップ強化</p>
 <div id="result"></div><div id="newBest"></div>
@@ -123,7 +123,7 @@ var best=parseInt(localStorage.getItem('mg_best_survivor')||'0',10)||0;
 var CHAPTERS=['','第1章「開幕！もちもん軍団」','第2章「実況席のうわさ」','第3章「エリート襲来」','第4章「黒い星の影」','第5章「トロフィーの真実」'];
 var storyChapter=0;try{storyChapter=parseInt(localStorage.getItem('mg_story_survivor')||'0',10)||0;}catch(e){}
 var runChapter=0,bubbleQueue=[],bubbleCur=null,eliteCount=0,lastLevelBubble=-99999,levelQuipIdx=0;
-var GARON_TAUNTS=['まだ立っているとはな…！','闇に沈め、小さな星！','王の力、思い知れ！'];
+var GARON_TAUNTS=['まだ立っているとはな…！','魔界の霧に沈め、小さな星！','王の力、思い知れ！'];
 var LEVEL_QUIPS=['ぽよっと強くなった！','まだまだ、ここから！','星がキラキラしてる！'];
 function updateStoryProgress(){var el=$('storyProgress');if(!el)return;
  el.textContent=storyChapter>0?('これまでの物語: 第'+storyChapter+'章まで '+CHAPTERS[storyChapter]):'これまでの物語: まだ始まっていない…';}
@@ -132,8 +132,8 @@ function wingsCheck(){if(window.ZenWings){ZenWings.check();if(wingsRefresh)wings
 function unlockChapter(n){if(n>runChapter)runChapter=n;
  if(n>storyChapter){storyChapter=n;try{localStorage.setItem('mg_story_survivor',String(n));}catch(e){}updateStoryProgress();}
  wingsCheck();}
-function showBubble(who,text,dur){if(bubbleQueue.length>3)bubbleQueue.shift();
- bubbleQueue.push({who:who,text:text,dur:dur||3200,until:0});}
+function showBubble(who,text,dur,expr){if(bubbleQueue.length>3)bubbleQueue.shift();
+ bubbleQueue.push({who:who,text:text,dur:dur||3200,until:0,expr:expr||'normal'});}
 var state='ready',score=0,kills=0,timeMs=0,level=1,xp=0,xpNext=8,gemStreak=0;
 var player,enemies=[],bullets=[],missiles=[],gems=[],particles=[],popups=[],rings=[],zaps=[];
 var spawnAcc=0,shake=0,flash=0,hitstop=0,lastTs=0,keys={},joy=null,pendingLevels=0;
@@ -175,17 +175,17 @@ function start(){audio();reset();state='play';
  $('result').innerHTML='';$('newBest').textContent='';
  bgmNext=AC?AC.currentTime+.05:0;bgmStep=0;
  unlockChapter(1);popup(W/2,120,CHAPTERS[1],'#fde68a',19);
- showBubble('zen','星屑アリーナ杯、開幕！\nぽよっと行こう！');
- showBubble('mimii','実況はミミィ！空でつながる\n世界中から注目よ、ゼン！');}
+ showBubble('zen','星屑アリーナ杯、開幕！\n魔界の先兵、来るなら来い！',3200,'resolve');
+ showBubble('mimii','実況はミミィ！はるか先の魔界地域から\n先兵が来てるわよ、ゼン！');}
 function gameOver(){if(state!=='play')return;state='over';shake=16;flash=.4;sBoom();sOver();
  burst(player.x,player.y,'#5eead4',46,1.7);
  var newlyAch=recordAchievements();var isNew=score>best;if(isNew){best=score;localStorage.setItem('mg_best_survivor',String(best));}hud();
  $('ovTitle').textContent='ゲームオーバー';
  $('storyBox').style.display='none';$('wingsUi').style.display='';wingsCheck();
- var ending=timeMs>=300000?'トロフィーの真実に触れたゼン。だが黒い星の王ガロンとの決着は、まだついていない——'
-  :timeMs>=180000?'黒い星の影は濃くなるばかり。ゼンの願いが届く日は、次こそ——'
-  :timeMs>=60000?'うわさの真相は闇の中。ゼンの挑戦は、まだ終わらない——'
-  :'開幕早々の敗退…でも星の子の目は、もう次を見ている——';
+ var ending=timeMs>=300000?'トロフィーの真実に触れたゼン。だが魔界地域とガロンとの決着は、まだついていない——'
+  :timeMs>=180000?'遠くの魔界地域の影は濃くなるばかり。空の国を守るゼンの願いが届く日は、次こそ——'
+  :timeMs>=60000?'魔界の先兵のうわさは闇の中。ゼンの挑戦は、まだ終わらない——'
+  :'開幕早々の敗退…でも星の子の目は、はるか先の魔界地域を見ている——';
  var mimiiLine=kills>=100?'ミミィ実況「'+kills+'体撃破！大健闘よ、ゼン！」'
   :'ミミィ実況「ここで力尽きた…次こそ勝ちましょ！」';
  $('ovText').innerHTML=ending+'<br>'+mimiiLine;
@@ -307,21 +307,22 @@ function update(dt){
   if(mins>1.5&&Math.random()<.4&&enemies.length<130)spawnEnemy();
   if(mins>3&&Math.random()<.35&&enemies.length<130)spawnEnemy();}
  if(timeMs>=60000&&timeMs-dt<60000){unlockChapter(2);popup(W/2,120,CHAPTERS[2],'#fde68a',19);
-  showBubble('mimii','うわさよ…黒い星の王が\nトロフィーを狙ってるって！');
-  showBubble('zen','黒い星…？負けないよ、\nまだまだ、ここから！');}
+  showBubble('mimii','うわさよ…魔界の先兵を率いる\n黒い星の王がトロフィーを狙ってる！');
+  showBubble('zen','遠くの魔界から来たのか…？\n負けないよ、まだまだここから！',3200,'resolve');}
  if(timeMs>=180000&&timeMs-dt<180000){unlockChapter(4);popup(W/2,120,CHAPTERS[4],'#fde68a',19);
-  showBubble('mimii','空が暗い…黒い星の影が\nアリーナを覆ってきた！');}
+  showBubble('mimii','右の遠くに黒い魔城が見える…\n魔界地域の先兵が増えてきた！');
+  showBubble('zen','空の国は、守る！\n魔界の先兵は通さない！',3200,'resolve');}
  if(timeMs>=300000&&timeMs-dt<300000){unlockChapter(5);popup(W/2,120,CHAPTERS[5],'#fde68a',19);
-  showBubble('mimii','真実よ！トロフィーは星屑の\n心そのものだったの！');
-  showBubble('zen','願いは、みんなの笑顔だ！\n羽ばたいて、空へ届けよう！');}
+  showBubble('mimii','真実よ！トロフィーは星屑の\n心そのもの。魔界に渡せない！');
+  showBubble('zen','願いは、みんなの笑顔だ！\n羽ばたいて、空へ届けよう！',3200,'resolve');}
  if(Math.floor(timeMs/60000)!==Math.floor((timeMs-dt)/60000)&&timeMs>5000){
   popup(W/2,120,Math.floor(timeMs/60000)+'分経過！敵が強くなる','#fda4af',20);
   tone(196,.4,'sawtooth',.12,392);}
  if(Math.floor(timeMs/90000)!==Math.floor((timeMs-dt)/90000)&&timeMs>5000){
-  spawnEnemy('brute',true);popup(W/2,150,'⚠ 黒い星の王ガロン接近！','#fde68a',22);shake=Math.max(shake,7);
+  spawnEnemy('brute',true);popup(W/2,150,'⚠ 魔界の先兵ガロン接近！','#fde68a',22);shake=Math.max(shake,7);
   eliteCount++;unlockChapter(3);
   if(eliteCount===1){popup(W/2,182,CHAPTERS[3],'#fde68a',18);
-   showBubble('garon','ふはは！トロフィーは\nこのガロン様のものだ！',3600);}
+   showBubble('garon','ふはは！魔界の先兵として\nトロフィーはこのガロン様のものだ！',3600);}
   else showBubble('garon',GARON_TAUNTS[(eliteCount-2)%GARON_TAUNTS.length],2600);}
  /* weapons */
  var wp=player.weapons;
@@ -731,7 +732,7 @@ function drawZen(c,x,y,s,expr,t,face,walk,moving,attack){
  else if(blink){c.lineWidth=2.3;
   c.beginPath();c.moveTo(-9,-15.4);c.lineTo(-2.7,-15.4);
   c.moveTo(2.7,-15.4);c.lineTo(9,-15.4);c.stroke();}
- else{var eh=expr==='pinch'?3.9:4.8;
+ else{var eh=expr==='pinch'?3.9:(expr==='resolve'?4.1:4.8);
   [-5.8,5.8].forEach(function(ex){
    c.fillStyle='#fffaf0';ell(c,ex,-15,3.55,eh);c.fill();
    c.fillStyle=lin(c,ex,-15-eh,ex,-15+eh,[[0,'#3a1c05'],[.38,'#7c3f10'],
@@ -750,7 +751,10 @@ function drawZen(c,x,y,s,expr,t,face,walk,moving,attack){
    c.lineTo(ex+(ex<0?-4.7:4.7),-18.7);c.stroke();});}
  /* brows */
  c.strokeStyle='rgba(90,52,16,.9)';c.lineWidth=1.8;
- if(expr==='pinch'){
+ if(expr==='resolve'){c.lineWidth=2.2;
+  c.beginPath();c.moveTo(-9.4,-19.8);c.lineTo(-2.6,-17.7);
+  c.moveTo(9.4,-19.8);c.lineTo(2.6,-17.7);c.stroke();}
+ else if(expr==='pinch'){
   c.beginPath();c.moveTo(-9.4,-18.9);c.quadraticCurveTo(-5.8,-20.5,-2.5,-18.6);
   c.moveTo(2.5,-18.6);c.quadraticCurveTo(5.8,-20.5,9.4,-18.9);c.stroke();
   c.fillStyle=rad(c,14,-21,1,6,[[0,'#e1f5fe'],[1,'#29b6f6']]);
@@ -770,6 +774,8 @@ function drawZen(c,x,y,s,expr,t,face,walk,moving,attack){
   c.beginPath();c.ellipse(0,-7.6+mh*.45,mw,mh,0,0,6.283);c.fill();
   c.fillStyle='#ff8a80';ell(c,0,-7.6+mh*1.05,mw*.6,mh*.45);c.fill();
   c.fillStyle='#fff';c.fillRect(-mw*.78,-7.6-mh*.32,mw*1.56,1.6);}
+ else if(expr==='resolve'){c.lineWidth=2.3;c.lineCap='round';
+  c.beginPath();c.moveTo(-3.2,-6.9);c.lineTo(3.2,-6.9);c.stroke();}
  else{c.beginPath();
   c.moveTo(-3.7,-6.8);c.quadraticCurveTo(-1.9,-8.4,0,-6.8);
   c.quadraticCurveTo(1.9,-5.2,3.7,-6.8);c.stroke();}
@@ -1290,7 +1296,7 @@ function drawPlayer(t){
  ctx.save();ctx.translate(p.x,p.y);
  if(p.invuln>0&&Math.floor(t/70)%2===0)ctx.globalAlpha=.35;
  dropShadow(ctx,0,27,19,6,.42);
- var expr=p.hurtT>0?'hurt':(p.joyT>0?'joy':(p.hp/p.maxHp<.3?'pinch':'normal'));
+ var expr=p.hurtT>0?'hurt':(p.joyT>0?'joy':(p.hp/p.maxHp<.3?'pinch':((timeMs>=180000||enemies.some(function(e){return e.elite;}))?'resolve':'normal')));
  if(p.hurtT>0)ctx.rotate(-p.face*.13*(p.hurtT/300));
  var blv=p.weapons.bolt||1,bInt=Math.max(240,560-blv*55),bEl=bInt-p.boltT;
  var atk=(state==='play'&&bEl>=0&&bEl<230)?bEl/230:-1;
@@ -1318,7 +1324,7 @@ function drawBubble(t){
  ctx.beginPath();ctx.roundRect(bx,by,bw,bh,14);ctx.fill();ctx.stroke();
  ctx.beginPath();ctx.moveTo(bx+30,by+bh-2);ctx.lineTo(bx+22,by+bh+10);ctx.lineTo(bx+46,by+bh-2);
  ctx.closePath();ctx.fillStyle='rgba(8,18,32,.9)';ctx.fill();
- if(bubbleCur.who==='zen')drawZen(ctx,bx+27,by+bh/2+4,.58,'normal',t,1,0,false,-1);
+ if(bubbleCur.who==='zen')drawZen(ctx,bx+27,by+bh/2+4,.58,bubbleCur.expr||'normal',t,1,0,false,-1);
  else if(bubbleCur.who==='mimii')drawMimii(ctx,bx+27,by+bh/2+4,.62,t);
  else drawGaron(ctx,bx+27,by+bh/2+2,15,t,false);
  ctx.textAlign='left';
@@ -1339,7 +1345,7 @@ function drawStoryFaces(t){
   sctx.fillStyle=i%3?'#ffe082':'#80deea';
   starPath(sctx,px,py,2.6,t*.001+i);sctx.fill();}
  sctx.globalAlpha=1;
- drawZen(sctx,72,60,1,'joy',t,1,t*.012,true,-1);
+ drawZen(sctx,72,60,1,'resolve',t,1,t*.012,true,-1);
  drawMimii(sctx,202,58,1.02,t);
  sctx.font='900 13px sans-serif';sctx.textAlign='center';
  sctx.fillStyle='#ffd166';sctx.fillText('ゼン',72,101);
@@ -1553,6 +1559,132 @@ function drawSkyWorld(t,px){
   ctx.beginPath();ctx.moveTo(bx4-6.5,by4-flap3);
   ctx.quadraticCurveTo(bx4-2,by4+1.8,bx4,by4);
   ctx.quadraticCurveTo(bx4+2,by4+1.8,bx4+6.5,by4-flap3);ctx.stroke();});}
+/* 魔界地域: 空の国・森・海・雪山など多様な地域からなる世界のはるか先に
+   ある一地域。左の黄金光の空の国に対し、右の遠景の一角に黒い魔城・
+   赤い稲妻・紫霧・枯れ木・黒い浮島・翼ある魔物の影を小さく描く。
+   経過時間（5分で最大）で、遠くの魔界が少し大きく・濃く見える程度。 */
+function demonApproach(){return Math.min(1,timeMs/300000);}
+function drawDemonRealm(t,px){
+ var d=demonApproach(),k=.25+.75*d,baseY=148;
+ ctx.save();
+ /* 紫の侵食グラデーション（右端から左へ広がる） */
+ ctx.fillStyle=lin(ctx,W*(.90-.14*d),0,W,0,
+  [[0,'rgba(46,16,80,0)'],[.55,'rgba(46,16,80,'+(.18*k)+')'],
+   [1,'rgba(16,5,36,'+(.46*k)+')']]);
+ ctx.fillRect(-16,-16,W+32,212);
+ /* 黒い浮島（枯れ木と小尖塔つき、進行で左へ寄る） */
+ [[356,34,.52],[392,62,.42],[326,18,.34]].forEach(function(is,ii){
+  var ix=is[0]-d*(10+ii*4)-px*.02,iy=is[1]+Math.sin(t*.0012+ii*2.3)*2.2,sc=is[2]*(0.9+.18*d);
+  ctx.globalAlpha=.35+.35*d;ctx.fillStyle='#120a26';
+  ctx.beginPath();ctx.moveTo(ix-30*sc,iy);
+  ctx.quadraticCurveTo(ix-14*sc,iy+18*sc,ix,iy+32*sc);
+  ctx.quadraticCurveTo(ix+14*sc,iy+18*sc,ix+30*sc,iy);
+  ctx.quadraticCurveTo(ix,iy+6*sc,ix-30*sc,iy);ctx.closePath();ctx.fill();
+  ctx.strokeStyle='rgba(190,120,255,'+(.25+.4*d)+')';ctx.lineWidth=1.2;
+  ctx.beginPath();ctx.ellipse(ix,iy-1*sc,30*sc,5.5*sc,0,Math.PI*1.05,Math.PI*1.75);ctx.stroke();
+  ctx.strokeStyle='#0a0618';ctx.lineWidth=2*sc;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(ix-10*sc,iy-2*sc);ctx.lineTo(ix-13*sc,iy-16*sc);
+  ctx.moveTo(ix-12*sc,iy-11*sc);ctx.lineTo(ix-19*sc,iy-17*sc);
+  ctx.moveTo(ix-12.4*sc,iy-13*sc);ctx.lineTo(ix-6*sc,iy-19*sc);ctx.stroke();
+  ctx.fillStyle='#0a0618';
+  ctx.fillRect(ix+8*sc,iy-15*sc,7*sc,14*sc);
+  ctx.beginPath();ctx.moveTo(ix+6.4*sc,iy-15*sc);ctx.lineTo(ix+11.5*sc,iy-24*sc);
+  ctx.lineTo(ix+16.6*sc,iy-15*sc);ctx.closePath();ctx.fill();
+  ctx.fillStyle='rgba(255,64,64,'+(.55+.45*Math.abs(Math.sin(t*.004+ii*2)))+')';
+  ctx.fillRect(ix+10.4*sc,iy-10*sc,2.2*sc,3.2*sc);});
+ ctx.globalAlpha=1;
+ /* 遠くの翼ある魔物の影（右の空を漂う） */
+ for(var wi=0;wi<3;wi++){
+  var wx=W-10-((t*(.012+wi*.004)+wi*97)%(90+40*d))+wi*14;
+  var wy=26+wi*20+Math.sin(t*.002+wi*2.1)*4,ws=.55+wi*.18,flap=Math.sin(t*.016+wi*2.4)*7*ws;
+  ctx.globalAlpha=.25+.35*d;ctx.fillStyle='#0d0720';
+  ctx.beginPath();
+  ctx.moveTo(wx,wy);
+  ctx.quadraticCurveTo(wx-16*ws,wy-9*ws-flap,wx-27*ws,wy-3*ws-flap);
+  ctx.quadraticCurveTo(wx-17*ws,wy+2*ws,wx-11*ws,wy+5*ws);
+  ctx.quadraticCurveTo(wx-5*ws,wy+2*ws,wx-3*ws,wy+8*ws);
+  ctx.lineTo(wx,wy+5*ws);ctx.lineTo(wx+3*ws,wy+8*ws);
+  ctx.quadraticCurveTo(wx+5*ws,wy+2*ws,wx+11*ws,wy+5*ws);
+  ctx.quadraticCurveTo(wx+17*ws,wy+2*ws,wx+27*ws,wy-3*ws-flap);
+  ctx.quadraticCurveTo(wx+16*ws,wy-9*ws-flap,wx,wy);ctx.closePath();ctx.fill();
+  ell(ctx,wx,wy+1*ws,4.2*ws,6*ws);ctx.fill();
+  ctx.fillStyle='rgba(255,64,64,.9)';
+  ell(ctx,wx-1.6*ws,wy-1*ws,1*ws,1*ws);ctx.fill();
+  ell(ctx,wx+1.6*ws,wy-1*ws,1*ws,1*ws);ctx.fill();}
+ ctx.globalAlpha=1;
+ /* 黒い魔城シルエット（右端、進行で左へ寄り大きくなる） */
+ var cx=W+26-16*d-px*.02,sc=.46+.13*d;
+ ctx.globalAlpha=.38+.38*d;ctx.fillStyle='#0b0620';
+ ctx.beginPath(); /* 岩山 */
+ ctx.moveTo(cx-72*sc,baseY);ctx.lineTo(cx-40*sc,baseY-30*sc);
+ ctx.lineTo(cx+34*sc,baseY-34*sc);ctx.lineTo(cx+72*sc,baseY);ctx.closePath();ctx.fill();
+ [[-46,58,17],[-18,88,21],[16,72,18],[44,48,14]].forEach(function(tw){
+  var tx=cx+tw[0]*sc,th=tw[1]*sc,twid=tw[2]*sc,ty=baseY-26*sc;
+  ctx.fillRect(tx-twid/2,ty-th,twid,th+8*sc);
+  ctx.beginPath();ctx.moveTo(tx-twid/2-3*sc,ty-th);
+  ctx.lineTo(tx,ty-th-24*sc);ctx.lineTo(tx+twid/2+3*sc,ty-th);ctx.closePath();ctx.fill();
+  ctx.fillRect(tx-.8*sc,ty-th-31*sc,1.6*sc,8*sc);});
+ ctx.fillRect(cx-52*sc,baseY-52*sc,104*sc,28*sc); /* 城壁 */
+ for(var bx2=0;bx2<7;bx2++)ctx.fillRect(cx+(-50+bx2*15)*sc,baseY-58*sc,8*sc,7*sc);
+ ctx.globalAlpha=1;
+ /* 赤く光る窓と門 */
+ ctx.fillStyle='rgba(255,52,52,'+(.5+.5*Math.abs(Math.sin(t*.005)))+')';
+ [[-46,-72],[-18,-102],[16,-86],[44,-62],[-30,-44],[2,-46],[30,-42]].forEach(function(wn){
+  ctx.fillRect(cx+wn[0]*sc-1.6,baseY+wn[1]*sc,3.2,5);});
+ ctx.fillStyle='rgba(255,80,40,'+(.35+.4*d)+')';
+ ctx.beginPath();ctx.moveTo(cx-8*sc,baseY-24*sc);
+ ctx.quadraticCurveTo(cx,baseY-40*sc,cx+8*sc,baseY-24*sc);
+ ctx.lineTo(cx+8*sc,baseY);ctx.lineTo(cx-8*sc,baseY);ctx.closePath();ctx.fill();
+ /* 枯れ木（地平線右側、枝が左へ伸びる） */
+ ctx.strokeStyle='rgba(10,6,22,'+(.55+.45*d)+')';ctx.lineCap='round';
+ [[372,30],[394,40],[352,22]].forEach(function(tr,ti){
+  var tx2=tr[0]-d*8-px*.03,th2=tr[1]*(0.85+.2*d);
+  ctx.lineWidth=3.4;ctx.beginPath();
+  ctx.moveTo(tx2,baseY);ctx.quadraticCurveTo(tx2-3,baseY-th2*.55,tx2-7,baseY-th2);ctx.stroke();
+  ctx.lineWidth=2;
+  ctx.beginPath();
+  ctx.moveTo(tx2-4,baseY-th2*.62);ctx.lineTo(tx2-19,baseY-th2*.86);
+  ctx.moveTo(tx2-5.4,baseY-th2*.8);ctx.lineTo(tx2+8,baseY-th2*1.02);
+  ctx.moveTo(tx2-14,baseY-th2*.79);ctx.lineTo(tx2-22,baseY-th2*.98);
+  ctx.moveTo(tx2-2.6,baseY-th2*.42);ctx.lineTo(tx2+11,baseY-th2*.6);ctx.stroke();});
+ /* 紫霧の帯（地平線を左へ流れる） */
+ for(var mi=0;mi<6;mi++){
+  var mx=W+30-((t*(.02+mi*.005)+mi*83)%(110+60*d));
+  var my=122+mi*4.5+Math.sin(t*.0016+mi*1.8)*3,mw=36+hash1(mi*4.3)*30;
+  ctx.fillStyle='rgba(124,58,190,'+((.06+.12*d)*(1-mi*.09))+')';
+  ell(ctx,mx,my,mw,9+mi*1.4);ctx.fill();
+  ell(ctx,mx-mw*.5,my+4,mw*.6,7);ctx.fill();}
+ /* 赤い稲妻（進行で間隔が短くなる、二段光り） */
+ var period=6800-3600*d,ph=t%period;
+ if(ph<150||(ph>240&&ph<330)){
+  var lx=cx-18*sc,ly=baseY-140*sc;
+  ctx.save();ctx.globalAlpha=(ph<150?1:.65)*(.55+.45*d);
+  ctx.fillStyle='rgba(255,60,80,.09)';ctx.fillRect(W*.72,-16,W*.28+16,180);
+  ctx.strokeStyle='#ff3b4e';ctx.lineWidth=2.6;ctx.lineJoin='round';
+  ctx.shadowColor='#ff2244';ctx.shadowBlur=14;
+  ctx.beginPath();ctx.moveTo(lx,ly);
+  var pts=[[10,26],[-6,48],[12,72],[-4,96],[8,120],[-2,142]];
+  pts.forEach(function(pt){ctx.lineTo(lx+pt[0]*sc,ly+pt[1]*sc);});
+  ctx.stroke();
+  ctx.lineWidth=1.5;ctx.beginPath();
+  ctx.moveTo(lx+12*sc,ly+72*sc);ctx.lineTo(lx+30*sc,ly+94*sc);
+  ctx.lineTo(lx+24*sc,ly+112*sc);ctx.stroke();
+  ctx.restore();}
+ ctx.restore();}
+/* アリーナ床へ忍び寄る紫霧（右端から、進行で濃く左へ） */
+function drawDemonMist(t){
+ var d=demonApproach();if(d<=0&&timeMs<=0&&state!=='play')d=.12;
+ ctx.save();
+ ctx.fillStyle=lin(ctx,W*(.92-.12*d),182,W,H,
+  [[0,'rgba(88,28,150,0)'],[1,'rgba(58,16,110,'+(.08+.14*d)+')']]);
+ ctx.fillRect(0,182,W,H-182);
+ for(var i=0;i<5;i++){
+  var mx=W+40-((t*(.016+i*.004)+i*97)%(90+60*d));
+  var my=250+i*72+Math.sin(t*.0014+i*2)*6,mw=44+hash1(i*6.7)*34;
+  ctx.fillStyle='rgba(124,58,190,'+((.04+.08*d))+')';
+  ell(ctx,mx,my,mw,13);ctx.fill();
+  ell(ctx,mx-mw*.55,my+6,mw*.62,9);ctx.fill();}
+ ctx.restore();}
 function drawBackground(t){
  var px=player.x-W/2,py=player.y-H/2;
  /* --- sunset sky --- */
@@ -1597,6 +1729,7 @@ function drawBackground(t){
  ridge(162,40,px*.09+140,'rgba(74,46,96,.6)',47);
  drawDistantValley(t,px);
  drawSkyWorld(t,px); /* 浮島・雲海・鳥の群れ */
+ drawDemonRealm(t,px); /* 魔界地域（右の遠景の一角、経過時間で少し大きく） */
  /* --- spectator stands: tiered stone + crowd --- */
  var stOff=-px*.045;
  ctx.fillStyle=lin(ctx,0,138,0,182,[[0,'#866274'],[.5,'#5d4258'],[1,'#43304a']]);
@@ -1698,6 +1831,7 @@ function drawBackground(t){
  ctx.fillStyle=lin(ctx,0,182,W,H,[[0,'rgba(67,56,202,0)'],
   [.65,'rgba(67,56,202,.10)'],[1,'rgba(49,46,129,.24)']]);
  ctx.fillRect(-16,182,W+32,H-182);
+ drawDemonMist(t); /* 右端にうっすら漂う魔界の紫霧 */
  /* flower beds at the arena corners */
  drawFlowerPatch(-6,H-64,86,11,t);
  drawFlowerPatch(W-82,H-64,86,47,t);

@@ -49,7 +49,7 @@ canvas{display:block;width:100%;height:100%;border-radius:18px;box-shadow:0 18px
 <canvas id="cv"></canvas>
 <div id="overlay">
 <h1 id="ovTitle">Zen カードバトル</h1>
-<p id="ovText">星札（ほしふだ）トーナメント開幕！<br>師匠カメじいのもとで修行したゼンは、<br>ライバルのミラと競い、頂点を目指す。<br>会場は空の浮島――いつか翼で羽ばたいて、<br>空でつながった世界を自由に巡るのが夢。</p>
+<p id="ovText">空の国・森・海・砂漠・雪山・紅葉の谷…<br>いろんな地域からなる世界の、その先の一地域が魔界。<br>星札トーナメントの会場は空の浮島。<br>魔界から先兵が紛れ込んだと噂される中、<br>ゼンは師匠カメじいのもと、ライバルのミラと競う。</p>
 <div id="result"></div><div id="newBest"></div>
 <div id="wingsMount"></div>
 <button class="btn" id="startBtn">スタート</button>
@@ -299,20 +299,20 @@ const CARDS={
 };
 const REWARD_POOL=['heavy','flurry','aegis','heal','poison','weaken','draw','surge','power','drain','stun','bomb'];
 const ENEMIES=[
- {name:'スライムキング',kind:'slimeking',body:'#66bb6a',belly:'#c8e6c9',dark:'#2e7d32',hp:34,atk:6,opts:{crown:true},lose:'ぷるぷる…まいった！予選突破だ！'},
- {name:'つのモグラ',kind:'mole',body:'#8d6e63',belly:'#d7ccc8',dark:'#4e342e',hp:46,atk:8,opts:{horns:'#ffe0b2'},lose:'ほりほり…負けたでごわす'},
- {name:'よるコウモリ',kind:'bat',body:'#7e57c2',belly:'#d1c4e9',dark:'#4527a0',hp:40,atk:9,opts:{wings:'rgba(126,87,194,.75)'},lose:'キキッ…星の光に目がくらんだ…'},
- {name:'かさオバケ',kind:'umbrella',body:'#26a69a',belly:'#b2dfdb',dark:'#00695c',hp:58,atk:10,opts:{hat:'#00897b'},lose:'からかさ…参りました…'},
- {name:'ほのおキング',kind:'flameking',body:'#ef5350',belly:'#ffcdd2',dark:'#b71c1c',hp:95,atk:13,opts:{crown:true},lose:'ぐぬぬ…見事な一手だ！'},
+ {name:'スライムキング',kind:'slimeking',body:'#66bb6a',belly:'#c8e6c9',dark:'#2e7d32',hp:34,atk:6,opts:{crown:true},lose:'ぷるぷる…魔界へ退散だ！予選突破！'},
+ {name:'つのモグラ',kind:'mole',body:'#8d6e63',belly:'#d7ccc8',dark:'#4e342e',hp:46,atk:8,opts:{horns:'#ffe0b2'},lose:'ほりほり…魔界へ帰るでごわす'},
+ {name:'よるコウモリ',kind:'bat',body:'#7e57c2',belly:'#d1c4e9',dark:'#4527a0',hp:40,atk:9,opts:{wings:'rgba(126,87,194,.75)'},lose:'キキッ…紫霧が晴れていく…'},
+ {name:'かさオバケ',kind:'umbrella',body:'#26a69a',belly:'#b2dfdb',dark:'#00695c',hp:58,atk:10,opts:{hat:'#00897b'},lose:'からかさ…魔界へ参ります…'},
+ {name:'ほのおキング',kind:'flameking',body:'#ef5350',belly:'#ffcdd2',dark:'#b71c1c',hp:95,atk:13,opts:{crown:true},lose:'ぐぬぬ…先兵の務め、果たせなんだ！'},
 ];
 const MIRA={name:'ミラ',kind:'mira',body:'#8e24aa',belly:'#e1bee7',dark:'#4a148c',opts:{},lose:'やるじゃない、ゼン！本当に強くなったね！'};
 /* ---------- story: chapters (wave -> chapter) ---------- */
 const CHAPTERS={
- 1:{ch:1,head:'第1章「予選突破」空の浮島で星札大会、開幕！',line:'ぷるぷる！予選は通さないぞ！',sub:'カメじい「次の行動をよく見るんじゃ」'},
- 3:{ch:2,head:'第2章「ミラとの再会」ライバル登場',line:'ゼン、久しぶり。手加減しないよ！',sub:'カメじい「ミラは読みが鋭い。気をつけい」'},
- 5:{ch:3,head:'第3章「強敵の壁」会場が熱くなる',line:'がはは！ここからが本当の勝負だ！',sub:'カメじい「守りも攻めのうちじゃぞ」'},
- 8:{ch:4,head:'第4章「星札の記憶」カードが光る…',line:'キキッ…その星の光、懐かしい…',sub:'カメじい「星札が何か思い出しとるのう」'},
- 10:{ch:5,head:'第5章「決勝の舞台へ」決着の時！',line:'決勝で会えたね。全力で来なさい！',sub:'カメじい「空の果てまで、ぽよっと羽ばたくんじゃ、ゼン！」'},
+ 1:{ch:1,head:'第1章「予選突破」浮島の大会、開幕！',line:'ぷるぷる！予選は通さないぞ！',sub:'カメじい「魔界の先兵じゃ。行動を見るんじゃ」'},
+ 3:{ch:2,head:'第2章「ミラとの再会」遠くに魔城の影',line:'ゼン、久しぶり。手加減しないよ！',sub:'カメじい「勝った者が空の国の守り手じゃ」'},
+ 5:{ch:3,head:'第3章「強敵の壁」先兵が押し寄せる',line:'がはは！ここからが本当の勝負だ！',sub:'カメじい「紫霧が濃い。守りも攻めじゃ」'},
+ 8:{ch:4,head:'第4章「星札の記憶」光が霧を押し返す',line:'キキッ…その星の光、懐かしい…',sub:'カメじい「星札は魔界を退ける鍵じゃ」'},
+ 10:{ch:5,head:'第5章「決勝の舞台へ」魔城を背に決着！',line:'決勝で会えたね。空を守ろう！',sub:'カメじい「空の国を守るんじゃ、ゼン！」'},
 };
 const CH_TITLES=['','予選突破','ミラとの再会','強敵の壁','星札の記憶','決勝の舞台へ'];
 let storyChapter=parseInt(localStorage.getItem('mg_story_'+SLUG)||'0',10)||0;
@@ -321,7 +321,7 @@ function showBubble(head,who,line,sub,dur){bubble={head:head,who:who,line:line,s
 function storyWave(w){const c=CHAPTERS[w];if(!c)return;
  if(c.ch>storyChapter){storyChapter=c.ch;localStorage.setItem('mg_story_'+SLUG,String(storyChapter));
   if(window.ZenWings){ZenWings.check();ZenWings.refreshAll();}}
- showBubble(c.head,E?E.name.replace(' ★',''):'',c.line,c.sub,3.8);}
+ showBubble(c.head,E?E.name.replace(' ★',''):'',c.line,c.sub,3.8);setZenExpr('resolve',2.6);}
 function setZenExpr(e,dur){zenExpr=e;zenExprT=dur||1.1;}
 let P,E,deck,hand,discard,energy,maxEnergy,wave,turn,busy,reward,hover=-1;
 let eFlash=0,pFlash=0,eLunge=0,pLunge=0,projectiles=[],logMsg='';
@@ -386,11 +386,12 @@ function hurtPlayer(n,src){
  if(dmg>0){popup(112,168,'-'+dmg,'#ff8a80',24);burst(112,250,'#ef5350',14,3.4);doShake(6);sHurt();setZenExpr('hurt',.9);}
  refreshHud();
  if(P.hp<=0){P.hp=0;burst(112,260,'#ffca28',40,5);doFlash('#ef5350',.5);
-  schedule(.7,()=>endGame('ゲームオーバー',(src?src+'で':'')+'力尽きた… ウェーブ'+wave+'まで到達\n——星札はまだ、ゼンを待っている。\nカメじい「ほっほ、負けも修行のうちじゃ」\nゼン「まだまだ、ここから！」'));busy=true;}
+  schedule(.7,()=>endGame('ゲームオーバー',(src?src+'で':'')+'力尽きた… ウェーブ'+wave+'まで到達\n——魔界の先兵は、まだ浮島にいる。\nカメじい「ほっほ、負けも修行のうちじゃ」\nゼン「まだまだ、ここから！」'));busy=true;}
 }
 function winWave(){
  busy=true;setZenExpr('joy',2.2);
- showBubble('勝利！',E.name.replace(' ★',''),E.lose||'まいった…！','ゼン「ぽよっと行こう！次も勝つよ！」',3.2);
+ showBubble('勝利！',E.name.replace(' ★',''),E.lose||'まいった…！',
+  wave%5===0?'ゼン「先兵を退けた！まだまだ、ここから！」':'ゼン「ぽよっと行こう！次も勝つよ！」',3.2);
  const bonus=100+wave*30;addScore(bonus,210,300);
  burst(300,250,E.body,42,5.2);burst(300,250,'#ffe082',26,4.4);doShake(8);doFlash('#ffe082',.35);sPow();
  popup(W/2,120,'たおした！ +'+bonus,'#ffe082',28);
@@ -435,7 +436,7 @@ function endTurn(){
    const dmg=Math.max(0,(it.type==='big'?E.atk*2:E.atk)+E.str-E.weak);
    projectiles.push({x:270,y:250,tx:120,ty:250,t:0,color:'#ef5350',icon:'✦'});
    schedule(.2,()=>hurtPlayer(dmg,E.name+'の攻撃'));E.charge=false;
-  }else if(it.type==='charge'){E.charge=true;popup(300,185,'力をためた！','#ffcc80',19);tone(220,.4,'sawtooth',.09,440);burst(300,250,'#ffa726',14,2.4);}
+  }else if(it.type==='charge'){E.charge=true;setZenExpr('resolve',1.5);popup(300,185,'力をためた！','#ffcc80',19);tone(220,.4,'sawtooth',.09,440);burst(300,250,'#ffa726',14,2.4);}
   else if(it.type==='defend'){E.block+=10;popup(300,190,'ブロック +10','#8be9fd',18);tone(440,.2,'sine',.12,660);}
   else if(it.type==='buff'){E.str+=2;popup(300,185,'攻撃 +2','#ffcc80',19);burst(300,250,'#ffa726',14,3);}
   else if(it.type==='poison'){P.poison+=3;popup(112,185,'毒を受けた！','#b9f6ca',19);burst(112,250,'#9ccc65',16,3);sHurt();}
@@ -450,7 +451,7 @@ function chooseReward(i){
  if(wave%4===1&&wave>1){maxEnergy=Math.min(5,maxEnergy+1);popup(W/2,340,'最大コスト UP！','#8be9fd',20);}
  newEnemy();busy=false;turn=0;discard.push(...hand);hand=[];deck=shuffle(deck.concat(discard));discard=[];
  startTurn();refreshHud();popup(W/2,178,'ウェーブ '+wave,wave%5===0?'#ff8a80':'#ffe082',30);storyWave(wave);
- if(wave%5===0)popup(W/2,186,'★ 強敵あらわる ★','#ff8a80',17);
+ if(wave%5===0){popup(W/2,186,'★ 魔界の先兵あらわる ★','#ff8a80',17);setZenExpr('resolve',2.2);}
 }
 function cardRect(i,n){const cw=76,ch=112,gap=Math.min(84,(W-24)/Math.max(n,1));
  const total=gap*(n-1)+cw,x0=(W-total)/2;
@@ -796,6 +797,12 @@ function drawZen(x,y,r,expr,flash){
    ctx.fillStyle='#4fc3f7';ctx.beginPath();
    ctx.ellipse(r*.57,-r*.84+drip*r*.3,r*.055,r*.09,0,0,TAU);ctx.fill();
    ctx.fillStyle='rgba(255,255,255,.85)';circle(r*.55,-r*.88+drip*r*.3,r*.02);ctx.fill();}
+  else if(expr==='resolve'){ /* 決意：眉が上がり内側へ寄る＋口は真一文字 */
+   ctx.lineWidth=Math.max(2.9,r*.072);
+   [-1,1].forEach(sd=>{ctx.beginPath();
+    ctx.moveTo(sd*r*.36,-r*.84);ctx.lineTo(sd*r*.09,-r*.76);ctx.stroke();});
+   ctx.lineWidth=Math.max(2.6,r*.064);
+   ctx.beginPath();ctx.moveTo(-r*.11,-r*.3);ctx.lineTo(r*.11,-r*.3);ctx.stroke();}
   else{ctx.lineWidth=Math.max(2.3,r*.058);
    ctx.beginPath();ctx.arc(0,-r*.42,r*.14,Math.PI*.15,Math.PI*.85);ctx.stroke();}}
  ctx.strokeStyle='rgba(185,126,78,.85)';ctx.lineWidth=1.6;
@@ -1331,6 +1338,127 @@ function drawBubble(){
  ctx.restore();
 }
 
+
+/* ---------- 遠くの魔界（一地域）: 多様な地域からなる世界の先、遠景右の一角に小さく ----------
+   空の国・森・海・砂漠・雪山・紅葉の谷などがあり、魔界はその先の一地域。
+   ウェーブが進むほど少しだけ大きく・濃く見える程度に抑える。 */
+function demonK(){return clamp(((wave||1)-1)/9,0,1);} /* ウェーブ1=0 … 10=1 */
+function demonDeadTree(x,y,h,alpha,seed){
+ ctx.save();ctx.globalAlpha=alpha;ctx.strokeStyle='#160d26';ctx.lineCap='round';
+ const branch=(bx,by,ang,len,w,dep)=>{
+  const ex=bx+Math.cos(ang)*len,ey=by+Math.sin(ang)*len;
+  ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(bx,by);
+  ctx.quadraticCurveTo(bx+Math.cos(ang+.25)*len*.55,by+Math.sin(ang+.25)*len*.55,ex,ey);ctx.stroke();
+  if(dep<=0)return;
+  branch(ex,ey,ang-.42-hash(seed+dep)*.25,len*.68,Math.max(.8,w*.62),dep-1);
+  branch(ex,ey,ang+.34+hash(seed+dep*3)*.3,len*.6,Math.max(.8,w*.58),dep-1);};
+ branch(x,y,-Math.PI/2+(hash(seed)-.5)*.24,h*.52,Math.max(2,h*.07),3);
+ ctx.restore();}
+function demonCastle(cx,baseY,sc,alpha){
+ ctx.save();ctx.translate(cx,baseY);ctx.scale(sc,sc);ctx.globalAlpha=alpha;
+ ctx.fillStyle='#1d1433';ctx.beginPath();
+ ctx.moveTo(-58,0);ctx.lineTo(-40,-34);ctx.lineTo(38,-34);ctx.lineTo(58,0);ctx.closePath();ctx.fill();
+ ctx.fillStyle='rgba(120,70,180,.35)';ctx.beginPath();
+ ctx.moveTo(10,-34);ctx.lineTo(38,-34);ctx.lineTo(58,0);ctx.lineTo(22,0);ctx.closePath();ctx.fill();
+ const tower=(tx,tw,th,spire)=>{
+  ctx.fillStyle='#140c28';ctx.fillRect(tx-tw/2,-34-th,tw,th);
+  ctx.fillStyle='rgba(150,90,220,.28)';ctx.fillRect(tx+tw/2-3,-34-th,3,th);
+  for(let i=0;i<3;i++)ctx.fillRect(tx-tw/2+i*(tw/3),-34-th-6,tw/4.4,7);
+  ctx.fillStyle='#0d0720';ctx.beginPath();
+  ctx.moveTo(tx-tw/2-4,-34-th-4);ctx.lineTo(tx,-34-th-spire);ctx.lineTo(tx+tw/2+4,-34-th-4);
+  ctx.closePath();ctx.fill();
+  ctx.strokeStyle='rgba(255,90,90,.55)';ctx.lineWidth=1.4;ctx.beginPath();
+  ctx.moveTo(tx,-34-th-spire);ctx.lineTo(tx+tw/2+4,-34-th-4);ctx.stroke();
+  ctx.strokeStyle='#0d0720';ctx.lineWidth=2;ctx.beginPath();
+  ctx.moveTo(tx,-34-th-spire);ctx.lineTo(tx,-34-th-spire-11);ctx.stroke();
+  ctx.fillStyle='rgba(200,30,50,.9)';ctx.beginPath();
+  const fw=Math.sin(tGlobal*4+tx)*2;
+  ctx.moveTo(tx,-34-th-spire-11);ctx.lineTo(tx+11,-34-th-spire-8+fw*.4);
+  ctx.lineTo(tx,-34-th-spire-5);ctx.closePath();ctx.fill();};
+ tower(-34,24,58,34);tower(34,22,68,40);tower(0,34,88,48);
+ ctx.fillStyle='#140c28';ctx.fillRect(-46,-66,92,32);
+ for(let i=0;i<7;i++)ctx.fillRect(-46+i*13.4,-72,7,7);
+ const fl=.72+.28*Math.sin(tGlobal*7.3);
+ ctx.fillStyle='rgba(255,64,64,'+(.85*fl)+')';
+ [[0,-104],[-34,-72],[34,-82],[-16,-54],[14,-54],[0,-44]].forEach(p=>{
+  rr(p[0]-2.2,p[1]-4,4.4,8,2.2);ctx.fill();});
+ ctx.fillStyle='rgba(255,120,90,'+(.35*fl)+')';
+ [[0,-104],[34,-82]].forEach(p=>{circle(p[0],p[1],8);ctx.fill();});
+ ctx.restore();}
+function demonBlackIsland(x,y,sc,alpha,seed){
+ const bob=Math.sin(tGlobal*.6+seed)*2.6;
+ ctx.save();ctx.translate(x,y+bob);ctx.scale(sc,sc);ctx.globalAlpha=alpha;
+ ctx.fillStyle='#19102e';ctx.beginPath();
+ ctx.moveTo(-34,-4);ctx.lineTo(34,-4);ctx.lineTo(15,20);ctx.lineTo(0,38);ctx.lineTo(-17,18);
+ ctx.closePath();ctx.fill();
+ ctx.fillStyle='rgba(140,80,210,.30)';ctx.beginPath();
+ ctx.moveTo(6,-4);ctx.lineTo(34,-4);ctx.lineTo(15,20);ctx.lineTo(0,38);ctx.lineTo(3,12);
+ ctx.closePath();ctx.fill();
+ ctx.fillStyle='#241640';
+ ctx.beginPath();ctx.ellipse(0,-5,35,7,0,0,TAU);ctx.fill();
+ ctx.strokeStyle='rgba(190,120,255,.4)';ctx.lineWidth=1.6;
+ ctx.beginPath();ctx.ellipse(0,-5,34,6.6,0,Math.PI*1.05,Math.PI*1.75);ctx.stroke();
+ ctx.restore();
+ demonDeadTree(x-8*sc,y+bob-8*sc,34*sc,alpha,seed);}
+function demonSoftDot(x,y,rx,ry,rgb,a){
+ ctx.save();ctx.translate(x,y);ctx.scale(rx,ry);
+ const g=ctx.createRadialGradient(0,0,0,0,0,1);
+ g.addColorStop(0,'rgba('+rgb+','+a+')');g.addColorStop(1,'rgba('+rgb+',0)');
+ ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,1,0,TAU);ctx.fill();ctx.restore();}
+function drawDemonRegion(){
+ const k=demonK();
+ const cx=lerp(W-36,W-58,k),baseY=276,sc=lerp(.48,.66,k),alpha=lerp(.8,.97,k);
+ demonSoftDot(cx,baseY-48*sc,80+40*k,58+26*k,'120,60,190',.16+.14*k);
+ demonSoftDot(cx-24,baseY-14,54+24*k,24+10*k,'150,90,220',.10+.10*k);
+ for(let i=0;i<4;i++){
+  const fx=cx-40+i*24+Math.sin(tGlobal*.5+i*1.8)*7,fy=baseY-7-hash(i*3.1)*20;
+  demonSoftDot(fx,fy,28+14*k,9+5*k,'160,100,230',.10+.08*k);}
+ demonCastle(cx,baseY,sc,alpha);
+ demonDeadTree(cx-50*sc-7,baseY-2,48*sc,alpha*.9,7.3);
+ demonDeadTree(cx+52*sc+4,baseY-2,38*sc,alpha*.85,13.7);
+ demonBlackIsland(lerp(W-14,W-26,k),lerp(168,160,k),lerp(.46,.62,k),.72+.25*k,3.1);
+ if(k>.18)demonBlackIsland(lerp(W-84,W-100,k),lerp(112,107,k),
+  lerp(.3,.42,k),clamp((k-.18)*2.2,0,1)*.85,9.4);
+ const nD=2+Math.round(k*2);
+ ctx.save();ctx.fillStyle='rgba(16,8,34,'+(.55+.35*k)+')';
+ for(let i=0;i<nD;i++){
+  const a=tGlobal*(.32+i*.05)+i*2.2;
+  const dx=cx-12+Math.cos(a)*(32+i*12),dy=baseY-122*sc-24+Math.sin(a)*10-i*8;
+  const flap=Math.sin(tGlobal*9+i*2.1)*4,ws=8.5+i*1.5;
+  ctx.beginPath();
+  ctx.moveTo(dx-ws,dy-flap);ctx.quadraticCurveTo(dx-ws*.4,dy+2.6,dx,dy);
+  ctx.quadraticCurveTo(dx+ws*.4,dy+2.6,dx+ws,dy-flap);
+  ctx.quadraticCurveTo(dx+ws*.35,dy-1.4,dx,dy+2.2);
+  ctx.quadraticCurveTo(dx-ws*.35,dy-1.4,dx-ws,dy-flap);ctx.fill();
+  ctx.beginPath();ctx.ellipse(dx,dy+1.6,3.2,2.2,0,0,TAU);ctx.fill();
+  ctx.fillStyle='rgba(255,70,70,.85)';
+  circle(dx-1.2,dy+.8,.8);ctx.fill();circle(dx+1.2,dy+.8,.8);ctx.fill();
+  ctx.fillStyle='rgba(16,8,34,'+(.55+.35*k)+')';}
+ ctx.restore();
+ const cycle=lerp(7.5,4.6,k),cyc=Math.floor(tGlobal/cycle),ph=tGlobal-cyc*cycle;
+ if(ph<.16&&hash(cyc*7.31+2.7)>.3){
+  const bx=cx-9+(hash(cyc*3.7)-.5)*50,topY=baseY-170*sc-40;
+  const flick=ph<.06?1:ph<.1?.35:.8;
+  demonSoftDot(bx,topY+32,48,40,'255,50,70',.20*flick*(0.6+0.4*k));
+  ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+  const pts=[[bx,topY]];let px=bx,py=topY;
+  for(let i=0;i<5;i++){px+=(hash(cyc*11+i*3.3)-.5)*19;py+=12+hash(cyc*5+i)*7;pts.push([px,py]);}
+  ctx.strokeStyle='rgba(255,45,65,'+(.4*flick)+')';ctx.lineWidth=5;
+  ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.stroke();
+  ctx.strokeStyle='rgba(255,190,200,'+(.95*flick)+')';ctx.lineWidth=1.8;
+  ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.stroke();
+  ctx.strokeStyle='rgba(255,90,110,'+(.7*flick)+')';ctx.lineWidth=1.3;
+  ctx.beginPath();ctx.moveTo(pts[2][0],pts[2][1]);
+  ctx.lineTo(pts[2][0]+12,pts[2][1]+11);ctx.lineTo(pts[2][0]+8,pts[2][1]+20);ctx.stroke();
+  ctx.restore();}
+ ctx.save();
+ for(let i=0;i<8;i++){
+  const ex=cx-38+((hash(i*7.9)*80+tGlobal*(4+hash(i)*5))%80);
+  const ey=baseY-6-((hash(i*3.3)*64+tGlobal*(6+hash(i*2)*7))%70);
+  ctx.globalAlpha=(.25+.5*k)*(.5+.5*Math.sin(tGlobal*3+i*2));
+  ctx.fillStyle='#ff6a5e';circle(ex,ey,1.3+hash(i)*1.1);ctx.fill();}
+ ctx.restore();ctx.globalAlpha=1;}
+
 /* ---------- 星札トーナメント会場: dusk sky, castle, crowd, stone arena ---------- */
 function drawArena(){
  /* golden-hour sky: indigo zenith -> violet -> rose -> molten gold horizon */
@@ -1425,6 +1553,7 @@ function drawArena(){
   ctx.beginPath();ctx.moveTo(x,y-h2*.72);ctx.lineTo(x+8,y-h2*.28);ctx.lineTo(x-8,y-h2*.28);ctx.closePath();ctx.fill();
   ctx.strokeStyle='rgba(255,190,120,.4)';ctx.lineWidth=1.2;
   ctx.beginPath();ctx.moveTo(x,y-h2);ctx.lineTo(x-5.5,y-h2*.3);ctx.stroke();}
+ drawDemonRegion(); /* 遠景右の一角：魔界（一地域） */
  /* cliff-top castle: rock face, waterfall, lit windows, flags */
  ctx.save();ctx.translate(210,0);
  ctx.fillStyle=grad(-92,214,92,286,[[0,'#6a5a8e'],[.55,'#463a6e'],[1,'#2a2150']]);
@@ -1774,8 +1903,8 @@ refreshHud();
   +'<span>'+zenSvg+'<br><b style="color:#ffe082">ゼン</b></span>'
   +'<span>'+kameSvg+'<br><b style="color:#a5d6a7">師匠カメじい</b></span></span>'
   +'<span style="display:block;margin-top:8px;line-height:1.6;font-size:13.5px">'
-  +'星札（ほしふだ）トーナメント開幕！<br>師匠カメじいのもとで修行したゼンは、<br>ライバルのミラと競い、頂点を目指す。<br>会場は空の浮島――いつか翼で羽ばたいて、<br>空でつながった世界を自由に巡るのが夢。<br>'
-  +'<b style="color:#ffe082">ゼン「ぽよっと行こう！」</b><br>'
+  +'空の国・森・海・砂漠・雪山・紅葉の谷…<br>いろんな地域からなる世界の、その先の一地域が魔界。<br>星札トーナメントの会場は空の浮島。<br>魔界の先兵が紛れ込んだ中、ゼンはミラと競う。<br>'
+  +'<b style="color:#ffe082">ゼン「空の国は守る。ぽよっと行こう！」</b><br>'
   +'カメじい「ほっほ、ワシが師匠じゃ。読みを教えよう」<br>'
   +'<span style="color:#8be9fd">'+prog+'</span><br>'
   +'<span style="opacity:.8;font-size:12px">カードをタップして戦うデッキ構築バトル。敵の「次の行動」を見て攻めるか守るか選ぼう。勝つたびカードを1枚追加、HPが尽きたら終了。</span></span>';

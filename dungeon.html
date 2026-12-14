@@ -132,7 +132,7 @@ canvas{display:block;width:100%;height:100%;border-radius:18px;box-shadow:0 18px
 </svg>
 <div id="storyProgress">これまでの物語: まだ始まっていない</div>
 </div>
-<p id="ovText">村の井戸の底に、星の歴史を記した地下図書館が眠っている。<br>ゼンは失われた「帰り星の地図」を探して地下へ潜る。<br>井戸の上には空でつながる一つの世界——いつか羽ばたいて巡る日を夢見て。<br>深層では、地図を守る番人が何百年も待ち続けていた。<br><b>ゼン「ぽよっと行こう！」</b><br>相棒ピコ（ランタンの精）が暗闇を照らし、道案内するよ。<br><span style="opacity:.85">移動／スワイプで進み、敵にぶつかって攻撃。階段で深層へ、薬はQキー</span></p>
+<p id="ovText">空の国や森や海、雪山や紅葉の谷——いろんな地域からなる世界。<br>そのはるか先の魔界地域から来た先兵が、村の井戸の底の地下図書館にも入り込んだ。<br>ゼンは失われた「帰り星の地図」を探して地下へ潜る。<br>深層では、地図を守る番人が何百年も待ち続けていた。<br><b>ゼン「空の国は守る。ぽよっと行こう！」</b><br>相棒ピコ（ランタンの精）が暗闇を照らし、道案内するよ。<br><span style="opacity:.85">移動／スワイプで進み、敵にぶつかって攻撃。階段で深層へ、薬はQキー</span></p>
 <div id="result"></div><div id="newBest"></div>
 <div id="wingsMount"></div>
 <button class="btn" id="startBtn">スタート</button>
@@ -380,24 +380,24 @@ const ETYPES=[
 /* ---------- story: 地下探検編「忘れられた星の地下図書館」 ---------- */
 let storyMsg=null,zenHappyT=0,zenHurtT=0;
 const CHAPTERS={
- 1:{n:1,title:'井戸の底の扉',who:'zen',lines:['井戸の上は空でつながる世界…','その地図を探して、ぽよっと行こう！']},
- 2:{n:2,title:'カラカラ騎士の忠誠',who:'piko',lines:['カラカラ騎士は今も誓いを','守ってるの。気をつけて！']},
- 3:{n:3,title:'水没書庫のしずくたち',who:'piko',lines:['水没書庫だよ。しずくたちは','本の泡を守ってるんだって']},
- 5:{n:4,title:'番人の問い',who:'piko',lines:['番人の声…「帰りたい理由を、','言えるかい？」だって…！']},
- 7:{n:5,title:'地図の最後のページ',who:'zen',lines:['地図の最後のページが近い！','いつか翼で空を巡るためにも！']}};
+ 1:{n:1,title:'井戸の底の扉',who:'zen',expr:'resolve',lines:['遠くの魔界から先兵が来てる…','地図を探し、ぽよっと行こう！']},
+ 2:{n:2,title:'カラカラ騎士の忠誠',who:'piko',lines:['カラカラ騎士は誓いを守ってる','魔界の霧に惑わされてるの！']},
+ 3:{n:3,title:'水没書庫のしずくたち',who:'piko',lines:['水没書庫だよ。しずくたちは','魔界の霧から本を守ってるの']},
+ 5:{n:4,title:'番人の問い',who:'piko',lines:['番人の声…「魔界の先兵が来る今','帰りたい理由を言えるかい？」']},
+ 7:{n:5,title:'地図の最後のページ',who:'zen',expr:'resolve',lines:['地図の最後のページが近い！','空の国を守るため、進もう！']}};
 const CHAPTER_TITLES=['','井戸の底の扉','カラカラ騎士の忠誠','水没書庫のしずくたち','番人の問い','地図の最後のページ'];
 function storyChapterDone(){try{return clamp(parseInt(localStorage.getItem('mg_story_dungeon')||'0',10)||0,0,5);}catch(e){return 0;}}
 function updateStoryProgress(){const el=$('storyProgress');if(!el)return;const n=storyChapterDone();
  el.textContent=n>0?('これまでの物語: 第'+n+'章「'+CHAPTER_TITLES[n]+'」まで'):'これまでの物語: まだ始まっていない';}
 function recordChapter(n){if(n>storyChapterDone()){try{localStorage.setItem('mg_story_dungeon',String(n));}catch(e){}}updateStoryProgress();if(window.ZenWings){ZenWings.check();ZenWings.refreshAll();}}
-function showStory(title,who,lines,dur){storyMsg={title:title,who:who,lines:lines,t:0,dur:dur||4.2};}
+function showStory(title,who,lines,dur,expr){storyMsg={title:title,who:who,lines:lines,t:0,dur:dur||4.2,expr:expr||'happy'};}
 function showChapter(fl){const c=CHAPTERS[fl];if(!c)return;recordChapter(c.n);
- showStory('第'+c.n+'章「'+c.title+'」',c.who,c.lines,4.8);}
+ showStory('第'+c.n+'章「'+c.title+'」',c.who,c.lines,4.8,c.expr);}
 function storyGameOverText(){
- if(floor>=7)return '地図の最後のページに手が届きかけた…けれど番人の問いへの答えは、まだ見つからない。<br>ピコ「ゼン、起きて…！ 次こそ一緒に、答えを見つけよう」';
- if(floor>=5)return '番人の問いが暗闇に響いたまま消えていく…帰り星の地図は、まだ深層で待っている。<br>ピコ「大丈夫、道は覚えてるよ。もう一度潜ろう」';
- if(floor>=3)return '水没書庫の泡が、ピコの明かりを映して揺れた。地図への手がかりは、もう少し先にあるはず。<br>ピコ「しずくたちも心配してるよ。次はもっと深く行こう」';
- return '井戸の底の扉は静かに閉じた…けれど帰り星の地図の気配は、確かに地下から伝わってくる。<br>ピコ「ゼン、まだ終わりじゃないよ。ぽよっと、もう一回！」';}
+ if(floor>=7)return '地図の最後のページに手が届きかけた…魔界の先兵を退ける答えは、まだ見つからない。<br>ピコ「ゼン、起きて…！ 次こそ一緒に、答えを見つけよう」';
+ if(floor>=5)return '番人の問いと魔界の霧が暗闇に響いたまま消えていく…帰り星の地図は、まだ深層で待っている。<br>ピコ「大丈夫、道は覚えてるよ。もう一度潜ろう」';
+ if(floor>=3)return '水没書庫の泡が、ピコの明かりを映して揺れた。魔界の先兵の気配は、もう少し先にあるはず。<br>ピコ「しずくたちも心配してるよ。次はもっと深く行こう」';
+ return '井戸の底の扉は静かに閉じた…けれど遠くの魔界地域と帰り星の地図の気配は、確かに地下から伝わってくる。<br>ピコ「ゼン、まだ終わりじゃないよ。ぽよっと、もう一回！」';}
 updateStoryProgress();
 /* ---------- original characters: ゼン / ピコ / 敵 ---------- */
 function drawStarShape(x,y,r,rot,color){ctx.save();ctx.translate(x,y);ctx.rotate(rot||0);
@@ -640,7 +640,10 @@ function drawZen(x,y,r,expr,face,flash,moving,atk){
   [-1,1].forEach(s=>bigEye(s*ex,ey,r*.145,r*.215,look,'#8a5a24','#d99a4a'));
  }
  ctx.lineWidth=Math.max(1.8,r*.085);
- if(expr==='pinch'){
+ if(expr==='resolve'){ctx.strokeStyle='rgba(93,58,26,.95)';ctx.lineWidth=Math.max(2,r*.095);
+  ctx.beginPath();ctx.moveTo(-ex-r*.16,ey-r*.38);ctx.lineTo(-ex+r*.12,ey-r*.22);
+  ctx.moveTo(ex+r*.16,ey-r*.38);ctx.lineTo(ex-r*.12,ey-r*.22);ctx.stroke();
+ }else if(expr==='pinch'){
   ctx.beginPath();ctx.moveTo(-ex-r*.15,ey-r*.36);ctx.lineTo(-ex+r*.1,ey-r*.24);
   ctx.moveTo(ex+r*.15,ey-r*.36);ctx.lineTo(ex-r*.1,ey-r*.24);ctx.stroke();
   ctx.fillStyle='#81d4fa';const swy=hy-r*.42+((tGlobal*1.7)%1)*r*.4;
@@ -661,6 +664,8 @@ function drawZen(x,y,r,expr,face,flash,moving,atk){
   ctx.beginPath();
   for(let i=0;i<=4;i++){const px=look-r*.17+i*r*.085,py=hy+r*.52+(i%2?-r*.045:r*.045);
    i?ctx.lineTo(px,py):ctx.moveTo(px,py);}ctx.stroke();
+ }else if(expr==='resolve'){ctx.lineWidth=Math.max(2.1,r*.1);ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(look-r*.14,hy+r*.5);ctx.lineTo(look+r*.14,hy+r*.5);ctx.stroke();
  }else{
   ctx.beginPath();ctx.arc(look,hy+r*.36,r*.18,Math.PI*.16,Math.PI*.84);ctx.stroke();
  }
@@ -1178,7 +1183,7 @@ function drawStoryMsg(){
  ctx.beginPath();ctx.moveTo(bx+52,by+bh-1);ctx.lineTo(bx+66,by+bh+11);ctx.lineTo(bx+80,by+bh-1);
  ctx.closePath();ctx.fillStyle='rgba(255,248,225,.96)';ctx.fill();
  if(m.who==='piko')drawPiko(bx+30,by+bh/2,15,'happy');
- else drawZen(bx+32,by+bh/2+2,19,'happy',1,0,false);
+ else drawZen(bx+32,by+bh/2+2,19,m.expr||'happy',1,0,false);
  txt(m.title,bx+62,by+17,12.5,'#8a5a12','left');
  m.lines.forEach((l,i)=>txt(l,bx+62,by+38+i*19,13.5,'#3e2723','left'));
  ctx.restore();}
@@ -1267,7 +1272,7 @@ function startGame(){
  score=0;floor=1;turnCount=0;P=null;logs=[];boonChoice=null;timers=[];particles=[];popups=[];
  genFloor();state='play';hideOverlay();refreshHud();
  zenHappyT=0;zenHurtT=0;storyMsg=null;
- log('地下1階。階段を探して深層へ！');
+ log('地下1階。魔界の先兵に気をつけて深層へ！');
  popup(W/2,220,'地下 1階','#8be9fd',32);
  showChapter(1);
 }
@@ -1373,7 +1378,7 @@ function tryMove(dx,dy){
   P.hp=Math.min(P.maxhp,P.hp+6);
   genFloor();sPow();doFlash('#8be9fd',.35);
   popup(W/2,210,'地下 '+floor+'階','#8be9fd',34);
-  log('階段を降りた！ HP少し回復。敵が強くなる…');
+  log('階段を降りた！ HP回復。魔界の霧が濃い…');
   zenHappyT=Math.max(zenHappyT,.9);showChapter(floor);
   refreshHud();return;
  }
@@ -1681,12 +1686,152 @@ function drawWellSky(){
  ctx.beginPath();ctx.moveTo(sp.x-24,topY+15);ctx.lineTo(sp.x+24,topY+15);
  ctx.lineTo(sp.x,topY+34);ctx.closePath();ctx.fill();
  ctx.restore();
+ /* 光柱の右上: はるか先の魔界地域の紫霧と黒い浮島・魔城の影、時々赤い稲妻 */
+ ctx.save();
+ const mg=ctx.createLinearGradient(sp.x,0,sp.x+120,0);
+ mg.addColorStop(0,'rgba(88,28,150,0)');mg.addColorStop(1,'rgba(58,16,110,.34)');
+ ctx.fillStyle=mg;ctx.fillRect(sp.x,VIEW_Y,130,120);
+ ctx.fillStyle='rgba(124,58,190,.18)';
+ ell(sp.x+62,VIEW_Y+34,52,11);ctx.fill();
+ ell(sp.x+84,VIEW_Y+52,44,9);ctx.fill();
+ ctx.fillStyle='rgba(11,6,32,.78)';
+ ctx.beginPath();ctx.moveTo(sp.x+44,VIEW_Y+26);
+ ctx.quadraticCurveTo(sp.x+62,VIEW_Y+44,sp.x+76,VIEW_Y+52);
+ ctx.quadraticCurveTo(sp.x+92,VIEW_Y+42,sp.x+106,VIEW_Y+26);
+ ctx.quadraticCurveTo(sp.x+75,VIEW_Y+33,sp.x+44,VIEW_Y+26);ctx.closePath();ctx.fill();
+ ctx.fillRect(sp.x+66,VIEW_Y+8,13,20);ctx.fillRect(sp.x+84,VIEW_Y+14,9,14);
+ ctx.beginPath();ctx.moveTo(sp.x+64,VIEW_Y+8);ctx.lineTo(sp.x+72.5,VIEW_Y-4);
+ ctx.lineTo(sp.x+81,VIEW_Y+8);ctx.closePath();ctx.fill();
+ ctx.beginPath();ctx.moveTo(sp.x+82,VIEW_Y+14);ctx.lineTo(sp.x+88.5,VIEW_Y+4);
+ ctx.lineTo(sp.x+95,VIEW_Y+14);ctx.closePath();ctx.fill();
+ ctx.fillStyle='rgba(255,64,64,'+(.55+.45*Math.abs(Math.sin(tGlobal*3)))+')';
+ ctx.fillRect(sp.x+70.5,VIEW_Y+15,3,4.4);ctx.fillRect(sp.x+86.8,VIEW_Y+19,2.4,3.6);
+ if((tGlobal%6.4)<.14||((tGlobal%6.4)>.26&&(tGlobal%6.4)<.36)){
+  ctx.strokeStyle='#ff3b4e';ctx.lineWidth=2;ctx.lineJoin='round';
+  ctx.shadowColor='#ff2244';ctx.shadowBlur=10;
+  ctx.beginPath();ctx.moveTo(sp.x+72,VIEW_Y-4);
+  ctx.lineTo(sp.x+82,VIEW_Y+16);ctx.lineTo(sp.x+72,VIEW_Y+30);
+  ctx.lineTo(sp.x+84,VIEW_Y+52);ctx.stroke();ctx.shadowBlur=0;}
+ ctx.restore();
  for(let i=0;i<7;i++){
   const prog=((tGlobal*.07)+hash(i*5.1))%1;
   const fx=sp.x+Math.sin(tGlobal*1.3+i*2.1)*26+(hash(i*3.7)-.5)*36;
   const fy=VIEW_Y+24+prog*Math.max(40,sp.y-VIEW_Y-10);
   drawSkyFeather(fx,fy,6+hash(i*9.3)*4,Math.sin(tGlobal*1.8+i)*.7,.75*(1-prog*.55));}
 }
+/* 魔界地域: 多様な地域からなる世界のはるか先にある一地域。その先兵の
+   気配が地下の闇の右端にもうっすら漂う。左はピコの黄金の明かり、右の
+   闇の一角に黒い魔城・赤い稲妻・紫霧・枯れ木の根・黒い浮島・翼ある
+   魔物の影を小さく描く。階層が深いほど（地下7階で最大）少し濃くなる。 */
+function demonApproach(){return clamp((floor-1)/6,0,1);}
+function drawDemonRealm(){
+ const d=demonApproach(),k=.3+.7*d;
+ ctx.save();
+ /* 左端の黄金光（対比） */
+ let gg=ctx.createLinearGradient(0,0,W*.34,0);
+ gg.addColorStop(0,'rgba(255,190,90,.10)');gg.addColorStop(1,'rgba(255,190,90,0)');
+ ctx.fillStyle=gg;ctx.fillRect(0,VIEW_Y,W*.34,H-VIEW_Y);
+ /* 右からの紫の侵食 */
+ gg=ctx.createLinearGradient(W*(.88-.16*d),0,W,0);
+ gg.addColorStop(0,'rgba(46,16,80,0)');
+ gg.addColorStop(.55,'rgba(46,16,80,'+(.16*k)+')');
+ gg.addColorStop(1,'rgba(16,5,36,'+(.42*k)+')');
+ ctx.fillStyle=gg;ctx.fillRect(0,VIEW_Y,W,H-VIEW_Y);
+ /* 黒い浮島の影（闇の中、深層ほど左へ） */
+ [[386,250,.48],[410,360,.38]].forEach((is,ii)=>{
+  const ix=is[0]-d*(12+ii*6),iy=is[1]+Math.sin(tGlobal*1.1+ii*2.2)*3,sc=is[2]*(0.9+.18*d);
+  ctx.globalAlpha=.28+.38*d;ctx.fillStyle='#0d0724';
+  ctx.beginPath();ctx.moveTo(ix-34*sc,iy);
+  ctx.quadraticCurveTo(ix-15*sc,iy+20*sc,ix,iy+36*sc);
+  ctx.quadraticCurveTo(ix+15*sc,iy+20*sc,ix+34*sc,iy);
+  ctx.quadraticCurveTo(ix,iy+7*sc,ix-34*sc,iy);ctx.closePath();ctx.fill();
+  ctx.strokeStyle='rgba(190,120,255,'+(.2+.4*d)+')';ctx.lineWidth=1.2;
+  ctx.beginPath();ctx.ellipse(ix,iy-1*sc,34*sc,6*sc,0,Math.PI*1.05,Math.PI*1.75);ctx.stroke();
+  ctx.strokeStyle='#08051a';ctx.lineWidth=2.2*sc;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(ix-11*sc,iy-2*sc);ctx.lineTo(ix-15*sc,iy-18*sc);
+  ctx.moveTo(ix-14*sc,iy-12*sc);ctx.lineTo(ix-22*sc,iy-19*sc);
+  ctx.moveTo(ix-14.5*sc,iy-15*sc);ctx.lineTo(ix-7*sc,iy-21*sc);ctx.stroke();
+  ctx.fillStyle='#08051a';ctx.fillRect(ix+9*sc,iy-17*sc,8*sc,16*sc);
+  ctx.beginPath();ctx.moveTo(ix+7*sc,iy-17*sc);ctx.lineTo(ix+13*sc,iy-27*sc);
+  ctx.lineTo(ix+19*sc,iy-17*sc);ctx.closePath();ctx.fill();
+  ctx.fillStyle='rgba(255,64,64,'+(.5+.5*Math.abs(Math.sin(tGlobal*3.4+ii*2)))+')';
+  ctx.fillRect(ix+11.6*sc,iy-11*sc,2.6*sc,3.8*sc);});
+ ctx.globalAlpha=1;
+ /* 翼ある魔物の影（右の闇を漂う） */
+ for(let wi=0;wi<3;wi++){
+  const wx=W-8-((tGlobal*(13+wi*5)+wi*101)%(90+50*d))+wi*14;
+  const wy=190+wi*64+Math.sin(tGlobal*1.9+wi*2.1)*5,ws=.58+wi*.2;
+  const flap=Math.sin(tGlobal*13+wi*2.4)*7*ws;
+  ctx.globalAlpha=.22+.38*d;ctx.fillStyle='#0a0620';
+  ctx.beginPath();ctx.moveTo(wx,wy);
+  ctx.quadraticCurveTo(wx-17*ws,wy-10*ws-flap,wx-29*ws,wy-3*ws-flap);
+  ctx.quadraticCurveTo(wx-18*ws,wy+2*ws,wx-12*ws,wy+6*ws);
+  ctx.quadraticCurveTo(wx-5*ws,wy+2*ws,wx-3*ws,wy+9*ws);
+  ctx.lineTo(wx,wy+5*ws);ctx.lineTo(wx+3*ws,wy+9*ws);
+  ctx.quadraticCurveTo(wx+5*ws,wy+2*ws,wx+12*ws,wy+6*ws);
+  ctx.quadraticCurveTo(wx+18*ws,wy+2*ws,wx+29*ws,wy-3*ws-flap);
+  ctx.quadraticCurveTo(wx+17*ws,wy-10*ws-flap,wx,wy);ctx.closePath();ctx.fill();
+  ell(wx,wy+1*ws,4.4*ws,6.4*ws);ctx.fill();
+  ctx.fillStyle='rgba(255,64,64,.9)';
+  ell(wx-1.7*ws,wy-1*ws,1.05*ws,1.05*ws);ctx.fill();
+  ell(wx+1.7*ws,wy-1*ws,1.05*ws,1.05*ws);ctx.fill();}
+ ctx.globalAlpha=1;
+ /* 黒い魔城シルエット（右下の闇、深層ほど左へ寄り大きく） */
+ const cx=W+34-18*d,baseY=H+6,sc=.48+.13*d;
+ ctx.globalAlpha=.28+.42*d;ctx.fillStyle='#09051e';
+ ctx.beginPath();
+ ctx.moveTo(cx-78*sc,baseY);ctx.lineTo(cx-42*sc,baseY-34*sc);
+ ctx.lineTo(cx+36*sc,baseY-38*sc);ctx.lineTo(cx+78*sc,baseY);ctx.closePath();ctx.fill();
+ [[-48,96,18],[-18,140,22],[16,116,19],[46,78,15]].forEach(tw=>{
+  const tx=cx+tw[0]*sc,th=tw[1]*sc,twid=tw[2]*sc,ty=baseY-30*sc;
+  ctx.fillRect(tx-twid/2,ty-th,twid,th+10*sc);
+  ctx.beginPath();ctx.moveTo(tx-twid/2-3*sc,ty-th);
+  ctx.lineTo(tx,ty-th-27*sc);ctx.lineTo(tx+twid/2+3*sc,ty-th);ctx.closePath();ctx.fill();
+  ctx.fillRect(tx-.9*sc,ty-th-35*sc,1.8*sc,9*sc);});
+ ctx.fillRect(cx-56*sc,baseY-62*sc,112*sc,34*sc);
+ for(let bx2=0;bx2<7;bx2++)ctx.fillRect(cx+(-54+bx2*16)*sc,baseY-69*sc,9*sc,8*sc);
+ ctx.globalAlpha=1;
+ ctx.fillStyle='rgba(255,52,52,'+(.45+.55*Math.abs(Math.sin(tGlobal*3.2)))+')';
+ [[-48,-104],[-18,-150],[16,-126],[46,-88],[-32,-52],[2,-54],[32,-50]].forEach(wn=>{
+  ctx.fillRect(cx+wn[0]*sc-1.7,baseY+wn[1]*sc,3.4,5.4);});
+ ctx.fillStyle='rgba(255,80,40,'+(.3+.42*d)+')';
+ ctx.beginPath();ctx.moveTo(cx-9*sc,baseY-28*sc);
+ ctx.quadraticCurveTo(cx,baseY-46*sc,cx+9*sc,baseY-28*sc);
+ ctx.lineTo(cx+9*sc,baseY);ctx.lineTo(cx-9*sc,baseY);ctx.closePath();ctx.fill();
+ /* 枯れ木の根（天井右隅から垂れる） */
+ ctx.strokeStyle='rgba(8,5,22,'+(.5+.45*d)+')';ctx.lineCap='round';
+ [[402,54],[422,42],[380,34]].forEach((tr,ti)=>{
+  const tx2=tr[0]-d*8,th2=tr[1]*(0.85+.2*d);
+  ctx.lineWidth=4;ctx.beginPath();
+  ctx.moveTo(tx2,VIEW_Y-2);ctx.quadraticCurveTo(tx2-4,VIEW_Y+th2*.55,tx2-10,VIEW_Y+th2);ctx.stroke();
+  ctx.lineWidth=2.2;ctx.beginPath();
+  ctx.moveTo(tx2-5,VIEW_Y+th2*.5);ctx.lineTo(tx2-24,VIEW_Y+th2*.72);
+  ctx.moveTo(tx2-7.5,VIEW_Y+th2*.72);ctx.lineTo(tx2+7,VIEW_Y+th2*.92);
+  ctx.moveTo(tx2-19,VIEW_Y+th2*.66);ctx.lineTo(tx2-28,VIEW_Y+th2*.88);ctx.stroke();});
+ /* 紫霧の帯（左へ流れる、深層ほど濃く遠くまで） */
+ for(let mi=0;mi<6;mi++){
+  const mx=W+36-((tGlobal*(20+mi*5)+mi*89)%(100+70*d));
+  const my=200+mi*66+Math.sin(tGlobal*1.3+mi*1.8)*5,mw=40+hash(mi*4.3)*32;
+  ctx.fillStyle='rgba(124,58,190,'+((.05+.10*d)*(1-mi*.08))+')';
+  ell(mx,my,mw,12+mi*1.6);ctx.fill();
+  ell(mx-mw*.52,my+6,mw*.62,9);ctx.fill();}
+ /* 赤い稲妻（深層ほど間隔が短い、二段光り） */
+ const period=7-3.6*d,ph=tGlobal%period;
+ if(ph<.15||(ph>.26&&ph<.36)){
+  const lx=cx-18*sc,ly=baseY-205*sc;
+  ctx.save();ctx.globalAlpha=(ph<.15?1:.65)*(.5+.5*d);
+  ctx.fillStyle='rgba(255,60,80,.08)';ctx.fillRect(W*.7,VIEW_Y,W*.3,H-VIEW_Y);
+  ctx.strokeStyle='#ff3b4e';ctx.lineWidth=2.6;ctx.lineJoin='round';
+  ctx.shadowColor='#ff2244';ctx.shadowBlur=14;
+  ctx.beginPath();ctx.moveTo(lx,ly);
+  [[11,30],[-7,56],[13,84],[-5,112],[9,140],[-2,168]].forEach(pt=>{
+   ctx.lineTo(lx+pt[0]*sc,ly+pt[1]*sc);});
+  ctx.stroke();
+  ctx.lineWidth=1.5;ctx.beginPath();
+  ctx.moveTo(lx+13*sc,ly+84*sc);ctx.lineTo(lx+33*sc,ly+108*sc);
+  ctx.lineTo(lx+26*sc,ly+128*sc);ctx.stroke();
+  ctx.restore();}
+ ctx.restore();}
 function draw(){
  vgrad(0,0,W,H,[[0,'#241640'],[.55,'#140e30'],[1,'#07051a']]);
  if(!P||!grid.length)return;
@@ -1756,7 +1901,7 @@ function draw(){
  const zenMoving=Math.abs(P.x-P.rx)+Math.abs(P.y-P.ry)>.06;
  const lungeMag=Math.abs(P.lungeX)+Math.abs(P.lungeY);
  const zenAtk=lungeMag>.16?clamp(1-lungeMag/.35,0,1):null;
- const zenExpr=(zenHurtT>0||P.flash>.4)?'hurt':(zenHappyT>0?'happy':(P.hp>0&&P.hp/P.maxhp<=.3?'pinch':'normal'));
+ const zenExpr=(zenHurtT>0||P.flash>.4)?'hurt':(zenHappyT>0?'happy':(P.hp>0&&P.hp/P.maxhp<=.3?'pinch':((floor>=5||enemies.some(e=>ETYPES[e.type].boss))?'resolve':'normal')));
  drawZen(hp2.x,hp2.y-3,15,zenExpr,P.face,P.flash,zenMoving,zenAtk);
  drawPiko(pikoX,pikoY,12.5,zenExpr==='pinch'?'pinch':(zenExpr==='happy'?'happy':'normal'));
  /* drifting dust motes in the light */
@@ -1777,6 +1922,7 @@ function draw(){
  const halo=ctx.createRadialGradient(pikoX,pikoY,2,pikoX,pikoY,64);
  halo.addColorStop(0,'rgba(255,214,120,.34)');halo.addColorStop(1,'rgba(255,180,70,0)');
  ctx.fillStyle=halo;circle(pikoX,pikoY,64);ctx.fill();ctx.restore();
+ drawDemonRealm(); /* 魔界地域（右の闇の一角、階層で少し濃く） */
  /* status panel: dark wood and gold trim */
  const pg=ctx.createLinearGradient(0,0,0,VIEW_Y);
  pg.addColorStop(0,'#3a2547');pg.addColorStop(.6,'#241640');pg.addColorStop(1,'#150f2c');

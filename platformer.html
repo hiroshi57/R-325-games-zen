@@ -64,7 +64,7 @@ canvas{display:block;width:100%;height:100%;border-radius:18px;box-shadow:0 18px
 <figure><svg viewBox="0 0 100 100" role="img" aria-label="ソラ"><defs><linearGradient id="sb" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#64b5f6"/><stop offset="55%" stop-color="#1e88e5"/><stop offset="100%" stop-color="#0d47a1"/></linearGradient><radialGradient id="sw" cx="35%" cy="30%" r="85%"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#b9cadd"/></radialGradient></defs><ellipse cx="52" cy="88" rx="26" ry="4" fill="rgba(0,0,0,.28)"/><path d="M26 62 L4 48 L12 64 L3 80 L27 72 Z" fill="#0d47a1"/><path d="M28 66 L10 58 L16 68 L9 80 L29 73 Z" fill="#1565c0"/><ellipse cx="52" cy="62" rx="31" ry="24" fill="url(#sw)" stroke="#90caf9" stroke-width="1.5"/><path d="M23 56 Q28 34 56 35 Q84 37 84 57 Q58 46 23 56 Z" fill="url(#sb)"/><path d="M36 54 Q56 38 70 58 Q52 76 32 66 Z" fill="#42a5f5" stroke="#1565c0" stroke-width="1.5"/><path d="M40 58 Q54 48 64 58 M38 63 Q50 55 60 63" fill="none" stroke="#1565c0" stroke-width="1.6" opacity=".6"/><circle cx="74" cy="44" r="18" fill="url(#sb)"/><path d="M64 29 Q58 21 50 19 M70 27 Q66 18 59 15" fill="none" stroke="#1565c0" stroke-width="3" stroke-linecap="round"/><ellipse cx="79" cy="51" rx="12" ry="9.5" fill="#ffffff"/><circle cx="85" cy="53" r="4.4" fill="#ef5350" opacity=".85"/><ellipse cx="77" cy="43" rx="3.2" ry="4.4" fill="#263238"/><circle cx="75.8" cy="41.2" r="1.3" fill="#fff"/><path d="M90 44 Q99 47 100 50 Q96 54 90 54 Z" fill="#fb8c00" stroke="#e65100"/></svg><figcaption>ソラ（ツバメの相棒）</figcaption></figure>
 </div>
 <img id="keyvisual" alt="Zen ほしぞらアドベンチャー キービジュアル">
-<p id="ovText">ある夜、空の星々が次々と落ちてしまった。<br>星の子ゼンは、空でつながる世界を羽ばたいて巡り、<br>落ちた星のかけらを集める旅へ。<br>星を集めたカラスのカラスケの心とは…？<br><b style="color:#ffe082">ゼン「ぽよっと行こう！ 星を空へ返そう！」</b><br>相棒ソラ「空の案内はまかせて！ いつか一緒に羽ばたこう！」<br><span style="font-size:12.5px;opacity:.85">◀▶移動　A／Spaceジャンプ　敵は踏む　★を集めてゴールへ</span></p>
+<p id="ovText">空の国・森・海・砂漠・雪山・紅葉の谷…<br>いろんな地域からなる世界の、その先の一地域が魔界。<br>ある夜、星々が落ち、魔界から先兵がやって来た。<br>星の子ゼンは丘と谷を巡り、星のかけらを集める旅へ。<br>星を集めたカラスのカラスケの心とは…？<br><b style="color:#ffe082">ゼン「空の国は守る。ぽよっと行こう！」</b><br>相棒ソラ「右の遠くに見えるのが魔界だよ」<br><span style="font-size:12.5px;opacity:.85">◀▶移動　A／Spaceジャンプ　敵は踏む　★を集めてゴールへ</span></p>
 <div id="storyProg">これまでの物語：まだ始まったばかり</div>
 <div id="result"></div><div id="newBest"></div>
 <div id="wingsMount"></div>
@@ -327,7 +327,7 @@ function refreshStartStory(){const el=$('storyProg');if(!el)return;
  if(window.ZenWings){ZenWings.check();if(wingsRefresh)wingsRefresh();}}
 function unlockChapter(n){if(n>storyChapter){storyChapter=n;
  try{localStorage.setItem('mg_story_platformer',String(n));}catch(e){}}refreshStartStory();}
-let bubbleQueue=[],bubbleNow=null,karasukeMet=false;
+let bubbleQueue=[],bubbleNow=null,karasukeMet=false,zenResolveT=0,goalWarned=false;
 let sora={x:60,y:300,vx:0,vy:0,face:1};
 function say(who,text,dur){bubbleQueue.push({who,text,dur:dur||2.4});
  if(bubbleQueue.length>3)bubbleQueue.splice(0,bubbleQueue.length-3);}
@@ -335,18 +335,18 @@ function updateBubbles(dt){
  if(bubbleNow){bubbleNow.t-=dt;if(bubbleNow.t<=0)bubbleNow=null;}
  if(!bubbleNow&&bubbleQueue.length){bubbleNow=bubbleQueue.shift();bubbleNow.t=bubbleNow.dur;}}
 const STAGE_INTRO=[null,
- {zen:'星のかけらを集めるぞ！\nぽよっと行こう！',sora:'丘の向こうに光が見えるよ！\n空でつながる世界を巡ろう！'},
- {zen:'夕焼け、きれい…\nでも星はまだ足りない',sora:'谷の風に気をつけて、ゼン！\nいつか一緒に羽ばたいて渡ろう'},
- {zen:'頂上にカラスケがいるはず。\n話を聞かせて！',sora:'あと少しだよ。がんばろう！'}];
+ {zen:'星のかけらを集めるぞ！\nぽよっと行こう！',sora:'右の遠くが魔界だよ。\n先兵イガグリに気をつけて！'},
+ {zen:'夕焼けの谷…魔城が\n少し大きく見える',sora:'魔界は世界の先の一地域。\n先兵が増えてるよ、ゼン！'},
+ {zen:'頂上でカラスケに聞く。\n空の国は、守る！',sora:'魔界の影が濃いよ…\nあと少し、がんばろう！'}];
 const STAGE_CLEAR_LINE=[null,
  {zen:'丘を越えた！\n星が少し戻った気がする',sora:'次は夕焼けの谷だよ！'},
  {zen:'谷を抜けた！\nカラスケ、待ってて',sora:'頂上はもうすぐそこ！'},
- {zen:'星が空に帰っていく…！',sora:'やったね、ゼン！'}];
+ {zen:'星が空に帰っていく…！',sora:'紫霧が晴れていくよ、ゼン！'}];
 const KARASUKE_LINE=[null,
  'この星はわたしのもの…\nあっ、見つかった！',
- '星があれば寂しくないんだ…\nじゃ、じゃあね！',
+ '魔界の闇が怖くて…\n星があれば寂しくないんだ',
  'もう少しで星がそろうのに…\nついてこないで！'];
-function stageIntro(s){unlockChapter(s);popup(W/2,148,CHAPTERS[s],'#ffe082',23);
+function stageIntro(s){unlockChapter(s);zenResolveT=2.6;popup(W/2,148,CHAPTERS[s],'#ffe082',23);
  const L=STAGE_INTRO[s];if(L){say('zen',L.zen,2.6);say('sora',L.sora,2.4);}}
 /* ---------- 描画ヘルパー（光源は左上統一） ---------- */
 function ell(x,y,rx,ry,rot){ctx.beginPath();ctx.ellipse(x,y,rx,ry,rot||0,0,TAU);}
@@ -519,7 +519,7 @@ function drawZen(x,y,r,face,expr,squash,runPh,ground,vx,vy){
  rimArc(0,0,14,14,Math.PI*.95,Math.PI*1.55,2.2,.6);
  ctx.restore();
  /* --- 右腕＋小さな剣 --- */
- const armSwing=expr==='joy'?-1:air?(rising?-0.9:0.55):-sw*.55;
+ const armSwing=expr==='joy'?-1:expr==='resolve'?-0.75:air?(rising?-0.9:0.55):-sw*.55;
  const shX=11.5,shY=-50,handX=shX+11+armSwing*3,handY=shY+13+armSwing*13;
  ctx.strokeStyle='#12a08c';ctx.lineWidth=8.5; /* 袖 */
  ctx.beginPath();ctx.moveTo(shX,shY);ctx.quadraticCurveTo(shX+8,shY+5,handX-2,handY-3);ctx.stroke();
@@ -527,7 +527,7 @@ function drawZen(x,y,r,face,expr,squash,runPh,ground,vx,vy){
  ctx.beginPath();ctx.moveTo(shX-1,shY-2);ctx.quadraticCurveTo(shX+6,shY+3,handX-4,handY-5);ctx.stroke();
  /* 剣（手の後ろに刃） */
  ctx.save();ctx.translate(handX,handY);
- ctx.rotate(expr==='joy'||rising?-.9:air?.35:.85+sw*.12);
+ ctx.rotate(expr==='joy'||expr==='resolve'||rising?-.9:air?.35:.85+sw*.12);
  ctx.fillStyle=linG(0,-30,5,0,[[0,'#ffffff'],[.45,'#cfd8dc'],[1,'#78909c']]); /* 刃 */
  ctx.beginPath();ctx.moveTo(-2.6,-3);ctx.lineTo(-1.8,-27);ctx.lineTo(0,-34.5);
  ctx.lineTo(2,-27);ctx.lineTo(2.7,-3);ctx.closePath();ctx.fill();
@@ -633,6 +633,9 @@ function drawZen(x,y,r,face,expr,squash,runPh,ground,vx,vy){
   const sy=headY-6+Math.sin(t*6)*1.6;
   ctx.beginPath();ctx.moveTo(24.5,sy-6);
   ctx.quadraticCurveTo(28.5,sy+1,24.5,sy+4);ctx.quadraticCurveTo(20.5,sy+1,24.5,sy-6);ctx.fill();}
+ else if(expr==='resolve'){ctx.lineWidth=3.2; /* 決意：眉が上がり、内側へ寄る */
+  [-1,1].forEach(s=>{ctx.beginPath();
+   ctx.moveTo(s*ex+look-s*5,ey-12.8);ctx.lineTo(s*ex+look+s*4.4,ey-9.8);ctx.stroke();});}
  else if(expr!=='hurt'){[-1,1].forEach(s=>{ctx.beginPath();
    ctx.arc(s*ex+look,ey-7.4,5,Math.PI*1.18,Math.PI*1.82);ctx.stroke();});}
  /* 鼻と口 */
@@ -643,6 +646,8 @@ function drawZen(x,y,r,face,expr,squash,runPh,ground,vx,vy){
   ctx.beginPath();ctx.ellipse(look,ey+11.6,5.2,6.2,0,0,TAU);ctx.fill();
   ctx.fillStyle='#ff8a80';ell(look,ey+14.6,3.4,2.6);ctx.fill();
   ctx.fillStyle='rgba(255,255,255,.9)';rr(look-4.4,ey+6.2,8.8,2.8,1.4);ctx.fill();}
+ else if(expr==='resolve'){ctx.lineWidth=3; /* 決意：口は真一文字 */
+  ctx.beginPath();ctx.moveTo(look-4.6,ey+12.2);ctx.lineTo(look+4.6,ey+12.2);ctx.stroke();}
  else if(expr==='hurt'||expr==='pinch'){ctx.beginPath();
   for(let i=0;i<=4;i++){const mx=look-5+i*2.5,my=ey+12.4+(i%2?-1.5:1.5);
    i?ctx.lineTo(mx,my):ctx.moveTo(mx,my);}ctx.stroke();}
@@ -998,7 +1003,7 @@ function buildStage(s){
   SP(32,14,3);SP(60,14,3);SP(89,14,3);SP(103,13,2);SR(38,13);SR(67,13);SR(96,13);
  }
  P={x:2*T,y:11*T,w:28,h:36,vx:0,vy:0,face:1,ground:false,coyote:0,jbuf:0,invuln:0,squash:0,runPh:0,dead:0,joyT:0,hurtT:0};
- sora={x:P.x-34,y:P.y-26,vx:0,vy:0,face:1};karasukeMet=false;
+ sora={x:P.x-34,y:P.y-26,vx:0,vy:0,face:1};karasukeMet=false;goalWarned=false;zenResolveT=0;
  camX=0;
 }
 function refreshHud(){setHud(score,coinsGot,stage+' / 3');}
@@ -1016,7 +1021,7 @@ function respawn(){
 }
 function gameOverStory(reason){
  endGame('ゲームオーバー',reason+'… ステージ'+stage+'で力尽きた');
- ovText.innerHTML='落ちた星はまだ空へ帰れていない…<br>カラスケの気持ちも、まだ聞けていない。<br>'
+ ovText.innerHTML='落ちた星はまだ空へ帰れていない…<br>魔界の先兵は、まだこの地域にいる。<br>カラスケの気持ちも、まだ聞けていない。<br>'
   +'<b style="color:#8be9fd">ソラ「ゼン、大丈夫？ もう一度行こう！」</b><br>'
   +'<b style="color:#ffe082">ゼン「まだまだ、ここから！」</b>';
  refreshStartStory();
@@ -1052,7 +1057,7 @@ function stageClear(){
    ovText.innerHTML='<b>'+CHAPTERS[4]+'</b><br>'
     +'カラスケ「ひとりぼっちが寂しくて、<br>星を集めちゃったんだ…」<br>'
     +'<b style="color:#ffe082">ゼン「じゃあ、これからは一緒に星を見よう！」</b><br>'
-    +'星々は空へ帰り、カラスケは新しい友だちになった。<br>― おしまい ―　ぽよっと、また会おう！';
+    +'星々は空へ帰り、紫霧は晴れ、先兵は魔界へ退いた。<br>カラスケは新しい友だちになった。<br>― おしまい ―　ぽよっと、また会おう！';
    refreshStartStory();}
   else{stage++;hearts=Math.min(5,hearts+1);buildStage(stage);refreshHud();
    popup(W/2,182,stageName,'#fff',17);popup(W/2,212,'♥ 回復！','#ffab91',17);
@@ -1066,6 +1071,7 @@ function update(dt){
  updateBubbles(dt);
  if(P.joyT>0)P.joyT-=dt;
  if(P.hurtT>0)P.hurtT-=dt;
+ if(zenResolveT>0)zenResolveT-=dt;
  const left=keys.ArrowLeft||keys.KeyA,right=keys.ArrowRight||keys.KeyD;
  const jumpHeld=keys.Space||keys.KeyZ||keys.KeyX||keys.ArrowUp;
  if(clearing>0){P.vx=lerp(P.vx,120,dt*3);}
@@ -1110,6 +1116,8 @@ function update(dt){
    burst(c.x-camX,c.y,'#ffd54f',10,2.8,.55,60);refreshHud();
    if(coinsGot%25===0){hearts=Math.min(5,hearts+1);popup(W/2,150,'コイン25枚！ ♥+1','#ffab91',20);sPow();}}});
  /* checkpoint + goal */
+ if(!goalWarned&&clearing===0&&P.x>goalX*.82){goalWarned=true;zenResolveT=2.4;
+  say('sora','ゴールは近いよ！\n遠くの魔城、少し大きく見えるね',2.4);}
  if(!checkOn&&P.x>checkX){checkOn=true;P.joyT=Math.max(P.joyT,.8);popup(W/2,160,'チェックポイント！','#a5d6a7',20);sPow();
   burst(checkX-camX,11*T,'#a5d6a7',22,3.6);}
  if(clearing===0&&P.x+P.w>goalX)stageClear();
@@ -1117,7 +1125,7 @@ function update(dt){
  enemies.forEach(e=>{
   if(e.dead>0){e.dead-=dt;return;}
   if(Math.abs(e.x-P.x)>W*1.1)return;
-  if(e.type==='fly'&&!karasukeMet&&Math.abs(e.x-P.x)<W*.55){karasukeMet=true;
+  if(e.type==='fly'&&!karasukeMet&&Math.abs(e.x-P.x)<W*.55){karasukeMet=true;zenResolveT=2.8;
    say('karasuke',KARASUKE_LINE[stage],2.8);}
   e.flash=Math.max(0,e.flash-dt*3.4);
   if(e.type==='fly'){e.ph+=dt*3.2;e.y=e.baseY+Math.sin(e.ph)*26;
@@ -1143,8 +1151,8 @@ function update(dt){
    if(stomping){e.dead=.45;addScore(200,e.x+16-camX,e.y-14);sHit();hitstop=.05;doShake(4);
     P.vy=jumpHeld?-760:-520;P.squash=.26;P.joyT=Math.max(P.joyT,.8);
     burst(e.x+16-camX,e.y+14,e.type==='fly'?'#90a4ae':'#c98a4b',22,4);
-    popup(e.x+16-camX,e.y-36,e.type==='fly'?'カラスケ、逃げた！':'イガグリ踏んだ！','#ffe082',17);}
-   else hurtPlayer(e.x+16,'敵にぶつかった');
+    popup(e.x+16-camX,e.y-36,e.type==='fly'?'カラスケ、逃げた！':'先兵イガグリを退けた！','#ffe082',17);}
+   else hurtPlayer(e.x+16,'魔界の先兵にぶつかった');
   }
  });
  /* ソラ: ゼンの後ろについて飛ぶ */
@@ -1404,6 +1412,130 @@ function drawBirdFlocks(pal){
   ctx.restore();};
  flock(24,104,7,8.5,0);
  flock(15,176,5,6,420);}
+
+/* ---------- 遠くの魔界（一地域）: 世界の多様な地域の先、遠景右の一角に小さく ----------
+   空の国・森・海・砂漠・雪山・紅葉の谷などからなる世界の中で、魔界はその先の一地域。
+   進行（ステージ＋ゴール接近）で少しだけ大きく・濃く見える程度に抑える。 */
+function demonK(){const raw=clamp(((stage-1)+clamp(P?P.x/Math.max(1,goalX):0,0,1))/3,0,1);
+ return raw;} /* 0=ステージ1開始 … 1=ステージ3ゴール接近 */
+function demonDeadTree(x,y,h,alpha,seed){
+ ctx.save();ctx.globalAlpha=alpha;ctx.strokeStyle='#160d26';ctx.lineCap='round';
+ const branch=(bx,by,ang,len,w,dep)=>{
+  const ex=bx+Math.cos(ang)*len,ey=by+Math.sin(ang)*len;
+  ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(bx,by);
+  ctx.quadraticCurveTo(bx+Math.cos(ang+.25)*len*.55,by+Math.sin(ang+.25)*len*.55,ex,ey);ctx.stroke();
+  if(dep<=0)return;
+  branch(ex,ey,ang-.42-hash(seed+dep)*.25,len*.68,Math.max(.8,w*.62),dep-1);
+  branch(ex,ey,ang+.34+hash(seed+dep*3)*.3,len*.6,Math.max(.8,w*.58),dep-1);};
+ branch(x,y,-Math.PI/2+(hash(seed)-.5)*.24,h*.52,Math.max(2,h*.07),3);
+ ctx.restore();}
+function demonCastle(cx,baseY,sc,alpha){
+ ctx.save();ctx.translate(cx,baseY);ctx.scale(sc,sc);ctx.globalAlpha=alpha;
+ /* 岩山の台座 */
+ ctx.fillStyle='#1d1433';ctx.beginPath();
+ ctx.moveTo(-58,0);ctx.lineTo(-40,-34);ctx.lineTo(38,-34);ctx.lineTo(58,0);ctx.closePath();ctx.fill();
+ ctx.fillStyle='rgba(120,70,180,.35)';ctx.beginPath();
+ ctx.moveTo(10,-34);ctx.lineTo(38,-34);ctx.lineTo(58,0);ctx.lineTo(22,0);ctx.closePath();ctx.fill();
+ const tower=(tx,tw,th,spire)=>{
+  ctx.fillStyle='#140c28';ctx.fillRect(tx-tw/2,-34-th,tw,th);
+  ctx.fillStyle='rgba(150,90,220,.28)';ctx.fillRect(tx+tw/2-3,-34-th,3,th);
+  for(let i=0;i<3;i++)ctx.fillRect(tx-tw/2+i*(tw/3),-34-th-6,tw/4.4,7); /* 銃眼 */
+  ctx.fillStyle='#0d0720';ctx.beginPath(); /* 尖塔 */
+  ctx.moveTo(tx-tw/2-4,-34-th-4);ctx.lineTo(tx,-34-th-spire);ctx.lineTo(tx+tw/2+4,-34-th-4);
+  ctx.closePath();ctx.fill();
+  ctx.strokeStyle='rgba(255,90,90,.55)';ctx.lineWidth=1.4;ctx.beginPath();
+  ctx.moveTo(tx,-34-th-spire);ctx.lineTo(tx+tw/2+4,-34-th-4);ctx.stroke();
+  ctx.strokeStyle='#0d0720';ctx.lineWidth=2;ctx.beginPath(); /* 旗竿 */
+  ctx.moveTo(tx,-34-th-spire);ctx.lineTo(tx,-34-th-spire-11);ctx.stroke();
+  ctx.fillStyle='rgba(200,30,50,.9)';ctx.beginPath();
+  const fw=Math.sin(tGlobal*4+tx)*2;
+  ctx.moveTo(tx,-34-th-spire-11);ctx.lineTo(tx+11,-34-th-spire-8+fw*.4);
+  ctx.lineTo(tx,-34-th-spire-5);ctx.closePath();ctx.fill();};
+ tower(-34,24,58,34);tower(34,22,68,40);tower(0,34,88,48);
+ ctx.fillStyle='#140c28';ctx.fillRect(-46,-66,92,32); /* 城壁 */
+ for(let i=0;i<7;i++)ctx.fillRect(-46+i*13.4,-72,7,7);
+ /* 赤く灯る窓（明滅） */
+ const fl=.72+.28*Math.sin(tGlobal*7.3);
+ ctx.fillStyle='rgba(255,64,64,'+(.85*fl)+')';
+ [[0,-104],[-34,-72],[34,-82],[-16,-54],[14,-54],[0,-44]].forEach(p=>{
+  rr(p[0]-2.2,p[1]-4,4.4,8,2.2);ctx.fill();});
+ ctx.fillStyle='rgba(255,120,90,'+(.35*fl)+')';
+ [[0,-104],[34,-82]].forEach(p=>{circle(p[0],p[1],8);ctx.fill();});
+ ctx.restore();}
+function demonBlackIsland(x,y,sc,alpha,seed){
+ const bob=Math.sin(tGlobal*.6+seed)*2.6;
+ ctx.save();ctx.translate(x,y+bob);ctx.scale(sc,sc);ctx.globalAlpha=alpha;
+ ctx.fillStyle='#19102e';ctx.beginPath(); /* 黒い浮島（岩の逆円錐） */
+ ctx.moveTo(-34,-4);ctx.lineTo(34,-4);ctx.lineTo(15,20);ctx.lineTo(0,38);ctx.lineTo(-17,18);
+ ctx.closePath();ctx.fill();
+ ctx.fillStyle='rgba(140,80,210,.30)';ctx.beginPath();
+ ctx.moveTo(6,-4);ctx.lineTo(34,-4);ctx.lineTo(15,20);ctx.lineTo(0,38);ctx.lineTo(3,12);
+ ctx.closePath();ctx.fill();
+ ctx.fillStyle='#241640';ell(0,-5,35,7);ctx.fill();
+ ctx.strokeStyle='rgba(190,120,255,.4)';ctx.lineWidth=1.6;
+ ctx.beginPath();ctx.ellipse(0,-5,34,6.6,0,Math.PI*1.05,Math.PI*1.75);ctx.stroke();
+ ctx.restore();
+ demonDeadTree(x-8*sc,y+bob-8*sc,34*sc,alpha,seed);}
+function drawDemonRegion(){
+ const k=demonK();
+ /* 魔界の一角: 遠景右端。進行で少しだけ大きく・内側へ */
+ const cx=lerp(W-40,W-62,k),baseY=514,sc=lerp(.52,.72,k),alpha=lerp(.8,.97,k);
+ /* 紫霧は魔界の周りだけに局在（画面全体は侵食しない） */
+ softDot(cx,baseY-52*sc,86+44*k,64+30*k,'120,60,190',.16+.14*k);
+ softDot(cx-26,baseY-16,58+26*k,26+12*k,'150,90,220',.10+.10*k);
+ for(let i=0;i<4;i++){ /* 霧のうねり（魔界の足元） */
+  const fx=cx-44+i*26+Math.sin(tGlobal*.5+i*1.8)*7,fy=baseY-8-hash(i*3.1)*22;
+  softDot(fx,fy,30+16*k,10+5*k,'160,100,230',.10+.08*k);}
+ demonCastle(cx,baseY,sc,alpha);
+ demonDeadTree(cx-52*sc-8,baseY-2,52*sc+.0,alpha*.9,7.3);
+ demonDeadTree(cx+54*sc+4,baseY-2,40*sc,alpha*.85,13.7);
+ /* 黒い浮島（魔界の空に2つ、進行で少し近づく） */
+ demonBlackIsland(lerp(W-16,W-30,k),lerp(196,186,k),lerp(.5,.68,k),.72+.25*k,3.1);
+ if(k>.18)demonBlackIsland(lerp(W-88,W-104,k),lerp(132,126,k),
+  lerp(.34,.46,k),clamp((k-.18)*2.2,0,1)*.85,9.4);
+ /* 翼ある魔物の影（魔界の上空を旋回、小さく） */
+ const nD=2+Math.round(k*2);
+ ctx.save();ctx.fillStyle='rgba(16,8,34,'+(.55+.35*k)+')';
+ for(let i=0;i<nD;i++){
+  const a=tGlobal*(.32+i*.05)+i*2.2;
+  const dx=cx-14+Math.cos(a)*(34+i*13),dy=baseY-128*sc-26+Math.sin(a)*11-i*9;
+  const flap=Math.sin(tGlobal*9+i*2.1)*4.2,ws=9+i*1.6;
+  ctx.beginPath(); /* 翼 */
+  ctx.moveTo(dx-ws,dy-flap);ctx.quadraticCurveTo(dx-ws*.4,dy+2.6,dx,dy);
+  ctx.quadraticCurveTo(dx+ws*.4,dy+2.6,dx+ws,dy-flap);
+  ctx.quadraticCurveTo(dx+ws*.35,dy-1.4,dx,dy+2.2);
+  ctx.quadraticCurveTo(dx-ws*.35,dy-1.4,dx-ws,dy-flap);ctx.fill();
+  ell(dx,dy+1.6,3.2,2.2);ctx.fill();
+  ctx.fillStyle='rgba(255,70,70,.85)';
+  circle(dx-1.2,dy+.8,.8);ctx.fill();circle(dx+1.2,dy+.8,.8);ctx.fill();
+  ctx.fillStyle='rgba(16,8,34,'+(.55+.35*k)+')';}
+ ctx.restore();
+ /* 赤い稲妻（魔界の上空で時々、小さく） */
+ const cycle=lerp(7.5,4.6,k),cyc=Math.floor(tGlobal/cycle),ph=tGlobal-cyc*cycle;
+ if(ph<.16&&hash(cyc*7.31+2.7)>.3){
+  const bx=cx-10+(hash(cyc*3.7)-.5)*54,topY=baseY-176*sc-44;
+  const flick=ph<.06?1:ph<.1?.35:.8;
+  softDot(bx,topY+34,52,44,'255,50,70',.20*flick*(0.6+0.4*k));
+  ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+  const pts=[[bx,topY]];let px=bx,py=topY;
+  for(let i=0;i<5;i++){px+=(hash(cyc*11+i*3.3)-.5)*20;py+=13+hash(cyc*5+i)*7;pts.push([px,py]);}
+  ctx.strokeStyle='rgba(255,45,65,'+(.4*flick)+')';ctx.lineWidth=5;
+  ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.stroke();
+  ctx.strokeStyle='rgba(255,190,200,'+(.95*flick)+')';ctx.lineWidth=1.8;
+  ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.stroke();
+  ctx.strokeStyle='rgba(255,90,110,'+(.7*flick)+')';ctx.lineWidth=1.3; /* 枝分かれ */
+  ctx.beginPath();ctx.moveTo(pts[2][0],pts[2][1]);
+  ctx.lineTo(pts[2][0]+13,pts[2][1]+12);ctx.lineTo(pts[2][0]+9,pts[2][1]+22);ctx.stroke();
+  ctx.restore();}
+ /* 赤い火の粉（魔界の周りだけ） */
+ ctx.save();
+ for(let i=0;i<8;i++){
+  const ex=cx-40+((hash(i*7.9)*84+tGlobal*(4+hash(i)*5))%84);
+  const ey=baseY-6-((hash(i*3.3)*70+tGlobal*(6+hash(i*2)*7))%76);
+  ctx.globalAlpha=(.25+.5*k)*(.5+.5*Math.sin(tGlobal*3+i*2));
+  ctx.fillStyle='#ff6a5e';circle(ex,ey,1.3+hash(i)*1.1);ctx.fill();}
+ ctx.restore();ctx.globalAlpha=1;}
+
 /* 雲海（谷間に広がる雲の帯） */
 function drawCloudSea(pal){
  for(let i=0;i<13;i++){
@@ -1459,6 +1591,7 @@ function draw(){
  /* 黄金の靄（空気遠近） */
  ctx.fillStyle=linG(0,300,0,530,[[0,'rgba(255,205,150,0)'],[.62,pal.cel==='moon'?'rgba(160,170,230,.16)':'rgba(255,196,130,.24)'],[1,'rgba(255,180,120,.05)']]);
  ctx.fillRect(0,300,W,230);
+ drawDemonRegion(); /* 遠景右の一角：魔界（一地域） */
  /* 崖上の城・滝・湖（ゆっくり流れる遠景） */
  {const span=820,cx0=318-((camX*.15)%span+span)%span;
   drawCastleCliff(cx0,506,pal);drawCastleCliff(cx0-span,506,pal);drawCastleCliff(cx0+span,506,pal);}
@@ -1644,7 +1777,7 @@ function draw(){
   const bounce=(P.ground&&Math.abs(P.vx)>30)?-Math.abs(Math.sin(P.runPh))*4.5:0;
   const x=P.x+14-camX,y=P.y+19+bounce;
   const airSq=!P.ground?clamp(-P.vy*.00016,-.12,.2):0;
-  const expr=P.hurtT>0?'hurt':(clearing>0||P.joyT>0)?'joy':hearts<=1?'pinch':'normal';
+  const expr=P.hurtT>0?'hurt':clearing>0?'joy':zenResolveT>0?'resolve':P.joyT>0?'joy':hearts<=1?'pinch':'normal';
   drawZen(x,y,19,P.face,expr,P.squash+airSq,P.runPh,P.ground,P.vx,P.vy);
  }
  /* 前景の草（奥行き）＋光とビネット */
