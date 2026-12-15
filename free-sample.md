@@ -234,3 +234,8 @@ description: SNS投稿・記事の冒頭1行（フック）を複数案作成す
 - 単品スキル47点は全点¥380（買い切り・自動更新なし）: https://hiroshi57.github.io/R-325-games-zen/shop.html
 - 分野別まとめパック¥980／全47点コンプリート¥9,800（単品合計¥17,860）も同ページから購入できます
 - 購入後、入力いただいたメールアドレス宛にスキル（SKILL.md）／パックZIPをお送りします
+
+## フォロー
+
+- note（AI解説・情報収集を週2回）: https://note.com/modern_yarrow516
+- Instagram: https://www.instagram.com/takiz2026/
