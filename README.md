@@ -1,5 +1,9 @@
 # Zen Games
 
+- 無料ブラウザゲーム30本: https://hiroshi57.github.io/R-325-games-zen/
+- Zen Store（AIスキル販売・単品¥380〜）: https://hiroshi57.github.io/R-325-games-zen/shop.html
+- 無料サンプル5点: https://hiroshi57.github.io/R-325-games-zen/free-sample.md
+
 スマホのブラウザでそのまま遊べる、ミニゲーム10本セットです。
 各ゲームは単一のHTMLファイルで、外部ライブラリや画像素材は使っていません。
 

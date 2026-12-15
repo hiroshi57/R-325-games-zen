@@ -26,7 +26,7 @@
     var result = resultText();
     var text = "『" + gameName() + "』" +
       (result ? " " + result + "！" : " スマホで遊べる無料ブラウザゲーム！") +
-      "\n" + url + "\n#ZenGames #無料ブラウザゲーム";
+      "\n" + url + "\nAIスキル販売 Zen Store: " + location.origin + location.pathname.replace(/[^/]*$/, "") + "shop.html\n#ZenGames #無料ブラウザゲーム";
     return { title: gameName(), text: text, url: url };
   }
 
