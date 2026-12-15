@@ -3,9 +3,9 @@
 > 個人開発（滝沢浩司）による、AIエージェント用単機能スキル（SKILL.md）と無料ブラウザゲームの販売・公開サイト。
 
 ## Zen Store
-- AIエージェント（Claude等）用SKILL.mdスキル47点、全点¥380・買い切り・自動更新なし
+- AIエージェント（Claude等）用SKILL.mdスキル53点、全点¥380・買い切り・自動更新なし
 - 分野: SEO、LLMO、Excel図形テキスト、議事録、Chatwork返信、見積、キーワード調査、SNS投稿、メール返信、プレゼン構成
-- 分野別まとめパック¥980、全47点コンプリートパック¥9,800
+- 分野別まとめパック¥980、全53点コンプリートパック¥9,800
 - 無料サンプル5点あり: https://hiroshi57.github.io/R-325-games-zen/free-sample.md
 - Store: https://hiroshi57.github.io/R-325-games-zen/shop.html
 
@@ -14,3 +14,4 @@
 - 物語とキャラクターを作り込んだ本格ゲーム旗艦5本: サバイバルアリーナ、ダンジョン探検、ほしぞらアドベンチャー、カードバトル、まもりの塔
 - Games: https://hiroshi57.github.io/R-325-games-zen/
 - キャラクター・ワールドマップ: https://hiroshi57.github.io/R-325-games-zen/characters.html
+- AIスキル詳細一覧（全53点・分野別）: https://hiroshi57.github.io/R-325-games-zen/skills.html
