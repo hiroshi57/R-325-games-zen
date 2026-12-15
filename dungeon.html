@@ -165,6 +165,7 @@ canvas{display:block;width:100%;height:100%;border-radius:18px;box-shadow:0 18px
 <div id="storyProgress">これまでの物語: まだ始まっていない</div>
 </div>
 <div id="gearInfo">持ち帰り装備：読み込み中…</div>
+<div id="statsInfo" style="font-size:13px;opacity:.92;margin-top:4px"></div>
 <p id="ovText">空の国や森や海、雪山や紅葉の谷——いろんな地域からなる世界。<br>そのはるか先の魔界地域から来た先兵が、村の井戸の底の地下図書館にも入り込んだ。<br>ゼンは失われた「帰り星の地図」を探して地下へ潜る。<br>深層では、地図を守る番人が何百年も待ち続けていた。<br><b>ゼン「空の国は守る。ぽよっと行こう！」</b><br>相棒ピコ（ランタンの精）が暗闇を照らし、道案内するよ。<br><span style="opacity:.85">移動／スワイプで進み、敵にぶつかって攻撃。宝箱の✨で持ち帰り装備を強化。地下10階にはボスが待つ。薬はQキー</span></p>
 <div id="result"></div><div id="newBest"></div>
 <div id="wingsMount"></div>
@@ -231,6 +232,11 @@ $('soundBtn').addEventListener('click',e=>{e.stopPropagation();soundOn=!soundOn;
 /* ---------- shared state / fx ---------- */
 let state='ready',score=0,shake=0,flash=0,flashColor='#ffffff',hitstop=0,tGlobal=0;
 let best=parseInt(localStorage.getItem('mg_best_'+SLUG)||'0',10)||0;
+let dungeonStats={plays:0,kills:0,deepest:0,chests:0};
+try{const _s=JSON.parse(localStorage.getItem('mg_dungeon_stats')||'null');if(_s)dungeonStats={plays:_s.plays|0,kills:_s.kills|0,deepest:_s.deepest|0,chests:_s.chests|0};}catch(e){}
+function dungeonAchievements(){const a=[];if(dungeonStats.plays>=1)a.push('初潜入');if(dungeonStats.plays>=10)a.push('常連探検家');if(dungeonStats.kills>=50)a.push('討伐50体');if(dungeonStats.kills>=200)a.push('討伐200体');if(dungeonStats.deepest>=5)a.push('地下5階到達');if(dungeonStats.deepest>=10)a.push('地下10階到達');if(dungeonStats.chests>=10)a.push('宝箱10個');return a;}
+function updateStatsInfo(){const el=document.getElementById('statsInfo');if(!el)return;const a=dungeonAchievements();el.textContent='累計記録: 潜入'+dungeonStats.plays+'回／累計討伐'+dungeonStats.kills+'体／最深 地下'+dungeonStats.deepest+'階／宝箱'+dungeonStats.chests+'個'+(a.length?'　実績: '+a.join('・'):'');}
+
 let particles=[],popups=[],timers=[];
 function setHud(a,b,c){$('h1').textContent=a;$('h2').textContent=b;$('h3').textContent=c;$('h4').textContent=best;}
 setHud(0,'-','-');
@@ -242,10 +248,11 @@ function addScore(n,x,y){score+=n;if(x!==undefined)popup(x,y,'+'+n,'#ffe082',17)
 function doShake(n){shake=Math.max(shake,n);}
 function doFlash(c,a){flashColor=c||'#fff';flash=Math.max(flash,a===undefined?.45:a);}
 function schedule(sec,fn){timers.push({t:sec,fn});}
-function showOverlay(title,text,btn){ovTitle.innerHTML=title;ovText.innerHTML=text;startBtn.textContent=btn||'スタート';const si=$('storyIntro');if(si)si.style.display=(state==='ready')?'':'none';const wm=$('wingsMount');if(wm)wm.style.display=(state==='ready'||state==='over')?'':'none';const gi=$('gearInfo');if(gi){gi.style.display=(state==='ready'||state==='over')?'':'none';if(typeof updateGearInfo==='function')updateGearInfo();}if(state==='ready'&&window.ZenWings){ZenWings.check();ZenWings.refreshAll();}overlay.classList.remove('hidden');}
+function showOverlay(title,text,btn){ovTitle.innerHTML=title;ovText.innerHTML=text;startBtn.textContent=btn||'スタート';const si=$('storyIntro');if(si)si.style.display=(state==='ready')?'':'none';const wm=$('wingsMount');if(wm)wm.style.display=(state==='ready'||state==='over')?'':'none';const gi=$('gearInfo');if(gi){gi.style.display=(state==='ready'||state==='over')?'':'none';if(typeof updateGearInfo==='function')updateGearInfo();if(typeof updateStatsInfo==='function')updateStatsInfo();}if(state==='ready'&&window.ZenWings){ZenWings.check();ZenWings.refreshAll();}overlay.classList.remove('hidden');}
 function hideOverlay(){overlay.classList.add('hidden');resultEl.textContent='';newBestEl.textContent='';}
 function endGame(title,reason,win){
  if(state==='over')return;state='over';
+ try{dungeonStats.plays++;if(typeof P!=='undefined'&&P)dungeonStats.kills+=P.kills|0;if(typeof floor!=='undefined')dungeonStats.deepest=Math.max(dungeonStats.deepest,floor|0);localStorage.setItem('mg_dungeon_stats',JSON.stringify(dungeonStats));}catch(e){}
  const isNew=score>best;
  if(isNew){best=score;localStorage.setItem('mg_best_'+SLUG,String(best));}
  if(typeof refreshHud==='function')refreshHud();
@@ -1691,7 +1698,7 @@ function pickup(it){
   sPow();burst(sp.x,sp.y,'#ffd54f',30,4.2);doFlash('#ffd54f',.25);
   popup(sp.x,sp.y-44,(vault?'宝物庫の宝箱！ ':'宝箱！ ')+'金貨'+g,'#ffe082',20);
   log((vault?'宝物庫の宝箱':'宝箱')+'を開けた！ 金貨'+g+(vault?'・薬+1':''));
-  gainShards(vault?2:1,vault?'宝物庫の宝箱':'宝箱');}
+  gainShards(vault?2:1,vault?'宝物庫の宝箱':'宝箱');try{dungeonStats.chests++;localStorage.setItem('mg_dungeon_stats',JSON.stringify(dungeonStats));}catch(e){}}
  refreshHud();
 }
 function usePotion(){
