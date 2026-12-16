@@ -78,6 +78,7 @@ canvas{display:block;width:100%;height:100%;border-radius:18px;box-shadow:0 18px
 #overlay p{font-size:12.5px;line-height:1.5}
 @media (max-height:700px){#overlay p{font-size:11.5px;line-height:1.42}#keyvisual{width:min(104px,34%)}}
 @media (max-height:600px){#keyvisual{display:none}}
+#recordProg{font-size:12px;color:#ffe082;font-weight:700;background:rgba(255,209,102,.12);border:1px solid rgba(255,209,102,.45);padding:5px 14px;border-radius:999px;text-align:center;line-height:1.6}
 #starProg{font-size:12px;color:#b3e5fc;font-weight:700;background:rgba(79,195,247,.14);border:1px solid rgba(79,195,247,.45);padding:5px 14px;border-radius:999px}
 #stageSelect{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:440px}
 #stageSelect button{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:7px 11px;cursor:pointer;font-family:inherit}
@@ -105,6 +106,7 @@ canvas{display:block;width:100%;height:100%;border-radius:18px;box-shadow:0 18px
 <p id="ovText">空の国・森・海・砂漠・雪山・紅葉の谷…<br>いろんな地域からなる世界の、その先の一地域が魔界。<br>ある夜、星々が落ち、魔界から先兵がやって来た。<br>星の子ゼンは丘と谷を巡り、星のかけらを集める旅へ。<br>星を集めたカラスのカラスケの心とは…？<br><b style="color:#ffe082">ゼン「空の国は守る。ぽよっと行こう！」</b><br>相棒ソラ「右の遠くに見えるのが魔界だよ」<br><span style="font-size:12.5px;opacity:.85">◀▶移動　A／Spaceジャンプ　敵は踏む　★を集めてゴールへ</span></p>
 <div id="storyProg">これまでの物語：まだ始まったばかり</div>
 <div id="starProg">★ スター 0/18</div>
+<div id="recordProg">累計記録：まだ冒険が始まっていません</div>
 <div id="stageSelect" aria-label="ステージ選択"></div>
 <div id="result"></div><div id="newBest"></div>
 <div id="wingsMount"></div>
@@ -391,6 +393,24 @@ function starTitle(n){return n>=18?'伝説の星の子':n>=15?'星空の守り�
 function saveStars(){try{localStorage.setItem('mg_platformer_stars',JSON.stringify(starData));}catch(e){}}
 function saveCleared(){try{localStorage.setItem('mg_platformer_cleared',JSON.stringify(clearedData));}catch(e){}}
 function markCleared(s){if(!clearedData.includes(s)){clearedData.push(s);saveCleared();}refreshStarUI();}
+/* ---------- 累計記録と実績（2026-12-16追加） ---------- */
+let records={plays:0,stageClears:0,coins:0};
+try{const v=JSON.parse(localStorage.getItem('mg_platformer_records')||'{}');
+ if(v&&typeof v==='object')records={plays:v.plays|0,stageClears:v.stageClears|0,coins:v.coins|0};}catch(e){}
+function saveRecords(){try{localStorage.setItem('mg_platformer_records',JSON.stringify(records));}catch(e){}}
+const ACHIEVEMENTS=[
+ ['はじめの一歩',()=>records.plays>=1],
+ ['丘を越えた星の子',()=>clearedData.length>=1],
+ ['星ひろい',()=>totalStars()>=3],
+ ['コイン集め名人',()=>records.coins>=50],
+ ['ステージ3つ制覇',()=>clearedData.length>=3],
+ ['隠しステージ解放',()=>hiddenUnlocked()],
+ ['星空の守り手',()=>totalStars()>=15]];
+function refreshRecords(){const el=$('recordProg');if(!el)return;
+ const got=ACHIEVEMENTS.filter(a=>a[1]()).map(a=>a[0]);
+ el.innerHTML='累計記録：冒険 '+records.plays+'回／ステージクリア '+records.stageClears+'回／コイン '+records.coins+'枚'
+  +'<br>実績 '+got.length+'/'+ACHIEVEMENTS.length+(got.length?'：'+got.join('・'):'（最初の冒険で「はじめの一歩」）');}
+function bumpRecord(key,n){records[key]+=n||1;saveRecords();refreshRecords();}
 /* 旧版で終章（4）まで見た人は、終章を新しい番号（6）へ移行して完結状態を保つ */
 try{if(!localStorage.getItem('mg_platformer_story_v2')){
  if(storyChapter>=4){storyChapter=6;
@@ -416,7 +436,7 @@ function refreshStartStory(){const el=$('storyProg');if(!el)return;
  el.textContent=storyChapter<=0?'これまでの物語：まだ始まったばかり'
   :storyChapter>=6?'これまでの物語：終章まで（完結！）'
   :'これまでの物語：第'+storyChapter+'章まで';
- refreshStarUI();
+ refreshStarUI();refreshRecords();
  if(window.ZenWings){ZenWings.check();if(wingsRefresh)wingsRefresh();}}
 function unlockChapter(n){if(n>storyChapter){storyChapter=n;
  try{localStorage.setItem('mg_story_platformer',String(n));}catch(e){}}refreshStartStory();}
@@ -1195,6 +1215,7 @@ function buildStage(s){
 }
 function refreshHud(){setHud(score,coinsGot,stage>=6?'隠し':stage+' / 5');}
 function startGame(s0){
+ bumpRecord('plays');
  score=0;coinsGot=0;hearts=4;stage=s0||1;timers=[];particles=[];popups=[];
  bubbleQueue=[];bubbleNow=null;
  buildStage(stage);state='play';hideOverlay();refreshHud();
@@ -1235,7 +1256,7 @@ function stageClear(){
  clearing=1;P.joyT=2.2;const bonus=500+hearts*200+Math.max(0,600-Math.floor(stageTime)*5);
  addScore(bonus,W/2,230);sWin();
  for(let i=0;i<5;i++)burst(60+i*75,200+rand(-40,60),choice(['#ffe082','#8be9fd','#ffab91','#a5d6a7']),26,4.6);
- markCleared(stage);
+ markCleared(stage);bumpRecord('stageClears');
  popup(W/2,170,stage<5?'ステージクリア！':stage===5?'全ステージクリア！':'隠しステージクリア！','#ffe082',30);
  popup(W/2,202,'ボーナス +'+bonus,'#fff',18);
  const CL=STAGE_CLEAR_LINE[stage];
@@ -1321,7 +1342,7 @@ function update(dt){
  coins.forEach(c=>{if(c.got)return;
   const dx=(P.x+14)-c.x,dy=(P.y+18)-c.y,d=Math.hypot(dx,dy);
   if(d<64&&d>1){c.x+=dx/d*dt*190;c.y+=dy/d*dt*190;}
-  if(d<34){c.got=true;coinsGot++;P.joyT=Math.max(P.joyT,.55);addScore(100,c.x-camX,c.y-16);sCoin();
+  if(d<34){c.got=true;coinsGot++;bumpRecord('coins');P.joyT=Math.max(P.joyT,.55);addScore(100,c.x-camX,c.y-16);sCoin();
    burst(c.x-camX,c.y,'#ffd54f',10,2.8,.55,60);refreshHud();
    if(coinsGot%25===0){hearts=Math.min(5,hearts+1);popup(W/2,150,'コイン25枚！ ♥+1','#ffab91',20);sPow();}}});
  /* 大きなスター: 取得したら即保存（各面3個・合計で隠し解放） */
