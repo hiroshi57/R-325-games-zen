@@ -231,8 +231,10 @@ description: SNS投稿・記事の冒頭1行（フック）を複数案作成す
 
 ## 有料版・まとめパック
 
-- 単品スキル47点は全点¥380（買い切り・自動更新なし）: https://hiroshi57.github.io/R-325-games-zen/shop.html
-- 分野別まとめパック¥980／全47点コンプリート¥9,800（単品合計¥17,860）も同ページから購入できます
+- 単品スキル53点は全点¥380（買い切り・自動更新なし）: https://hiroshi57.github.io/R-325-games-zen/shop.html
+- 分野別まとめパック¥980／全53点コンプリート¥9,800（単品合計¥20,140）も同ページから購入できます
+- スキル詳細一覧（使い方・出力イメージ）: https://hiroshi57.github.io/R-325-games-zen/skills.html
+- 特定商取引法に基づく表記・返金ポリシー: https://hiroshi57.github.io/R-325-games-zen/tokushoho.html
 - 購入後、入力いただいたメールアドレス宛にスキル（SKILL.md）／パックZIPをお送りします
 
 ## フォロー
