@@ -40,6 +40,15 @@ ul{padding-left:1.2em}
 <span class="tag">見積書</span><span class="tag">AIエージェント用スキル（SKILL.md）</span><span class="tag">買い切り</span>
 <h1>Zen 見積 年明け着手条件提示スキル</h1>
 <p class="lead">見積に年明け着手の条件（発注期限・素材準備・確認体制）を明示し、年内の駆け込みを防ぐ。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。</p>
+<h2>何ができるか</h2><p>年末に見積を出す場面。年明け着手の前提条件と、年内に決めてほしいことを分けて提示する文を作る。</p>
+<h2>できること</h2><ul><li>見積に年明け着手の条件（発注期限・素材準備・確認体制）を明示し、年内の駆け込みを防ぐ。</li></ul>
+<h2>向いている人</h2><ul><li>年末の駆け込み発注で年明けが詰まるのを防ぎたい人</li><li>AIエージェントに定型作業を任せたい人</li></ul>
+<h2>入力するもの（サンプル）</h2><ul><li>見積の内容と金額</li><li>希望する着手時期</li><li>必要な素材・確認体制</li></ul>
+<p class="note">不足している情報は、AIが必要な項目だけを質問します。分からないことは推測で埋めず「要確認」と明示する設計です。</p>
+<h2>出力イメージ</h2><pre># 見積 年明け着手条件
+着手最早日：
+年内に決めてほしいこと：
+前提条件：</pre>
 <h2>使い方プロセス図</h2><div class="card" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="tag">1 入力する</span><span>→</span><span class="tag">2 スキルが仕分ける</span><span>→</span><span class="tag">3 出力フォーマットで受け取る</span><span>→</span><span class="tag">4 要確認だけ答える</span></div>
 <h2>使い方</h2>
 <ol><li>購入後メールで届く SKILL.md を、利用中のAIエージェント（Muse等）のスキルフォルダに配置する</li><li>対応する作業を依頼すると、スキルが自動で読み込まれ、手順と出力フォーマットに沿って実行される</li></ol>
@@ -63,5 +72,5 @@ ul{padding-left:1.2em}
 <p class="note">ZenスキルはAIエージェント（Muse等）に読み込ませて使う単機能スキル（SKILL.md）です。全点¥380・買い切り・自動更新なし。購入後、入力いただいたメールアドレス宛にスキル（SKILL.md）をお送りします。※決済画面には価格帯の代表商品名が表示されます。</p>
 </div>
 </div>
-</body>
+<script src="../analytics.js" defer></script></body>
 </html>
