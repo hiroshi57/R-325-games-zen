@@ -99,10 +99,19 @@ footer{text-align:center;opacity:.7;font-size:12px;margin-top:30px;line-height:1
 <div style="background:rgba(255,255,255,.08);border-radius:14px;padding:14px 16px"><strong>サブスクですか？</strong><br>いいえ。全て買い切りで、自動更新・追加課金はありません。</div>
 <div style="background:rgba(255,255,255,.08);border-radius:14px;padding:14px 16px"><strong>まず試せますか？</strong><br><a href="free-sample.md?utm_source=shop&utm_medium=cta&utm_campaign=free_sample" download style="color:#ffd166">無料サンプル5点</a>をダウンロードして、中身と使い方を確認してから購入できます。</div>
 </div></section>
-<div style="position:fixed;left:0;right:0;bottom:0;z-index:9999;background:rgba(15,32,39,.94);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:center">
-<a class="buy" href="free-sample.md?utm_source=shop&utm_medium=cta&utm_campaign=free_sample" download style="flex:1;max-width:300px;text-align:center">無料サンプル5点</a>
+<!-- S76: スマホ固定CTAはスクロール600px超でのみ表示。まとめパック欄が見えている間と閉じた後は非表示 -->
+<style>@media(max-width:760px){body{padding-bottom:96px}}#sticky-cta{transform:translateY(110%);transition:transform .25s}#sticky-cta.show{transform:none}</style>
+<div id="sticky-cta" aria-hidden="true" style="position:fixed;left:0;right:0;bottom:0;z-index:9999;background:rgba(15,32,39,.94);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:center;align-items:center">
+<a class="buy" href="free-sample.md?utm_source=shop&utm_medium=sticky_cta&utm_campaign=free_sample" download style="flex:1;max-width:300px;text-align:center">無料サンプル5点</a>
 <a class="buy" href="#bundles" style="flex:1;max-width:300px;text-align:center;background:#fff">まとめパック¥980〜</a>
+<button type="button" id="sticky-close" aria-label="閉じる" style="background:none;border:none;color:#f5f7fa;font-size:18px;padding:6px 4px;cursor:pointer">×</button>
 </div>
+<script>(function(){var bar=document.getElementById("sticky-cta"),closed=false,bundlesVisible=false;
+document.getElementById("sticky-close").addEventListener("click",function(){closed=true;update();});
+var b=document.getElementById("bundles");
+if(b&&"IntersectionObserver" in window){new IntersectionObserver(function(e){bundlesVisible=e[0].isIntersecting;update();}).observe(b);}
+function update(){var show=!closed&&!bundlesVisible&&window.scrollY>600;bar.classList.toggle("show",show);bar.setAttribute("aria-hidden",show?"false":"true");}
+window.addEventListener("scroll",update,{passive:true});update();})();</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"SKILL.mdスキルとは？","acceptedAnswer":{"@type":"Answer","text":"AIエージェント（Claude等）に読み込ませて使う、作業手順をまとめたテキストファイルです。"}},{"@type":"Question","name":"購入後、どう届きますか？","acceptedAnswer":{"@type":"Answer","text":"決済時に入力いただいたメールアドレス宛に、単品はスキル（SKILL.md）、まとめパックはZIP一式をお送りします。"}},{"@type":"Question","name":"サブスクですか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。全て買い切りで、自動更新・追加課金はありません。"}}]}</script>
 <footer>決済はStripeの安全な決済ページで行われます。<br>個人開発（滝沢浩司）／お問い合わせはX（@hiroshitakiza10）のDMまで<br><a href="tokushoho.html">特定商取引法に基づく表記・返金ポリシー</a>｜<a href="https://note.com/modern_yarrow516">noteをフォロー</a>｜<a href="https://www.instagram.com/takiz2026/">Instagramをフォロー</a></footer>
 <script>

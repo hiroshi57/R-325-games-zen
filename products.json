@@ -1,0 +1,838 @@
+{
+  "source": "zen-skills/*/README.md + zen-skill-pages-build.py CATS (tools/build_product_data.py で生成)",
+  "skill_count": 65,
+  "price_single_jpy": 380,
+  "price_bundle_jpy": 980,
+  "price_complete_jpy": 9800,
+  "single_total_jpy": 24700,
+  "category_count": 10,
+  "categories": [
+    {
+      "slug": "seo",
+      "name": "SEO記事構成",
+      "name_en": "SEO Content",
+      "description": "SEO記事の構成・タイトル・メタ情報づくりを単機能で速くするスキル群。",
+      "skill_count": 9,
+      "bundle_price_jpy": 980,
+      "single_total_jpy": 3420,
+      "skills": [
+        "zen-search-intent",
+        "zen-headline-structure",
+        "zen-title-ideas",
+        "zen-meta-description",
+        "zen-internal-link",
+        "zen-seo-faq-schema",
+        "zen-seo-refresh-check",
+        "zen-seo-yearend-audit",
+        "zen-seo-newyear-plan"
+      ]
+    },
+    {
+      "slug": "llmo",
+      "name": "LLMO（AI検索対策）",
+      "name_en": "LLMO / AI Search",
+      "description": "AI検索に引用されやすい定義文・Q&A・要約・出典整理のスキル群。",
+      "skill_count": 8,
+      "bundle_price_jpy": 980,
+      "single_total_jpy": 3040,
+      "skills": [
+        "zen-llmo-qa",
+        "zen-llmo-definition",
+        "zen-llmo-summary",
+        "zen-llmo-faq",
+        "zen-llmo-citation-check",
+        "zen-llmo-source-list",
+        "zen-llmo-freshness-check",
+        "zen-llmo-entity-check"
+      ]
+    },
+    {
+      "slug": "excel-shape",
+      "name": "Excel図形テキスト",
+      "name_en": "Excel Shape Text",
+      "description": "Excel図形・テキストボックス内のテキスト抽出・一覧化・置換・点検のスキル群。",
+      "skill_count": 7,
+      "bundle_price_jpy": 980,
+      "single_total_jpy": 2660,
+      "skills": [
+        "zen-excel-shape-text",
+        "zen-excel-shape-list",
+        "zen-excel-shape-replace",
+        "zen-excel-shape-alttext",
+        "zen-excel-shape-align-check",
+        "zen-excel-shape-print-check",
+        "zen-excel-shape-overlap-check"
+      ]
+    },
+    {
+      "slug": "minutes",
+      "name": "議事録",
+      "name_en": "Meeting Minutes",
+      "description": "会議メモから決定事項・宿題・未決事項・用語集を抜き出すスキル群。",
+      "skill_count": 8,
+      "bundle_price_jpy": 980,
+      "single_total_jpy": 3040,
+      "skills": [
+        "zen-minutes-decisions",
+        "zen-minutes-tasks",
+        "zen-minutes-summary",
+        "zen-minutes-share",
+        "zen-minutes-glossary",
+        "zen-minutes-pending-list",
+        "zen-minutes-yearend-review",
+        "zen-minutes-deadline-check"
+      ]
+    },
+    {
+      "slug": "chatwork",
+      "name": "Chatwork返信",
+      "name_en": "Chatwork Messages",
+      "description": "Chatworkの返信・依頼・報告・催促・引継ぎ文を作るスキル群。",
+      "skill_count": 7,
+      "bundle_price_jpy": 980,
+      "single_total_jpy": 2660,
+      "skills": [
+        "zen-chatwork-reply",
+        "zen-chatwork-request",
+        "zen-chatwork-report",
+        "zen-chatwork-reminder",
+        "zen-chatwork-handover",
+        "zen-chatwork-yearend-absence",
+        "zen-chatwork-newyear-greeting"
+      ]
+    },
+    {
+      "slug": "estimate",
+      "name": "見積書",
+      "name_en": "Estimates / Quotations",
+      "description": "見積の工数分解・項目表・提示文・前提条件・リスク提示のスキル群。",
+      "skill_count": 7,
+      "bundle_price_jpy": 980,
+      "single_total_jpy": 2660,
+      "skills": [
+        "zen-estimate-breakdown",
+        "zen-estimate-items",
+        "zen-estimate-message",
+        "zen-estimate-conditions",
+        "zen-estimate-risk",
+        "zen-estimate-yearend-schedule",
+        "zen-estimate-newyear-start"
+      ]
+    },
+    {
+      "slug": "keyword",
+      "name": "キーワード調査",
+      "name_en": "Keyword Research",
+      "description": "キーワードの意図分類・優先順位・ロングテール展開・競合ギャップのスキル群。",
+      "skill_count": 4,
+      "bundle_price_jpy": 980,
+      "single_total_jpy": 1520,
+      "skills": [
+        "zen-keyword-classify",
+        "zen-keyword-priority",
+        "zen-keyword-longtail",
+        "zen-keyword-gap"
+      ]
+    },
+    {
+      "slug": "sns",
+      "name": "SNS投稿",
+      "name_en": "Social Media Posts",
+      "description": "X・Instagram・note投稿文とハッシュタグ・冒頭フックのスキル群。",
+      "skill_count": 5,
+      "bundle_price_jpy": 980,
+      "single_total_jpy": 1900,
+      "skills": [
+        "zen-sns-x",
+        "zen-sns-instagram",
+        "zen-sns-note",
+        "zen-sns-hashtag",
+        "zen-sns-hook"
+      ]
+    },
+    {
+      "slug": "email",
+      "name": "メール返信",
+      "name_en": "Email Writing",
+      "description": "返信・依頼・お詫び・催促・年末挨拶メールのスキル群。",
+      "skill_count": 6,
+      "bundle_price_jpy": 980,
+      "single_total_jpy": 2280,
+      "skills": [
+        "zen-email-reply",
+        "zen-email-request",
+        "zen-email-apology",
+        "zen-email-followup",
+        "zen-email-yearend-greeting",
+        "zen-email-newyear-greeting"
+      ]
+    },
+    {
+      "slug": "presentation",
+      "name": "プレゼン構成",
+      "name_en": "Presentations",
+      "description": "プレゼン構成・スライドタイトル・発表原稿・想定質問対策のスキル群。",
+      "skill_count": 4,
+      "bundle_price_jpy": 980,
+      "single_total_jpy": 1520,
+      "skills": [
+        "zen-presentation-outline",
+        "zen-presentation-title",
+        "zen-presentation-script",
+        "zen-presentation-qa"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "slug": "zen-chatwork-handover",
+      "title": "Zen Chatwork 引継ぎ文スキル",
+      "name_en": "Zen Chatwork Handover Skill",
+      "category": "chatwork",
+      "category_name": "Chatwork返信",
+      "price_jpy": 380,
+      "description": "案件メモから、引き継ぐ人がそのまま動ける引継ぎメッセージを作るスキルです。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-chatwork-handover.html"
+    },
+    {
+      "slug": "zen-chatwork-newyear-greeting",
+      "title": "Zen Chatwork 年明け挨拶・仕事始め連絡スキル",
+      "name_en": "Zen Chatwork New Year Greeting Skill",
+      "category": "chatwork",
+      "category_name": "Chatwork返信",
+      "price_jpy": 380,
+      "description": "Chatwork向けに年明け挨拶と仕事始めの優先順位を、短く失礼のない文面にまとめる。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-chatwork-newyear-greeting.html"
+    },
+    {
+      "slug": "zen-chatwork-reminder",
+      "title": "Zen Chatwork催促・確認文スキル",
+      "name_en": "Zen Chatwork Reminder Skill",
+      "category": "chatwork",
+      "category_name": "Chatwork返信",
+      "price_jpy": 380,
+      "description": "角を立てない催促・確認文を作成するスキルです。催促回数に応じた強さ調整付きです。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-chatwork-reminder.html"
+    },
+    {
+      "slug": "zen-chatwork-reply",
+      "title": "Zen Chatwork返信文スキル",
+      "name_en": "Zen Chatwork Reply Skill",
+      "category": "chatwork",
+      "category_name": "Chatwork返信",
+      "price_jpy": 380,
+      "description": "ビジネスチャットの返信文を作成するスキルです。結論先行で、社内・社外のトーン調整まで行います。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-chatwork-reply.html"
+    },
+    {
+      "slug": "zen-chatwork-report",
+      "title": "Zen Chatwork報告文スキル",
+      "name_en": "Zen Chatwork Report Skill",
+      "category": "chatwork",
+      "category_name": "Chatwork返信",
+      "price_jpy": 380,
+      "description": "進捗・完了報告の文面を作成するスキルです。状態・結果・残課題を型で整理します。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-chatwork-report.html"
+    },
+    {
+      "slug": "zen-chatwork-request",
+      "title": "Zen Chatwork依頼文スキル",
+      "name_en": "Zen Chatwork Request Skill",
+      "category": "chatwork",
+      "category_name": "Chatwork返信",
+      "price_jpy": 380,
+      "description": "相手がすぐ動ける依頼文を作成するスキルです。期限・完了条件・資料を型に沿って整えます。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-chatwork-request.html"
+    },
+    {
+      "slug": "zen-chatwork-yearend-absence",
+      "title": "Zen Chatwork 年末不在・引継ぎ連絡スキル",
+      "name_en": "Zen Chatwork Year-End Absence Notice Skill",
+      "category": "chatwork",
+      "category_name": "Chatwork返信",
+      "price_jpy": 380,
+      "description": "Chatworkで年末年始の不在連絡を、期間・引継ぎ先・緊急時の連絡方法まで含めて作る。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-chatwork-yearend-absence.html"
+    },
+    {
+      "slug": "zen-email-apology",
+      "title": "Zen お詫びメールスキル",
+      "name_en": "Zen Email Apology Skill",
+      "category": "email",
+      "category_name": "メール返信",
+      "price_jpy": 380,
+      "description": "お詫びメールを作成するスキルです。事実・対応・再発防止の型で信頼回復を図ります。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-email-apology.html"
+    },
+    {
+      "slug": "zen-email-followup",
+      "title": "Zen フォロー・催促メールスキル",
+      "name_en": "Zen Email Follow-Up Skill",
+      "category": "email",
+      "category_name": "メール返信",
+      "price_jpy": 380,
+      "description": "フォロー・催促メールを作成するスキルです。選択肢形式で返信のハードルを下げます。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-email-followup.html"
+    },
+    {
+      "slug": "zen-email-newyear-greeting",
+      "title": "Zen メール 年明け挨拶・仕事始めスキル",
+      "name_en": "Zen Email New Year Greeting Skill",
+      "category": "email",
+      "category_name": "メール返信",
+      "price_jpy": 380,
+      "description": "取引先メール向けに年明け挨拶、休暇中のお礼、次アクションを1通にまとめる。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-email-newyear-greeting.html"
+    },
+    {
+      "slug": "zen-email-reply",
+      "title": "Zen メール返信スキル",
+      "name_en": "Zen Email Reply Skill",
+      "category": "email",
+      "category_name": "メール返信",
+      "price_jpy": 380,
+      "description": "ビジネスメールの返信文を下書きするスキルです。質問分解で回答漏れを防ぎます。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-email-reply.html"
+    },
+    {
+      "slug": "zen-email-request",
+      "title": "Zen 依頼メールスキル",
+      "name_en": "Zen Email Request Skill",
+      "category": "email",
+      "category_name": "メール返信",
+      "price_jpy": 380,
+      "description": "依頼メールを作成するスキルです。件名設計から調整余地の添え方まで含みます。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-email-request.html"
+    },
+    {
+      "slug": "zen-email-yearend-greeting",
+      "title": "Zen 年末挨拶メールスキル",
+      "name_en": "Zen Email Year-End Greeting Skill",
+      "category": "email",
+      "category_name": "メール返信",
+      "price_jpy": 380,
+      "description": "年末の挨拶メールを、今年の感謝・来年の予定・休業案内で短く作るスキルです。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-email-yearend-greeting.html"
+    },
+    {
+      "slug": "zen-estimate-breakdown",
+      "title": "Zen 見積・工数分解スキル",
+      "name_en": "Zen Estimate Breakdown Skill",
+      "category": "estimate",
+      "category_name": "見積書",
+      "price_jpy": 380,
+      "description": "案件を工程・作業単位に分解して工数表を作るスキルです。漏れやすい確認・修正工数まで積みます。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-estimate-breakdown.html"
+    },
+    {
+      "slug": "zen-estimate-conditions",
+      "title": "Zen 見積・前提条件スキル",
+      "name_en": "Zen Estimate Conditions Skill",
+      "category": "estimate",
+      "category_name": "見積書",
+      "price_jpy": 380,
+      "description": "見積の前提条件・除外事項を明文化するスキルです。後日の認識齟齬と無償追加作業を防ぎます。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-estimate-conditions.html"
+    },
+    {
+      "slug": "zen-estimate-items",
+      "title": "Zen 見積項目表スキル",
+      "name_en": "Zen Estimate Items Skill",
+      "category": "estimate",
+      "category_name": "見積書",
+      "price_jpy": 380,
+      "description": "見積項目表を顧客向けに整形するスキルです。検算とオプション分離まで含みます。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-estimate-items.html"
+    },
+    {
+      "slug": "zen-estimate-message",
+      "title": "Zen 見積・金額提示文スキル",
+      "name_en": "Zen Estimate Message Skill",
+      "category": "estimate",
+      "category_name": "見積書",
+      "price_jpy": 380,
+      "description": "見積の金額提示文を作成するスキルです。根拠・条件・次のステップを型で伝えます。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-estimate-message.html"
+    },
+    {
+      "slug": "zen-estimate-newyear-start",
+      "title": "Zen 見積 年明け着手条件提示スキル",
+      "name_en": "Zen Estimate New Year Start Conditions Skill",
+      "category": "estimate",
+      "category_name": "見積書",
+      "price_jpy": 380,
+      "description": "見積に年明け着手の条件（発注期限・素材準備・確認体制）を明示し、年内の駆け込みを防ぐ。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-estimate-newyear-start.html"
+    },
+    {
+      "slug": "zen-estimate-risk",
+      "title": "Zen 見積 リスク・バッファ提示スキル",
+      "name_en": "Zen Estimate Risks Skill",
+      "category": "estimate",
+      "category_name": "見積書",
+      "price_jpy": 380,
+      "description": "見積項目ごとに不確実性を洗い出し、バッファ率の根拠と条件分岐を提示するスキルです。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-estimate-risk.html"
+    },
+    {
+      "slug": "zen-estimate-yearend-schedule",
+      "title": "Zen 見積 年末年始スケジュール提示スキル",
+      "name_en": "Zen Estimate Year-End Schedule Skill",
+      "category": "estimate",
+      "category_name": "見積書",
+      "price_jpy": 380,
+      "description": "見積に年末年始の休業・納期・確認待ちを織り込んだスケジュール提示文を作るスキルです。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-estimate-yearend-schedule.html"
+    },
+    {
+      "slug": "zen-excel-shape-align-check",
+      "title": "Zen Excel図形 位置・サイズ点検スキル",
+      "name_en": "Zen Excel Shape Alignment Check Skill",
+      "category": "excel-shape",
+      "category_name": "Excel図形テキスト",
+      "price_jpy": 380,
+      "description": "Excel図形の位置ずれ・サイズ不揃いを点検し、整列の直し方を示すスキルです。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-excel-shape-align-check.html"
+    },
+    {
+      "slug": "zen-excel-shape-alttext",
+      "title": "Zen Excel図形 代替テキスト点検スキル",
+      "name_en": "Zen Excel Shape Alt Text Skill",
+      "category": "excel-shape",
+      "category_name": "Excel図形テキスト",
+      "price_jpy": 380,
+      "description": "Excel図形の代替テキスト未設定・「図1」等の無意味な文を洗い出し、読み上げで伝わる説明文案を作るスキルです。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-excel-shape-alttext.html"
+    },
+    {
+      "slug": "zen-excel-shape-list",
+      "title": "Zen Excel図形一覧化スキル",
+      "name_en": "Zen Excel Shape List Skill",
+      "category": "excel-shape",
+      "category_name": "Excel図形テキスト",
+      "price_jpy": 380,
+      "description": "Excel内の図形オブジェクトを棚卸し一覧にするスキルです。資料移行や構成把握の前作業に使えます。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-excel-shape-list.html"
+    },
+    {
+      "slug": "zen-excel-shape-overlap-check",
+      "title": "Zen Excel図形 重なり・隠れ点検スキル",
+      "name_en": "Zen Excel Shape Overlap Check Skill",
+      "category": "excel-shape",
+      "category_name": "Excel図形テキスト",
+      "price_jpy": 380,
+      "description": "Excel図形同士の重なりで文字や矢印が隠れていないか点検し、前面・背面の直し順を示す。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-excel-shape-overlap-check.html"
+    },
+    {
+      "slug": "zen-excel-shape-print-check",
+      "title": "Zen Excel図形 印刷はみ出し点検スキル",
+      "name_en": "Zen Excel Shape Print Check Skill",
+      "category": "excel-shape",
+      "category_name": "Excel図形テキスト",
+      "price_jpy": 380,
+      "description": "Excel図形が印刷範囲からはみ出していないか点検し、収める直し方を示す。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-excel-shape-print-check.html"
+    },
+    {
+      "slug": "zen-excel-shape-replace",
+      "title": "Zen Excel図形テキスト一括置換スキル",
+      "name_en": "Zen Excel Shape Replace Skill",
+      "category": "excel-shape",
+      "category_name": "Excel図形テキスト",
+      "price_jpy": 380,
+      "description": "Excel図形内テキストの一括置換スキルです。プレビュー付きで、表記統一や社名変更を安全に行えます。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-excel-shape-replace.html"
+    },
+    {
+      "slug": "zen-excel-shape-text",
+      "title": "Zen Excel図形テキスト抽出スキル",
+      "name_en": "Zen Excel Shape Text Skill",
+      "category": "excel-shape",
+      "category_name": "Excel図形テキスト",
+      "price_jpy": 380,
+      "description": "Excel図形・テキストボックス内のテキストを一括抽出するスキルです。VBAマクロとXML抽出の2方法を用意し、コピペ作業をなくします。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-excel-shape-text.html"
+    },
+    {
+      "slug": "zen-headline-structure",
+      "title": "Zen 見出し構成スキル",
+      "name_en": "Zen Headline Structure Skill",
+      "category": "seo",
+      "category_name": "SEO記事構成",
+      "price_jpy": 380,
+      "description": "検索意図からH2/H3構成案を、書く内容と目安文字数付きで作るスキルです。ライター発注書としてそのまま渡せる粒度で出力します。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-headline-structure.html"
+    },
+    {
+      "slug": "zen-internal-link",
+      "title": "Zen 内部リンク提案スキル",
+      "name_en": "Zen Internal Link Skill",
+      "category": "seo",
+      "category_name": "SEO記事構成",
+      "price_jpy": 380,
+      "description": "既存記事一覧から内部リンク候補を関連度順に選び、アンカーテキストと設置位置まで提案するスキルです。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-internal-link.html"
+    },
+    {
+      "slug": "zen-keyword-classify",
+      "title": "Zen キーワード意図分類スキル",
+      "name_en": "Zen Keyword Classification Skill",
+      "category": "keyword",
+      "category_name": "キーワード調査",
+      "price_jpy": 380,
+      "description": "キーワードリストを意図・テーマ別に分類し、記事化単位に束ねるスキルです。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-keyword-classify.html"
+    },
+    {
+      "slug": "zen-keyword-gap",
+      "title": "Zen 競合キーワードギャップスキル",
+      "name_en": "Zen Keyword Gap Skill",
+      "category": "keyword",
+      "category_name": "キーワード調査",
+      "price_jpy": 380,
+      "description": "競合とのキーワード差分を洗い出し、対応候補に優先順位を付けるスキルです。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-keyword-gap.html"
+    },
+    {
+      "slug": "zen-keyword-longtail",
+      "title": "Zen ロングテール展開スキル",
+      "name_en": "Zen Keyword Long-Tail Skill",
+      "category": "keyword",
+      "category_name": "キーワード調査",
+      "price_jpy": 380,
+      "description": "メインKWからロングテール候補をカテゴリ別に展開するスキルです。記事ネタの量産に使えます。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-keyword-longtail.html"
+    },
+    {
+      "slug": "zen-keyword-priority",
+      "title": "Zen キーワード優先順位スキル",
+      "name_en": "Zen Keyword Priority Skill",
+      "category": "keyword",
+      "category_name": "キーワード調査",
+      "price_jpy": 380,
+      "description": "キーワード候補に着手順を付けるスキルです。データがなくても定性評価で判断できます。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-keyword-priority.html"
+    },
+    {
+      "slug": "zen-llmo-citation-check",
+      "title": "Zen LLMO 引用されやすさ点検スキル",
+      "name_en": "Zen LLMO Citation Check Skill",
+      "category": "llmo",
+      "category_name": "LLMO（AI検索対策）",
+      "price_jpy": 380,
+      "description": "記事本文を「定義文・数値の出典・更新日・著者情報・結論の明示」で採点し、直す順番を出すスキルです。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-llmo-citation-check.html"
+    },
+    {
+      "slug": "zen-llmo-definition",
+      "title": "Zen LLMO 定義文スキル",
+      "name_en": "Zen LLMO Definition Skill",
+      "category": "llmo",
+      "category_name": "LLMO（AI検索対策）",
+      "price_jpy": 380,
+      "description": "サービス・用語の定義文を、AIが引用しやすい一文形式で3案作るスキルです。LLMOの土台作りに使えます。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-llmo-definition.html"
+    },
+    {
+      "slug": "zen-llmo-entity-check",
+      "title": "Zen LLMO 固有名詞表記ゆれ点検スキル",
+      "name_en": "Zen LLMO Entity Check Skill",
+      "category": "llmo",
+      "category_name": "LLMO（AI検索対策）",
+      "price_jpy": 380,
+      "description": "LLMO対策として会社名・商品名・人名の表記ゆれを点検し、AI検索に同一対象と認識される形にそろえる。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-llmo-entity-check.html"
+    },
+    {
+      "slug": "zen-llmo-faq",
+      "title": "Zen LLMO FAQ生成スキル",
+      "name_en": "Zen LLMO FAQ Skill",
+      "category": "llmo",
+      "category_name": "LLMO（AI検索対策）",
+      "price_jpy": 380,
+      "description": "サービスFAQを段階別に洗い出して生成するスキルです。不明点は要確認リストに分離するので、誤情報の公開を防げます。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-llmo-faq.html"
+    },
+    {
+      "slug": "zen-llmo-freshness-check",
+      "title": "Zen LLMO 年末情報鮮度点検スキル",
+      "name_en": "Zen LLMO Freshness Check Skill",
+      "category": "llmo",
+      "category_name": "LLMO（AI検索対策）",
+      "price_jpy": 380,
+      "description": "LLMO対策として、記事内の年号・数値・制度名の古さを点検し、AI検索に誤引用されない形に直す。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-llmo-freshness-check.html"
+    },
+    {
+      "slug": "zen-llmo-qa",
+      "title": "Zen LLMO Q&A形式化スキル",
+      "name_en": "Zen LLMO Q&A Skill",
+      "category": "llmo",
+      "category_name": "LLMO（AI検索対策）",
+      "price_jpy": 380,
+      "description": "記事をAI検索に引用されやすいQ&A形式へ書き換えるスキルです。結論先行・自己完結の回答文を作ります。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-llmo-qa.html"
+    },
+    {
+      "slug": "zen-llmo-source-list",
+      "title": "Zen LLMO 出典・根拠一覧スキル",
+      "name_en": "Zen LLMO Source List Skill",
+      "category": "llmo",
+      "category_name": "LLMO（AI検索対策）",
+      "price_jpy": 380,
+      "description": "LLMO対策として記事の主張ごとに出典・数値・根拠を一覧化し、引用されやすい形に整えるスキルです。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-llmo-source-list.html"
+    },
+    {
+      "slug": "zen-llmo-summary",
+      "title": "Zen LLMO 要約文スキル",
+      "name_en": "Zen LLMO Summary Skill",
+      "category": "llmo",
+      "category_name": "LLMO（AI検索対策）",
+      "price_jpy": 380,
+      "description": "記事冒頭の結論ボックス（3行要約）を作るスキルです。AI検索の引用と読者の離脱防止を両立します。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-llmo-summary.html"
+    },
+    {
+      "slug": "zen-meta-description",
+      "title": "Zen メタディスクリプション作成スキル",
+      "name_en": "Zen Meta Description Skill",
+      "category": "seo",
+      "category_name": "SEO記事構成",
+      "price_jpy": 380,
+      "description": "検索結果で選ばれる説明文を3案作るスキルです。冒頭30文字の設計と文字数管理まで含みます。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-meta-description.html"
+    },
+    {
+      "slug": "zen-minutes-deadline-check",
+      "title": "Zen 議事録 担当・期限抜け点検スキル",
+      "name_en": "Zen Meeting Minutes Deadlines Check Skill",
+      "category": "minutes",
+      "category_name": "議事録",
+      "price_jpy": 380,
+      "description": "議事録の宿題ごとに担当者と期限の抜けを点検し、確認質問を1行ずつ作る。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-minutes-deadline-check.html"
+    },
+    {
+      "slug": "zen-minutes-decisions",
+      "title": "Zen 議事録・決定事項抽出スキル",
+      "name_en": "Zen Meeting Minutes Decisions Skill",
+      "category": "minutes",
+      "category_name": "議事録",
+      "price_jpy": 380,
+      "description": "会議メモから決定事項と未決事項を分けて抽出するスキルです。「言った言わない」を防ぐ議事録の核を作ります。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-minutes-decisions.html"
+    },
+    {
+      "slug": "zen-minutes-glossary",
+      "title": "Zen 議事録 用語・略語集スキル",
+      "name_en": "Zen Meeting Minutes Glossary Skill",
+      "category": "minutes",
+      "category_name": "議事録",
+      "price_jpy": 380,
+      "description": "会議メモから用語・略語・固有名詞を拾い、文脈から分かる範囲で定義し、不明は要確認に分けるスキルです。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-minutes-glossary.html"
+    },
+    {
+      "slug": "zen-minutes-pending-list",
+      "title": "Zen 議事録 未決事項一覧スキル",
+      "name_en": "Zen Meeting Minutes Pending Items List Skill",
+      "category": "minutes",
+      "category_name": "議事録",
+      "price_jpy": 380,
+      "description": "議事録から未決事項だけを抜き出し、決める人・期限・次回確認日で一覧化するスキルです。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-minutes-pending-list.html"
+    },
+    {
+      "slug": "zen-minutes-share",
+      "title": "Zen 議事録・共有文スキル",
+      "name_en": "Zen Meeting Minutes Sharing Skill",
+      "category": "minutes",
+      "category_name": "議事録",
+      "price_jpy": 380,
+      "description": "議事録共有の添え文を作るスキルです。決定と宿題を先出しし、読まれる共有文にします。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-minutes-share.html"
+    },
+    {
+      "slug": "zen-minutes-summary",
+      "title": "Zen 議事録・要約スキル",
+      "name_en": "Zen Meeting Minutes Summary Skill",
+      "category": "minutes",
+      "category_name": "議事録",
+      "price_jpy": 380,
+      "description": "会議メモを標準形式の議事録に要約するスキルです。概要3行＋議題別要点＋決定・宿題の型で統一します。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-minutes-summary.html"
+    },
+    {
+      "slug": "zen-minutes-tasks",
+      "title": "Zen 議事録・宿題抽出スキル",
+      "name_en": "Zen Meeting Minutes Tasks Skill",
+      "category": "minutes",
+      "category_name": "議事録",
+      "price_jpy": 380,
+      "description": "会議の宿題を担当・期限付きで抽出するスキルです。不明点は要確認に分離し、抜け漏れを防ぎます。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-minutes-tasks.html"
+    },
+    {
+      "slug": "zen-minutes-yearend-review",
+      "title": "Zen 議事録 年末振り返り抽出スキル",
+      "name_en": "Zen Meeting Minutes Year-End Review Skill",
+      "category": "minutes",
+      "category_name": "議事録",
+      "price_jpy": 380,
+      "description": "1年分の議事録から、決まったこと・続けること・やめること・年明けの宿題を抽出する。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-minutes-yearend-review.html"
+    },
+    {
+      "slug": "zen-presentation-outline",
+      "title": "Zen プレゼン構成スキル",
+      "name_en": "Zen Presentation Outline Skill",
+      "category": "presentation",
+      "category_name": "プレゼン構成",
+      "price_jpy": 380,
+      "description": "プレゼンのスライド構成と時間配分を設計するスキルです。結論先行の型で迷わず作れます。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-presentation-outline.html"
+    },
+    {
+      "slug": "zen-presentation-qa",
+      "title": "Zen 想定質問対策スキル",
+      "name_en": "Zen Presentation Q&A Skill",
+      "category": "presentation",
+      "category_name": "プレゼン構成",
+      "price_jpy": 380,
+      "description": "想定質問と回答を事前に用意するスキルです。弱みへの質問まで含めて準備できます。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-presentation-qa.html"
+    },
+    {
+      "slug": "zen-presentation-script",
+      "title": "Zen 発表原稿スキル",
+      "name_en": "Zen Presentation Script Skill",
+      "category": "presentation",
+      "category_name": "プレゼン構成",
+      "price_jpy": 380,
+      "description": "発表原稿を作成するスキルです。時間換算と削り箇所の指定まで含みます。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-presentation-script.html"
+    },
+    {
+      "slug": "zen-presentation-title",
+      "title": "Zen スライドタイトルスキル",
+      "name_en": "Zen Presentation Title Skill",
+      "category": "presentation",
+      "category_name": "プレゼン構成",
+      "price_jpy": 380,
+      "description": "スライドタイトルをメッセージ型に書き換えるスキルです。タイトル一覧で資料の説得力が上がります。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-presentation-title.html"
+    },
+    {
+      "slug": "zen-search-intent",
+      "title": "Zen 検索意図分類スキル",
+      "name_en": "Zen Search Intent Intent Skill",
+      "category": "seo",
+      "category_name": "SEO記事構成",
+      "price_jpy": 380,
+      "description": "キーワードから検索意図を分類し、作るべき記事タイプを即決できる単機能スキルです。構成作りの前に意図を固定することで、的外れな記事を防ぎます。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-search-intent.html"
+    },
+    {
+      "slug": "zen-seo-faq-schema",
+      "title": "Zen SEO FAQ構造化データ下書きスキル",
+      "name_en": "Zen SEO FAQ Schema Skill",
+      "category": "seo",
+      "category_name": "SEO記事構成",
+      "price_jpy": 380,
+      "description": "Q&A一覧から検索結果リッチリザルト向けJSON-LDを生成し、本文との一致をチェックするスキルです。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-seo-faq-schema.html"
+    },
+    {
+      "slug": "zen-seo-newyear-plan",
+      "title": "Zen SEO 年明け記事計画スキル",
+      "name_en": "Zen SEO New Year Plan Skill",
+      "category": "seo",
+      "category_name": "SEO記事構成",
+      "price_jpy": 380,
+      "description": "SEO記事の年明け1か月分の公開・更新計画を、検索意図と鮮度で週ごとに並べる。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-seo-newyear-plan.html"
+    },
+    {
+      "slug": "zen-seo-refresh-check",
+      "title": "Zen SEO リライト優先順位スキル",
+      "name_en": "Zen SEO Refresh Check Skill",
+      "category": "seo",
+      "category_name": "SEO記事構成",
+      "price_jpy": 380,
+      "description": "SEO記事のリライト優先順位を、検索順位・流入・鮮度の3軸で決めるスキルです。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-seo-refresh-check.html"
+    },
+    {
+      "slug": "zen-seo-yearend-audit",
+      "title": "Zen SEO 年末コンテンツ棚卸しスキル",
+      "name_en": "Zen SEO Year-End Audit Skill",
+      "category": "seo",
+      "category_name": "SEO記事構成",
+      "price_jpy": 380,
+      "description": "SEO記事を年末に棚卸しし、残す・直す・統合する・下げるを流入と鮮度で仕分ける。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-seo-yearend-audit.html"
+    },
+    {
+      "slug": "zen-sns-hashtag",
+      "title": "Zen ハッシュタグ選定スキル",
+      "name_en": "Zen Social Media Hashtags Skill",
+      "category": "sns",
+      "category_name": "SNS投稿",
+      "price_jpy": 380,
+      "description": "ハッシュタグを3層構造で選定するスキルです。媒体別の個数調整まで行います。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-sns-hashtag.html"
+    },
+    {
+      "slug": "zen-sns-hook",
+      "title": "Zen SNS冒頭フックスキル",
+      "name_en": "Zen Social Media Hook Skill",
+      "category": "sns",
+      "category_name": "SNS投稿",
+      "price_jpy": 380,
+      "description": "冒頭1行のフックを型違いで10案作るスキルです。投稿・記事の読まれ始めを改善します。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-sns-hook.html"
+    },
+    {
+      "slug": "zen-sns-instagram",
+      "title": "Zen Instagramキャプションスキル",
+      "name_en": "Zen Social Media Instagram Skill",
+      "category": "sns",
+      "category_name": "SNS投稿",
+      "price_jpy": 380,
+      "description": "Instagramキャプションを作成するスキルです。冒頭設計からハッシュタグ整理まで行います。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-sns-instagram.html"
+    },
+    {
+      "slug": "zen-sns-note",
+      "title": "Zen note記事構成スキル",
+      "name_en": "Zen Social Media note Skill",
+      "category": "sns",
+      "category_name": "SNS投稿",
+      "price_jpy": 380,
+      "description": "note記事のタイトルと構成を作成するスキルです。記事タイプ別の流れ設計付きです。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-sns-note.html"
+    },
+    {
+      "slug": "zen-sns-x",
+      "title": "Zen X投稿文スキル",
+      "name_en": "Zen Social Media X (Twitter) Skill",
+      "category": "sns",
+      "category_name": "SNS投稿",
+      "price_jpy": 380,
+      "description": "X投稿文を型違いで3案作るスキルです。文字数管理とリンク配置まで含みます。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-sns-x.html"
+    },
+    {
+      "slug": "zen-title-ideas",
+      "title": "Zen タイトル案作成スキル",
+      "name_en": "Zen Title Ideas Skill",
+      "category": "seo",
+      "category_name": "SEO記事構成",
+      "price_jpy": 380,
+      "description": "型の異なるタイトル案を10本作り、推奨案まで絞り込むスキルです。クリック率を意識したタイトル付けを短時間で終わらせます。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-title-ideas.html"
+    }
+  ]
+}
