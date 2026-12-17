@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" font-family="'Hiragino Sans','Noto Sans JP',sans-serif">
+<rect width="960" height="560" fill="#0f1e2e"/>
+<text x="480" y="58" text-anchor="middle" font-size="36" font-weight="bold" fill="#ffffff">Zen Games ＆ Zen Store</text>
+<text x="480" y="92" text-anchor="middle" font-size="17" fill="#bcd3e8">無料ブラウザゲーム30本 × AIスキル65点（スマホでそのまま）</text>
+
+<!-- card 1 games -->
+<rect x="40" y="130" width="270" height="230" rx="16" fill="#16324a" stroke="#3fa7d6" stroke-width="2"/>
+<text x="175" y="172" text-anchor="middle" font-size="22" font-weight="bold" fill="#7fd1f0">🎮 無料ゲーム</text>
+<text x="175" y="222" text-anchor="middle" font-size="52" font-weight="bold" fill="#ffffff">30本</text>
+<text x="175" y="262" text-anchor="middle" font-size="15" fill="#d7e7f5">インストール不要</text>
+<text x="175" y="288" text-anchor="middle" font-size="15" fill="#d7e7f5">旗艦5本＋ミニゲーム</text>
+<text x="175" y="330" text-anchor="middle" font-size="14" fill="#9fc3dd">hiroshi57.github.io/</text>
+<text x="175" y="350" text-anchor="middle" font-size="14" fill="#9fc3dd">R-325-games-zen/</text>
+
+<!-- card 2 skills -->
+<rect x="345" y="130" width="270" height="230" rx="16" fill="#2a2140" stroke="#9b7ede" stroke-width="2"/>
+<text x="480" y="172" text-anchor="middle" font-size="22" font-weight="bold" fill="#c9b3f5">🤖 AIスキル</text>
+<text x="480" y="222" text-anchor="middle" font-size="52" font-weight="bold" fill="#ffffff">65点</text>
+<text x="480" y="262" text-anchor="middle" font-size="15" fill="#e6ddf7">SEO／LLMO／Excel図形</text>
+<text x="480" y="288" text-anchor="middle" font-size="15" fill="#e6ddf7">議事録／Chatwork／見積 ほか</text>
+<text x="480" y="330" text-anchor="middle" font-size="14" fill="#c3b2e8">詳細ページ：skills.html</text>
+<text x="480" y="350" text-anchor="middle" font-size="14" fill="#c3b2e8">無料サンプル5点あり</text>
+
+<!-- card 3 store -->
+<rect x="650" y="130" width="270" height="230" rx="16" fill="#123528" stroke="#3ecf8e" stroke-width="2"/>
+<text x="785" y="172" text-anchor="middle" font-size="22" font-weight="bold" fill="#7de8b6">🛒 Zen Store</text>
+<text x="785" y="222" text-anchor="middle" font-size="40" font-weight="bold" fill="#ffffff">単品 ¥380〜</text>
+<text x="785" y="262" text-anchor="middle" font-size="15" fill="#d2f2e2">分野別まとめパックあり</text>
+<text x="785" y="288" text-anchor="middle" font-size="15" fill="#d2f2e2">購入ボタンから決済へ</text>
+<text x="785" y="330" text-anchor="middle" font-size="14" fill="#9adbbd">shop.html</text>
+<text x="785" y="350" text-anchor="middle" font-size="14" fill="#9adbbd">特商法・返金ポリシー掲載</text>
+
+<!-- flow -->
+<text x="480" y="408" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">使い方の流れ</text>
+<g font-size="15" fill="#0f1e2e" font-weight="bold">
+<rect x="55" y="430" width="180" height="52" rx="26" fill="#7fd1f0"/>
+<text x="145" y="462" text-anchor="middle">① ゲームで遊ぶ</text>
+<rect x="285" y="430" width="180" height="52" rx="26" fill="#c9b3f5"/>
+<text x="375" y="462" text-anchor="middle">② スキル詳細を見る</text>
+<rect x="515" y="430" width="180" height="52" rx="26" fill="#ffe08a"/>
+<text x="605" y="462" text-anchor="middle">③ 無料サンプル試す</text>
+<rect x="745" y="430" width="180" height="52" rx="26" fill="#7de8b6"/>
+<text x="835" y="462" text-anchor="middle">④ Storeで購入</text>
+</g>
+<g fill="#ffffff" font-size="22">
+<text x="248" y="464">›</text><text x="478" y="464">›</text><text x="708" y="464">›</text>
+</g>
+<text x="480" y="530" text-anchor="middle" font-size="14" fill="#8fb0c9">GitHub Pages で公開中 ｜ 日本語 ｜ ブラウザだけで完結</text>
+</svg>
