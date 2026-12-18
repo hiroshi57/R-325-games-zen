@@ -1,11 +1,11 @@
-# Zen Games（無料ブラウザゲーム30本）＆ Zen Store（AIスキル65点）
+# Zen Games（無料ブラウザゲーム30本）＆ Zen Store（AIスキル71点）
 
-![Zen GamesとZen Storeの全体図：無料ゲーム30本、AIスキル65点、Zen Storeへの導線](readme-overview.svg)
+![Zen GamesとZen Storeの全体図：無料ゲーム30本、AIスキル71点、Zen Storeへの導線](readme-overview.svg)
 
 | 入口 | 内容 | リンク |
 |---|---|---|
 | 🎮 無料ブラウザゲーム30本 | インストール不要、スマホのブラウザでそのまま遊べる | https://hiroshi57.github.io/R-325-games-zen/ |
-| 🤖 AIスキル65点・詳細ページ | SEO／LLMO／Excel図形／議事録／Chatwork／見積 ほか | https://hiroshi57.github.io/R-325-games-zen/skills.html |
+| 🤖 AIスキル71点・詳細ページ | SEO／LLMO／Excel図形／議事録／Chatwork／見積 ほか | https://hiroshi57.github.io/R-325-games-zen/skills.html |
 | 🛒 Zen Store | AIスキル販売・単品¥380〜、分野別まとめパックあり | https://hiroshi57.github.io/R-325-games-zen/shop.html |
 | 🎁 無料サンプル5点 | 購入前に試せる | https://hiroshi57.github.io/R-325-games-zen/free-sample.md |
 
