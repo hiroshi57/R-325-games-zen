@@ -12,6 +12,7 @@
       utm_source: q.get("utm_source") || "",
       utm_medium: q.get("utm_medium") || "",
       utm_campaign: q.get("utm_campaign") || "",
+      utm_content: q.get("utm_content") || "",
       ref: ref
     });
     var img = new Image();
