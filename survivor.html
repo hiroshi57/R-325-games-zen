@@ -98,7 +98,7 @@ canvas{display:block;width:100%;height:100%;border-radius:20px;box-shadow:0 20px
 <div id="kvText"><p class="synopsis">100年に一度の星屑アリーナ杯、開幕！<br>空の国や森や海が広がる世界のはるか先、魔界地域から先兵が来た——<br>願いが叶う星屑トロフィーを狙う魔界の先兵を退け、<br>空へ帰る手がかりを求め、ゼンが挑む！</p>
 <p class="zenLine">ゼン「空の国は守る。ぽよっと行こう！」</p>
 <p class="mimiiLine">実況ミミィ（ミミズク）「魔界の先兵も毒舌実況で迎え撃つわよ！」</p></div></div>
-<p id="storyProgress"></p><p id="achProgress" style="color:#fde68a;font-weight:800;font-size:12px"></p></div>
+<p id="storyProgress"></p><p id="achProgress" style="color:#fde68a;font-weight:800;font-size:12px"></p><p id="dailyMission" style="color:#fda4af;font-weight:800;font-size:12px"></p></div>
 <p id="ovText">ドラッグで移動、攻撃は自動！<br>ジェムを集めてレベルアップ強化</p>
 <div id="result"></div><div id="newBest"></div>
 <div id="choices"></div>
@@ -213,6 +213,18 @@ function recordAchievements(){achRec.plays++;achRec.totalKills+=kills;achRec.che
  try{localStorage.setItem('mg_ach_survivor',JSON.stringify(achRec));}catch(e){}
  updateAchProgress();return newly;}
 updateAchProgress();
+/* 今日のミッション: 日付で決まる目標を1日かけて達成（永続化） */
+var MISSIONS=[{id:'kills',label:'敵を150体たおす',target:150,get:function(r){return r.kills;}},{id:'time',label:'合計6分生き延びる',target:360,get:function(r){return Math.floor(r.timeMs/1000);}},{id:'plays',label:'3回プレイする',target:3,get:function(r){return r.plays;}},{id:'level',label:'レベル10に到達する',target:10,get:function(r){return r.bestLevel;}}];
+function missionToday(){var d=new Date();var key=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();var seed=d.getFullYear()*372+(d.getMonth()+1)*31+d.getDate();return {key:key,mission:MISSIONS[seed%MISSIONS.length]};}
+var dailyRec={key:'',kills:0,timeMs:0,plays:0,bestLevel:0,done:false};
+try{var _d=JSON.parse(localStorage.getItem('mg_daily_survivor')||'null');if(_d)dailyRec=_d;}catch(e){}
+function dailyInit(){var t=missionToday();if(dailyRec.key!==t.key){dailyRec={key:t.key,kills:0,timeMs:0,plays:0,bestLevel:0,done:false};try{localStorage.setItem('mg_daily_survivor',JSON.stringify(dailyRec));}catch(e){}}return t;}
+function updateDailyMission(){var el=$('dailyMission');if(!el)return;var t=dailyInit();var cur=Math.min(t.mission.get(dailyRec),t.mission.target);
+ el.textContent='🎯 今日のミッション: '+t.mission.label+'（'+cur+'/'+t.mission.target+'）'+(dailyRec.done?' ✓達成！ミミィ「今日の星、いただき！」':'');}
+function recordDailyMission(){dailyInit();dailyRec.plays++;dailyRec.kills+=kills;dailyRec.timeMs+=timeMs;if(level>dailyRec.bestLevel)dailyRec.bestLevel=level;
+ var t=missionToday();var newlyDone=!dailyRec.done&&t.mission.get(dailyRec)>=t.mission.target;if(newlyDone)dailyRec.done=true;
+ try{localStorage.setItem('mg_daily_survivor',JSON.stringify(dailyRec));}catch(e){}updateDailyMission();return newlyDone;}
+updateDailyMission();
 /* ツバサ装備: 開始画面で解放チェック＋装備切替UI */
 if(window.ZenWings){ZenWings.check();
  wingsRefresh=ZenWings.mount($('wingsUi'),'🪽 ツバサ装備中：移動速度+5%');
@@ -231,7 +243,7 @@ function start(){audio();reset();state='play';
  showBubble('mimii','実況はミミィ！はるか先の魔界地域から\n先兵が来てるわよ、ゼン！');}
 function gameOver(){if(state!=='play')return;state='over';shake=16;flash=.4;sBoom();sOver();
  burst(player.x,player.y,'#5eead4',46,1.7);
- var newlyAch=recordAchievements();var isNew=score>best;if(isNew){best=score;localStorage.setItem('mg_best_survivor',String(best));}hud();
+ var newlyAch=recordAchievements();var dailyDone=recordDailyMission();var isNew=score>best;if(isNew){best=score;localStorage.setItem('mg_best_survivor',String(best));}hud();
  $('ovTitle').textContent='ゲームオーバー';
  $('storyBox').style.display='none';$('wingsUi').style.display='';wingsCheck();
  var ending=timeMs>=420000?'魔界の門の気配が濃くなる。ヴェルノクスの本隊が来る前に、ゼンはツバサで空を守れるか——'
@@ -243,7 +255,7 @@ function gameOver(){if(state!=='play')return;state='over';shake=16;flash=.4;sBoo
   :'ミミィ実況「ここで力尽きた…次こそ勝ちましょ！」';
  $('ovText').innerHTML=ending+'<br>'+mimiiLine;
  $('result').innerHTML='生存 '+fmtTime(timeMs)+'　レベル '+level+'<br>たおした '+kills+'体　スコア '+score+'<br>ベスト '+best;
- $('newBest').innerHTML=(isNew?'★ ハイスコア更新！ ★':'')+(newlyAch.length?'<br>🏅 実績解除: '+newlyAch.join('／'):'');
+ $('newBest').innerHTML=(isNew?'★ ハイスコア更新！ ★':'')+(newlyAch.length?'<br>🏅 実績解除: '+newlyAch.join('／'):'')+(dailyDone?'<br>🎯 今日のミッション達成！':'');
  $('startBtn').textContent='もう一度';
  setTimeout(function(){if(state==='over')$('overlay').classList.remove('hidden');},800);}
 function togglePause(){if(state==='play'){state='pause';$('storyBox').style.display='none';$('wingsUi').style.display='none';
