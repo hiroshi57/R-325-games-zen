@@ -11,12 +11,12 @@ window.ZEN_I18N = Object.assign(window.ZEN_I18N||{}, {
   "ko": "Zen 던전 탐험｜무료 브라우저 게임"
  },
  "スマホで遊べる無料ブラウザゲーム。自動攻撃で敵ウェーブを生き延び、武器を強化する本格サバイバル。物語の章とツバサ装備あり。": {
-  "en": "A free browser game for your phone. Survive waves of enemies with auto-attacks and upgrade your weapons in this full-scale survival game, with story chapters and Tsubasa wings to equip.",
-  "zh": "可在手机上玩的免费浏览器游戏。用自动攻击在敌人浪潮中生存，强化武器，体验正统生存玩法。还有故事章节和可装备的翼。",
-  "ko": "스마트폰으로 즐기는 무료 브라우저 게임. 자동 공격으로 적 웨이브에서 살아남고 무기를 강화하는 본격 서바이벌. 이야기 챕터와 츠바사 장착도 있습니다."
+  "en": "A free browser game for your phone. Survive waves of enemies with auto-attacks and upgrade your weapons in this full-fledged survival game, with story chapters and Tsubasa wings to equip.",
+  "zh": "可在手机上玩的免费浏览器游戏。用自动攻击在敌人浪潮中生存，强化武器，体验硬核生存玩法。还有故事章节和可装备的翼。",
+  "ko": "스마트폰으로 즐기는 무료 브라우저 게임. 자동 공격으로 적 웨이브에서 살아남고 무기를 강화하는 본격적인 서바이벌. 이야기 챕터와 츠바사 장착도 있습니다."
  },
  "スマホで遊べる無料ブラウザゲーム。ランダム迷宮ローグライクの本格ダンジョン探検。地下10階のボスと装備の持ち帰り強化。": {
-  "en": "A free browser game for your phone. Explore a randomly generated roguelike dungeon, face the boss on B10F, and carry your upgraded gear into the next run.",
+  "en": "A free browser game for your phone. Explore a randomly generated roguelike dungeon, face the boss on the 10th basement floor, and carry your upgraded gear into the next run.",
   "zh": "可在手机上玩的免费浏览器游戏。随机迷宫 Roguelike 正统地牢探险。挑战地下10层的首领，强化可带回的装备。",
   "ko": "스마트폰으로 즐기는 무료 브라우저 게임. 랜덤 미궁 로그라이크 본격 던전 탐험. 지하 10층 보스와 이어받는 장비 강화."
  },
@@ -287,7 +287,7 @@ window.ZEN_I18N = Object.assign(window.ZEN_I18N||{}, {
  },
  "ヴェルガ": {
   "en": "Velga",
-  "zh": "薇尔加",
+  "zh": "维尔加",
   "ko": "벨가"
  },
  "ヴェルノクス": {
@@ -311,9 +311,9 @@ window.ZEN_I18N = Object.assign(window.ZEN_I18N||{}, {
   "ko": "츠바사"
  },
  "空の国": {
-  "en": "the Land of the Sky",
+  "en": "the Sky Kingdom",
   "zh": "天空之国",
-  "ko": "하늘나라"
+  "ko": "하늘 왕국"
  },
  "魔界地域": {
   "en": "the Demon Realm",
@@ -331,7 +331,7 @@ window.ZEN_I18N = Object.assign(window.ZEN_I18N||{}, {
   "ko": "별먼지"
  },
  "帰り星の地図": {
-  "en": "Map of the Returning Star",
+  "en": "Map of the Homeward Star",
   "zh": "归星地图",
   "ko": "돌아갈 별의 지도"
  },
@@ -341,9 +341,9 @@ window.ZEN_I18N = Object.assign(window.ZEN_I18N||{}, {
   "ko": "100년에 한 번 열리는 별먼지 아레나 컵, 개막!"
  },
  "空の国や森や海が広がる世界のはるか先、魔界地域から先兵が来た——": {
-  "en": "Far beyond the Land of the Sky, the forests and the seas, a vanguard has come from the Demon Realm—",
+  "en": "Far beyond the Sky Kingdom, the forests and the seas, a vanguard has come from the Demon Realm—",
   "zh": "在天空之国、森林与海洋延伸的世界远方，魔界的先锋来了——",
-  "ko": "하늘나라와 숲, 바다가 펼쳐진 세계 저 멀리, 마계에서 선봉대가 왔다——"
+  "ko": "하늘 왕국와 숲, 바다가 펼쳐진 세계 저 멀리, 마계에서 선봉대가 왔다——"
  },
  "願いが叶う星屑トロフィーを狙う魔界の先兵を退け、": {
   "en": "Drive back the Demon Realm vanguard hunting the wish-granting Stardust Trophy,",
@@ -356,9 +356,9 @@ window.ZEN_I18N = Object.assign(window.ZEN_I18N||{}, {
   "ko": "하늘로 돌아갈 단서를 찾아 젠이 도전한다!"
  },
  "ゼン「空の国は守る。ぽよっと行こう！」": {
-  "en": "Zen: “I'll protect the Land of the Sky. Poyo—let's go!”",
+  "en": "Zen: “I'll protect the Sky Kingdom. Poyo—let's go!”",
   "zh": "泽恩：“我会守护天空之国。啵哟，出发吧！”",
-  "ko": "젠「하늘나라는 지킬 거야. 포요, 가자!」"
+  "ko": "젠「하늘 왕국는 지킬 거야. 포요, 가자!」"
  },
  "実況ミミィ（ミミズク）「魔界の先兵も毒舌実況で迎え撃つわよ！」": {
   "en": "Commentator Mimii the horned owl: “I'll take on the Demon Realm vanguard with my sharp-tongued commentary!”",
@@ -667,7 +667,7 @@ window.ZEN_I18N = Object.assign(window.ZEN_I18N||{}, {
  },
  "先兵退治の名人（累計エリート5体）": {
   "en": "Vanguard Slayer (5 total elites)",
-  "zh": "先锋讨伐名人（累计5只精英）",
+  "zh": "先锋讨伐高手（累计5只精英）",
   "ko": "선봉대 퇴치 달인 (누적 엘리트 5마리)"
  },
  "星の輝きMAX（レベル15到達）": {
@@ -796,9 +796,9 @@ window.ZEN_I18N = Object.assign(window.ZEN_I18N||{}, {
   "ko": "트로피의 진실에 닿은 젠. 하지만 마계와 가론과의 결착은 아직 나지 않았다——"
  },
  "遠くの魔界地域の影は濃くなるばかり。空の国を守るゼンの願いが届く日は、次こそ——": {
-  "en": "The shadow of the distant Demon Realm only grows darker. Next time, Zen's wish to protect the Land of the Sky will surely reach—",
+  "en": "The shadow of the distant Demon Realm only grows darker. Next time, Zen's wish to protect the Sky Kingdom will surely reach—",
   "zh": "远方魔界的影子越来越浓。泽恩守护天空之国的愿望，下次一定能传达——",
-  "ko": "먼 마계의 그림자는 짙어져만 간다. 하늘나라를 지키려는 젠의 소원이 닿는 날은, 다음에야말로——"
+  "ko": "먼 마계의 그림자는 짙어져만 간다. 하늘 왕국를 지키려는 젠의 소원이 닿는 날은, 다음에야말로——"
  },
  "魔界の先兵のうわさは闇の中。ゼンの挑戦は、まだ終わらない——": {
   "en": "Rumors of the Demon Realm vanguard lurk in the dark. Zen's challenge is far from over—",
@@ -906,9 +906,9 @@ window.ZEN_I18N = Object.assign(window.ZEN_I18N||{}, {
   "ko": "마계 선봉대가 늘어나고 있어!"
  },
  "空の国は、守る！": {
-  "en": "I will protect the Land of the Sky!",
+  "en": "I will protect the Sky Kingdom!",
   "zh": "天空之国，由我守护！",
-  "ko": "하늘나라는, 지킬 거야!"
+  "ko": "하늘 왕국는, 지킬 거야!"
  },
  "魔界の先兵は通さない！": {
   "en": "The Demon Realm vanguard shall not pass!",
@@ -977,7 +977,7 @@ window.ZEN_I18N = Object.assign(window.ZEN_I18N||{}, {
  },
  "ヴェルノクスの斥候長ヴェルガ。": {
   "en": "Velga, scout captain of Velnox.",
-  "zh": "我是维尔诺克斯的斥候长薇尔加。",
+  "zh": "我是维尔诺克斯的斥候长维尔加。",
   "ko": "벨녹스의 척후장 벨가."
  },
  "星屑トロフィーの光、魔王様へ届けるわ": {
@@ -997,7 +997,7 @@ window.ZEN_I18N = Object.assign(window.ZEN_I18N||{}, {
  },
  "ヴェルガ撃破！": {
   "en": "Velga defeated!",
-  "zh": "击破薇尔加！",
+  "zh": "击破维尔加！",
   "ko": "벨가 격파!"
  },
  "エリート撃破！": {
@@ -1008,7 +1008,7 @@ window.ZEN_I18N = Object.assign(window.ZEN_I18N||{}, {
  "われもち分裂！": {
   "en": "The split mochi divided!",
   "zh": "裂糯米团分裂了！",
-  "ko": "와레모치 분열!"
+  "ko": "갈라진 모치 분열!"
  },
  "🎁 星屑の宝箱が現れた！": {
   "en": "🎁 A stardust treasure chest appeared!",
@@ -1032,7 +1032,7 @@ window.ZEN_I18N = Object.assign(window.ZEN_I18N||{}, {
  },
  "⚠ 紫霧の斥候長ヴェルガ接近！": {
   "en": "⚠ Velga, scout captain of the purple mist, approaches!",
-  "zh": "⚠ 紫雾斥候长薇尔加接近！",
+  "zh": "⚠ 紫雾斥候长维尔加接近！",
   "ko": "⚠ 보라 안개의 척후장 벨가 접근!"
  },
  "⚠ 魔界の先兵ガロン接近！": {
@@ -1101,9 +1101,9 @@ window.ZEN_I18N = Object.assign(window.ZEN_I18N||{}, {
   "ko": "개"
  },
  "空の国や森や海、雪山や紅葉の谷——いろんな地域からなる世界。": {
-  "en": "A world of many lands—the Land of the Sky, forests, seas, snowy mountains and a valley of autumn leaves.",
+  "en": "A world of many lands—the Sky Kingdom, forests, seas, snowy mountains and a valley of autumn leaves.",
   "zh": "由天空之国、森林、海洋、雪山与红叶谷等许多地区组成的世界。",
-  "ko": "하늘나라와 숲, 바다, 설산과 단풍 계곡——여러 지역으로 이루어진 세계."
+  "ko": "하늘 왕국와 숲, 바다, 설산과 단풍 계곡——여러 지역으로 이루어진 세계."
  },
  "そのはるか先の魔界地域から来た先兵が、村の井戸の底の地下図書館にも入り込んだ。": {
   "en": "A vanguard from the distant Demon Realm has infiltrated even the underground library at the bottom of the village well.",
@@ -1111,7 +1111,7 @@ window.ZEN_I18N = Object.assign(window.ZEN_I18N||{}, {
   "ko": "그 저 멀리 마계에서 온 선봉대가 마을 우물 밑바닥의 지하 도서관에도 들어왔다."
  },
  "ゼンは失われた「帰り星の地図」を探して地下へ潜る。": {
-  "en": "Zen descends underground in search of the lost Map of the Returning Star.",
+  "en": "Zen descends underground in search of the lost Map of the Homeward Star.",
   "zh": "泽恩为寻找失落的《归星地图》潜入地下。",
   "ko": "젠은 잃어버린「돌아갈 별의 지도」를 찾아 지하로 내려간다."
  },
@@ -1126,7 +1126,7 @@ window.ZEN_I18N = Object.assign(window.ZEN_I18N||{}, {
   "ko": "파트너 피코(랜턴 정령)가 어둠을 밝히고 길을 안내해 줘."
  },
  "移動／スワイプで進み、敵にぶつかって攻撃。宝箱の✨で持ち帰り装備を強化。地下10階にはボスが待つ。薬はQキー": {
-  "en": "Move or swipe to advance, and bump into enemies to attack. Use ✨ from chests to upgrade carry-over gear. A boss waits on B10F. Press Q for a potion.",
+  "en": "Move or swipe to advance, and bump into enemies to attack. Use ✨ from chests to upgrade carry-over gear. A boss waits on the 10th basement floor. Press Q for a potion.",
   "zh": "移动／滑动前进，撞向敌人攻击。用宝箱的✨强化可继承装备。地下10层有首领等待。药水按Q键。",
   "ko": "이동／스와이프로 나아가고, 적에게 부딪혀 공격. 보물상자의 ✨로 이어받는 장비를 강화. 지하 10층에는 보스가 기다린다. 물약은 Q키"
  },
@@ -1402,12 +1402,12 @@ window.ZEN_I18N = Object.assign(window.ZEN_I18N||{}, {
  },
  "霧縛の騎士長と地図の間": {
   "en": "The Mistbound Knight Captain and the Map Chamber",
-  "zh": "雾缚骑士长与地图之间",
+  "zh": "雾缚骑士长与地图密室",
   "ko": "안개에 묶인 기사단장과 지도의 방"
  },
  "第6章「霧縛の騎士長と地図の間」": {
   "en": "Chapter 6: “The Mistbound Knight Captain and the Map Chamber”",
-  "zh": "第6章《雾缚骑士长与地图之间》",
+  "zh": "第6章《雾缚骑士长与地图密室》",
   "ko": "제6장「안개에 묶인 기사단장과 지도의 방」"
  },
  "遠くの魔界から先兵が来てる…": {
@@ -1456,9 +1456,9 @@ window.ZEN_I18N = Object.assign(window.ZEN_I18N||{}, {
   "ko": "지도의 마지막 페이지가 가까워!"
  },
  "空の国を守るため、進もう！": {
-  "en": "Let's press on to protect the Land of the Sky!",
+  "en": "Let's press on to protect the Sky Kingdom!",
   "zh": "为了守护天空之国，前进吧！",
-  "ko": "하늘나라를 지키기 위해, 나아가자!"
+  "ko": "하늘 왕국를 지키기 위해, 나아가자!"
  },
  "ルクス「霧が…晴れた。地図は君に託す」": {
   "en": "Lux: “The mist… has cleared. I entrust the map to you.”",
@@ -1466,7 +1466,7 @@ window.ZEN_I18N = Object.assign(window.ZEN_I18N||{}, {
   "ko": "룩스「안개가… 걷혔다. 지도는 너에게 맡긴다」"
  },
  "帰り星の地図がそろった！ 空へ帰れる！": {
-  "en": "The Map of the Returning Star is complete! We can return to the sky!",
+  "en": "The Map of the Homeward Star is complete! We can return to the sky!",
   "zh": "归星地图凑齐了！可以回到天空了！",
   "ko": "돌아갈 별의 지도가 완성됐다! 하늘로 돌아갈 수 있어!"
  },
@@ -1482,7 +1482,7 @@ window.ZEN_I18N = Object.assign(window.ZEN_I18N||{}, {
  },
  "地下10階「地図の間」": {
   "en": "B10F: “The Map Chamber”",
-  "zh": "地下10层《地图之间》",
+  "zh": "地下10层《地图密室》",
   "ko": "지하 10층「지도의 방」"
  },
  "霧縛のルクスが階段を封じてる！": {
@@ -1501,13 +1501,13 @@ window.ZEN_I18N = Object.assign(window.ZEN_I18N||{}, {
   "ko": "힘이 솟아올라!"
  },
  "地図の間まであと一歩…霧縛のルクスの誓いとヴェルノクスの霧が、帰り星の地図をまだ離さない。<br>ピコ「装備は持ち帰れたよ。次こそルクスを正気に戻そう！」": {
-  "en": "Just one step from the Map Chamber… Lux's oath and the mist of Velnox still won't let go of the Map of the Returning Star.<br>Pico: “We kept our gear. Next time, let's bring Lux back to his senses!”",
-  "zh": "距离地图之间只差一步…雾缚卢克斯的誓言与维尔诺克斯之雾，仍不放开归星地图。<br>皮可：“装备带回来了。下次一定要让卢克斯恢复清醒！”",
+  "en": "Just one step from the Map Chamber… Lux's oath and the mist of Velnox still won't let go of the Map of the Homeward Star.<br>Pico: “We kept our gear. Next time, let's bring Lux back to his senses!”",
+  "zh": "距离地图密室只差一步…雾缚卢克斯的誓言与维尔诺克斯之雾，仍不放开归星地图。<br>皮可：“装备带回来了。下次一定要让卢克斯恢复清醒！”",
   "ko": "지도의 방까지 한 걸음… 안개에 묶인 룩스의 맹세와 벨녹스의 안개가 돌아갈 별의 지도를 아직 놓지 않는다.<br>피코「장비는 가져왔어. 다음엔 룩스를 제정신으로 돌리자!」"
  },
  "霧の書庫の奥で、紫の霧がピコの明かりを押し返した…地下10階の地図の間は、もうすぐそこだ。<br>ピコ「持ち帰った装備で強くなって、もう一度潜ろう」": {
   "en": "Deep in the Mist Library, the purple mist pushed back Pico's light… The Map Chamber on B10F is almost there.<br>Pico: “Let's grow stronger with the gear we brought back and dive again.”",
-  "zh": "在雾之书库深处，紫雾逼退了皮可的光…地下10层的地图之间，就在前方。<br>皮可：“用带回的装备变强，再潜一次吧。”",
+  "zh": "在雾之书库深处，紫雾逼退了皮可的光…地下10层的地图密室，就在前方。<br>皮可：“用带回的装备变强，再潜一次吧。”",
   "ko": "안개 서고 깊숙한 곳에서 보라 안개가 피코의 빛을 밀어냈다… 지하 10층 지도의 방은 바로 앞이다.<br>피코「가져온 장비로 강해져서, 다시 한 번 내려가자」"
  },
  "地図の最後のページに手が届きかけた…魔界の先兵を退ける答えは、まだ見つからない。<br>ピコ「ゼン、起きて…！ 次こそ一緒に、答えを見つけよう」": {
@@ -1516,7 +1516,7 @@ window.ZEN_I18N = Object.assign(window.ZEN_I18N||{}, {
   "ko": "지도의 마지막 페이지에 손이 닿을 뻔했다… 마계 선봉대를 물리칠 답은 아직 찾지 못했다.<br>피코「젠, 일어나…! 다음엔 함께 답을 찾자」"
  },
  "番人の問いと魔界の霧が暗闇に響いたまま消えていく…帰り星の地図は、まだ深層で待っている。<br>ピコ「大丈夫、道は覚えてるよ。もう一度潜ろう」": {
-  "en": "The guardian's question and the Demon Realm mist echo into the darkness and fade… The Map of the Returning Star still waits in the depths.<br>Pico: “It's okay, I remember the way. Let's dive again.”",
+  "en": "The guardian's question and the Demon Realm mist echo into the darkness and fade… The Map of the Homeward Star still waits in the depths.<br>Pico: “It's okay, I remember the way. Let's dive again.”",
   "zh": "守护者之问与魔界之雾在黑暗中回响着消散…归星地图仍在深层等待。<br>皮可：“没关系，我记得路。再潜一次吧。”",
   "ko": "수호자의 질문과 마계의 안개가 어둠 속에 울리며 사라진다… 돌아갈 별의 지도는 아직 심층에서 기다리고 있다.<br>피코「괜찮아, 길은 기억하고 있어. 다시 한 번 내려가자」"
  },
@@ -1526,7 +1526,7 @@ window.ZEN_I18N = Object.assign(window.ZEN_I18N||{}, {
   "ko": "물에 잠긴 서고의 거품이 피코의 빛을 비추며 흔들렸다. 마계 선봉대의 기운은 조금 더 앞에 있을 거야.<br>피코「물방울들도 걱정하고 있어. 다음엔 더 깊이 가자」"
  },
  "井戸の底の扉は静かに閉じた…けれど遠くの魔界地域と帰り星の地図の気配は、確かに地下から伝わってくる。<br>ピコ「ゼン、まだ終わりじゃないよ。ぽよっと、もう一回！」": {
-  "en": "The door at the bottom of the well closed quietly… yet the presence of the distant Demon Realm and the Map of the Returning Star surely drifts up from underground.<br>Pico: “Zen, it's not over yet. Poyo—one more time!”",
+  "en": "The door at the bottom of the well closed quietly… yet the presence of the distant Demon Realm and the Map of the Homeward Star surely drifts up from underground.<br>Pico: “Zen, it's not over yet. Poyo—one more time!”",
   "zh": "井底之门静静关上了…但远方魔界与归星地图的气息，确实从地下传来。<br>皮可：“泽恩，还没结束哦。啵哟，再来一次！”",
   "ko": "우물 밑바닥의 문은 조용히 닫혔다… 그래도 먼 마계와 돌아갈 별의 지도의 기운은 확실히 지하에서 전해져 온다.<br>피코「젠, 아직 끝이 아니야. 포요, 한 번 더!」"
  },
@@ -1712,7 +1712,7 @@ window.ZEN_I18N = Object.assign(window.ZEN_I18N||{}, {
  },
  "階。地図の間の先も、霧は続いている…": {
   "en": "F. Beyond the Map Chamber, the mist continues…",
-  "zh": "层。地图之间的前方，雾仍在延续…",
+  "zh": "层。地图密室的前方，雾仍在延续…",
   "ko": "층. 지도의 방 너머에도 안개는 이어진다…"
  },
  "地下8階「霧の書庫」。霧霊と矢の罠に注意！": {
@@ -2061,9 +2061,9 @@ window.ZEN_I18N = Object.assign(window.ZEN_I18N||{}, {
   "ko": " "
  },
  "空の国は守る。ぽよっと行こう！": {
-  "en": "I'll protect the Land of the Sky. Poyo—let's go!",
+  "en": "I'll protect the Sky Kingdom. Poyo—let's go!",
   "zh": "我会守护天空之国。啵哟，出发吧！",
-  "ko": "하늘나라는 지킬 거야. 포요, 가자!"
+  "ko": "하늘 왕국는 지킬 거야. 포요, 가자!"
  },
  "ぽよっと": {
   "en": "Poyo",
@@ -3724,5 +3724,9 @@ window.ZEN_I18N = Object.assign(window.ZEN_I18N||{}, {
   "en": "unlocked",
   "zh": "解锁",
   "ko": "해제"
- }
+ },
+ "敵を30体たおす": {"en": "Defeat 30 enemies", "zh": "击败30个敌人", "ko": "적 30마리 처치"},
+ "3回潜入する": {"en": "Enter the dungeon 3 times", "zh": "进入地牢3次", "ko": "던전에 3회 진입"},
+ "地下5階に到達する": {"en": "Reach basement floor 5", "zh": "到达地下5层", "ko": "지하 5층 도달"},
+ "✓達成！ピコ「今日の星、いただき！」": {"en": "✓ Done! Pico: \"Today's star is ours!\"", "zh": "✓达成！皮可：“今天的星星，拿下了！”", "ko": "✓ 달성! 피코「오늘의 별, 겟!」"}
 });

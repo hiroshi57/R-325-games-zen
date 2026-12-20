@@ -1,5 +1,5 @@
 window.ZEN_I18N = Object.assign(window.ZEN_I18N||{}, {
-"📣 スコアをシェア":{en:"📣 Share your score",zh:"📣 分享分数",ko:"📣 점수 공유하기"},
+"📣 スコアをシェア":{en:"📣 Share your score",zh:"📣 分享得分",ko:"📣 점수 공유하기"},
 "🎁 AIスキル無料サンプル5点":{en:"🎁 5 free AI skill samples",zh:"🎁 5个免费AI技能样本",ko:"🎁 무료 AI 스킬 샘플 5종"},
 "Xでシェア":{en:"Share on X",zh:"分享到 X",ko:"X에 공유"},
 "LINEでシェア":{en:"Share on LINE",zh:"分享到 LINE",ko:"LINE에 공유"},

@@ -69,7 +69,7 @@ window.ZEN_I18N = Object.assign(window.ZEN_I18N || {}, {
   "ボーナス": {en: "Bonus", zh: "奖励", ko: "보너스"},
   "クリアボーナス": {en: "Clear Bonus", zh: "通关奖励", ko: "클리어 보너스"},
   "クリア！": {en: "Clear!", zh: "通关！", ko: "클리어!"},
-  "ニアミス！": {en: "Near Miss!", zh: "险些失误！", ko: "아슬아슬!"},
+  "ニアミス！": {en: "Near Miss!", zh: "擦身而过！", ko: "아슬아슬!"},
   "ニアミス!": {en: "Near Miss!", zh: "险些失误!", ko: "아슬아슬!"},
   "最大タイル": {en: "Biggest Tile", zh: "最大方块", ko: "가장 큰 타일"},
   "最大フルーツ：": {en: "Biggest Fruit: ", zh: "最大水果：", ko: "가장 큰 과일: "},
