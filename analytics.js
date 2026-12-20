@@ -13,7 +13,8 @@
       utm_medium: q.get("utm_medium") || "",
       utm_campaign: q.get("utm_campaign") || "",
       utm_content: q.get("utm_content") || "",
-      ref: ref
+      ref: ref,
+      lang: q.get("lang") || localStorage.getItem("zen_lang") || "ja"
     });
     var img = new Image();
     img.src = "https://dashboard-five-xi-89.vercel.app/api/page-view?" + params.toString();
