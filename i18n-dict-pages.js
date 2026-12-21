@@ -654,4 +654,10 @@ window.ZEN_I18N = Object.assign(window.ZEN_I18N || {}, {
 window.ZEN_I18N = Object.assign(window.ZEN_I18N || {}, {
 "議事録・返信・点検を、型で終わらせる。": {"en": "Finish minutes, replies, and checks with a proven format.", "zh": "会议纪要、回复、检查，都用固定格式一次做完。", "ko": "회의록・답장・점검을 정해진 형식으로 끝내세요."},
 "会議メモは決定・宿題まで、Chatwork・メールは結論先行の返信文に、記事は公開前チェックまで。AIエージェントに読み込ませる単機能スキル90点、全点¥380・買い切り・自動更新なし。まずは無料サンプル5点で出力の型を確認できます。": {"en": "Turn meeting notes into decisions and action items, Chatwork and email into reply drafts that lead with the conclusion, and articles into pre-publish checks. 90 single-purpose skills to load into your AI agent — each ¥380, one-time, no auto-renewal. Start with the 5 free samples to see the output format.", "zh": "把会议记录整理成决定与待办，把Chatwork・邮件写成结论先行的回复稿，把文章做到发布前检查。共90款可让AI智能体读取的单功能技能，每款¥380，一次性购买，不自动续费。先用5款免费样品确认输出格式。", "ko": "회의 메모는 결정・숙제까지, Chatwork・메일은 결론부터 쓰는 답장문으로, 글은 공개 전 체크까지. AI 에이전트에 읽히는 단일 기능 스킬 90종, 전종 각 ¥380・일회성 결제・자동 갱신 없음. 먼저 무료 샘플 5종으로 출력 형식을 확인하세요."},
+"アプリ・図鑑": {en:"Apps & Atlas", zh:"应用・图鉴", ko:"앱・도감"},
+"スキル以外のおすすめ。まず無料で試せます。": {en:"More than skills — start free.", zh:"不止技能，先免费试试。", ko:"스킬 외에도 있어요. 먼저 무료로 써보세요."},
+"せかい3Dデジタル図鑑": {en:"Sekai 3D Digital Atlas", zh:"世界3D数字图鉴", ko:"세카이 3D 디지털 도감"},
+"国連・国際機関・世界の大学の公開データで、200か国以上を3D地球儀と図鑑ページで比べられます。無料版あり、完全版は¥990の買い切り・自動更新なし。": {en:"Compare 200+ countries on a 3D globe and atlas pages, built on open data from the UN, international agencies and universities worldwide. Free version available; the full version is a one-time ¥990, no auto-renewal.", zh:"用联合国、国际机构和世界大学的公开数据，在3D地球仪和图鉴页面上对比200多个国家。有免费版，完整版一次性付费990日元，不自动续费。", ko:"UN・국제기구・세계 대학의 공개 데이터로 200개국 이상을 3D 지구본과 도감 페이지에서 비교할 수 있어요. 무료판이 있고, 완전판은 ¥990 일회성 결제・자동 갱신 없음."},
+"無料〜¥990": {en:"Free – ¥990", zh:"免费～990日元", ko:"무료~¥990"},
+"無料で見る": {en:"Try it free", zh:"免费查看", ko:"무료로 보기"},
 });
