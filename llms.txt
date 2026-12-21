@@ -29,3 +29,4 @@
 - EN landing: https://hiroshi57.github.io/R-325-games-zen/en.html (short: r/en.html)
 - ZH landing: https://hiroshi57.github.io/R-325-games-zen/zh.html (short: r/zh.html)
 - KO landing: https://hiroshi57.github.io/R-325-games-zen/ko.html (short: r/ko.html)
+- HI landing (Hindi for India): https://hiroshi57.github.io/R-325-games-zen/hi.html (short: r/hi.html)
