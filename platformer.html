@@ -413,8 +413,19 @@ const ACHIEVEMENTS=[
 function refreshRecords(){const el=$('recordProg');if(!el)return;
  const got=ACHIEVEMENTS.filter(a=>a[1]()).map(a=>a[0]);
  el.innerHTML='累計記録：冒険 '+records.plays+'回／ステージクリア '+records.stageClears+'回／コイン '+records.coins+'枚'
-  +'<br>実績 '+got.length+'/'+ACHIEVEMENTS.length+(got.length?'：'+got.join('・'):'（最初の冒険で「はじめの一歩」）');}
-function bumpRecord(key,n){records[key]+=n||1;saveRecords();refreshRecords();}
+  +'<br>実績 '+got.length+'/'+ACHIEVEMENTS.length+(got.length?'：'+got.join('・'):'（最初の冒険で「はじめの一歩」）');
+ const t=platformerDailyInit();const cur=Math.min(t.mission.get(),t.mission.target);
+ el.innerHTML+='<br>🎯 今日のミッション: '+t.mission.label+'（'+cur+'/'+t.mission.target+'）'+(cur>=t.mission.target?' ✓達成！ソラ「今日の星、いただき！」':'');}
+
+/* 今日のミッション（2026-12-21追加）: 日替わり目標を1日かけて達成（永続化） */
+function platformerDailyInit(){const d=new Date();const key=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+ let v=null;try{v=JSON.parse(localStorage.getItem('mg_platformer_daily')||'null');}catch(e){}
+ if(!v||v.date!==key){v={date:key,plays:0,stageClears:0,coins:0};try{localStorage.setItem('mg_platformer_daily',JSON.stringify(v));}catch(e){}}
+ const kind=(Math.floor(d.getTime()/86400000))%3;
+ const missions=[{label:'コインを20枚集める',target:20,get:()=>v.coins},{label:'冒険に2回出る',target:2,get:()=>v.plays},{label:'ステージを1つクリアする',target:1,get:()=>v.stageClears}];
+ return {daily:v,mission:missions[kind]};}
+function bumpDaily(key){const t=platformerDailyInit();t.daily[key]=(t.daily[key]|0)+1;try{localStorage.setItem('mg_platformer_daily',JSON.stringify(t.daily));}catch(e){}}
+function bumpRecord(key,n){records[key]+=n||1;saveRecords();for(let i=0;i<(n||1);i++)bumpDaily(key);refreshRecords();}
 /* 旧版で終章（4）まで見た人は、終章を新しい番号（6）へ移行して完結状態を保つ */
 try{if(!localStorage.getItem('mg_platformer_story_v2')){
  if(storyChapter>=4){storyChapter=6;

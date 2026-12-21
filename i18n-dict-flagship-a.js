@@ -3729,4 +3729,12 @@ window.ZEN_I18N = Object.assign(window.ZEN_I18N||{}, {
  "3回潜入する": {"en": "Enter the dungeon 3 times", "zh": "进入地牢3次", "ko": "던전에 3회 진입"},
  "地下5階に到達する": {"en": "Reach basement floor 5", "zh": "到达地下5层", "ko": "지하 5층 도달"},
  "✓達成！ピコ「今日の星、いただき！」": {"en": "✓ Done! Pico: \"Today's star is ours!\"", "zh": "✓达成！皮可：“今天的星星，拿下了！”", "ko": "✓ 달성! 피코「오늘의 별, 겟!」"}
+,
+ "コインを20枚集める": {"en": "Collect 20 coins", "zh": "收集20枚金币", "ko": "코인 20개 모으기"}
+,
+ "冒険に2回出る": {"en": "Set out on 2 adventures", "zh": "出发冒险2次", "ko": "모험 2회 출발"}
+,
+ "ステージを1つクリアする": {"en": "Clear 1 stage", "zh": "通关1个关卡", "ko": "스테이지 1개 클리어"}
+,
+ " ✓達成！ソラ「今日の星、いただき！」": {"en": " ✓ Done! Sora: “Today's star is ours!”", "zh": " ✓达成！索拉：“今天的星星，拿下了！”", "ko": " ✓ 달성! 소라「오늘의 별, 겟!」"}
 });
