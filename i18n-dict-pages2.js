@@ -470,3 +470,21 @@ window.ZEN_I18N = Object.assign(window.ZEN_I18N || {}, {
 "アクセス計測について：当サイトでは流入数を把握するため、Cookieを使わず、個人を特定しない集計（閲覧ページ・流入元・端末区分）のみを行っています。IPアドレスや個人を識別する情報は保存しません。":{en:"About access measurement: To understand visitor numbers, this site performs only aggregate counting that does not identify individuals (pages viewed, referrer, device type) without using cookies. IP addresses and personally identifying information are not stored.",zh:"关于访问计量：本站为把握流入数，不使用Cookie，仅进行不特定个人的统计（浏览页面·流入来源·设备类别）。不保存IP地址或可识别个人的信息。",ko:"액세스 계측에 대해: 본 사이트에서는 유입수를 파악하기 위해 Cookie를 사용하지 않고 개인을 특정하지 않는 집계(열람 페이지·유입원·단말 구분)만 수행하고 있습니다. IP 주소나 개인을 식별하는 정보는 저장하지 않습니다."},
 "無料ブラウザゲーム30本":{en:"30 Free Browser Games",zh:"免费浏览器游戏30款",ko:"무료 브라우저 게임 30종"}
 });
+
+/* === 2026-12-21 free-sample next-step === */
+window.ZEN_I18N = Object.assign(window.ZEN_I18N || {}, {
+"次の一手：サンプルの続きは、この3点から": {"en": "Your next step: start with these three", "zh": "下一步：先从这3款开始", "ko": "다음 단계: 샘플 다음은 이 3종부터"},
+"無料サンプルで型が合ったら、仕事を最後まで終わらせる有料スキルを1点だけ。全点¥380・買い切り・自動更新なしです。": {"en": "If the free samples fit how you work, pick just one paid skill to finish the job end to end. Every skill is ¥380, one-time, no auto-renewal.", "zh": "如果免费样品的格式合用，只需选1款付费技能，把工作做到收尾。全部每款¥380，一次性购买，不自动续费。", "ko": "무료 샘플의 형식이 맞았다면, 일을 끝까지 마무리하는 유료 스킬 1종만 고르세요. 전종 각 ¥380, 일회성 결제, 자동 갱신 없음입니다."},
+"議事録 決定理由抽出": {"en": "Meeting Minutes: Decision Rationale", "zh": "会议纪要：决定理由提取", "ko": "회의록 결정 이유 추출"},
+"：決定事項に理由・前提・見直し条件を付けて、蒸し返しを防ぐ": {"en": ": attach the reasoning, assumptions, and review conditions to each decision so it doesn't get relitigated", "zh": "：为每项决定附上理由、前提与复查条件，避免日后反复争论", "ko": ": 결정 사항에 이유・전제・재검토 조건을 붙여, 나중에 다시 번복되지 않게 합니다"},
+"Chatwork 判断依頼・選択肢提示": {"en": "Chatwork: Decision Request with Options", "zh": "Chatwork：请示判断・给出选项", "ko": "Chatwork 판단 요청・선택지 제시"},
+"：選択肢・推奨・期限を1通で伝えて、返事を早める": {"en": ": lay out the options, your recommendation, and the deadline in one message to get a faster reply", "zh": "：在一封消息里写清选项、推荐与期限，让回复来得更快", "ko": ": 선택지・추천・기한을 한 통에 담아 답장을 앞당깁니다"},
+"SEO 公開前チェック": {"en": "SEO: Pre-Publish Check", "zh": "SEO：发布前检查", "ko": "SEO 공개 전 체크"},
+"：タイトル・見出し・内部リンクの抜けを、直す順に並べる": {"en": ": surface gaps in titles, headings, and internal links, ordered by what to fix first", "zh": "：找出标题、章节标题、内部链接的疏漏，并按优先顺序排列", "ko": ": 제목・소제목・내부 링크의 빠진 곳을 고칠 순서대로 나열합니다"},
+"Zen Storeで全90点を見る（各¥380）": {"en": "See all 90 skills in the Zen Store (¥380 each)", "zh": "在Zen Store查看全部90款（每款¥380）", "ko": "Zen Store에서 전 90종 보기(각 ¥380)"},
+"次の一手：サンプルが合ったら、必要な1点だけ": {"en": "Your next step: if a sample fits, just get the one you need", "zh": "下一步：如果样品合用，只买需要的那1款", "ko": "다음 단계: 샘플이 맞았다면 필요한 1종만"},
+"有料スキルは全90点・全点¥380（買い切り・自動更新なし）。分野別まとめパック¥980／全90点コンプリート¥9,800もあります。": {"en": "90 paid skills, each ¥380 (one-time, no auto-renewal). Category bundles are ¥980, and the complete 90-skill pack is ¥9,800.", "zh": "付费技能共90款，每款¥380（一次性购买，不自动续费）。另有按领域打包¥980／90款全集¥9,800。", "ko": "유료 스킬은 전 90종・각 ¥380(일회성 결제, 자동 갱신 없음). 분야별 묶음 팩 ¥980／전 90종 컴플리트 ¥9,800도 있습니다."},
+"有料スキル全90点・全点¥380のうち、5点をそのまま無料公開しています。コピーしてAIエージェントに読み込ませてください。": {"en": "Of our 90 paid skills (each ¥380), five are published here in full for free. Copy one and load it into your AI agent.", "zh": "付费技能共90款（每款¥380），其中5款在此完整免费公开。复制后让AI智能体读取即可。", "ko": "유료 스킬 전 90종(각 ¥380) 중 5종을 그대로 무료 공개하고 있습니다. 복사해서 AI 에이전트에 읽히세요."},
+"AIエージェント用単機能スキル90点のうち5点を無料公開。検索意図分類・議事録要約・Chatwork返信・メール返信・SNSフック。": {"en": "Five of our 90 single-purpose skills for AI agents, published free: search-intent classification, meeting-minutes summaries, Chatwork replies, email replies, and SNS hooks.", "zh": "AI智能体用单功能技能90款中，免费公开5款：搜索意图分类・会议纪要摘要・Chatwork回复・邮件回复・SNS开头钩子。", "ko": "AI 에이전트용 단일 기능 스킬 90종 중 5종을 무료 공개. 검색 의도 분류・회의록 요약・Chatwork 답장・메일 답장・SNS 후크."},
+"スキル詳細一覧（90点）": {"en": "Skill details (all 90)", "zh": "技能详细列表（共90款）", "ko": "스킬 상세 목록(전 90종)"},
+});

@@ -649,3 +649,9 @@ window.ZEN_I18N = Object.assign(window.ZEN_I18N || {}, {
 "と": {en:" and ", zh:"与", ko:"와 "},
 });
 /* === 後続追記はこの下に Object.assign(window.ZEN_I18N || {}, {...}) ブロックを追加してください === */
+
+/* === 2026-12-21 shop hero result-first === */
+window.ZEN_I18N = Object.assign(window.ZEN_I18N || {}, {
+"議事録・返信・点検を、型で終わらせる。": {"en": "Finish minutes, replies, and checks with a proven format.", "zh": "会议纪要、回复、检查，都用固定格式一次做完。", "ko": "회의록・답장・점검을 정해진 형식으로 끝내세요."},
+"会議メモは決定・宿題まで、Chatwork・メールは結論先行の返信文に、記事は公開前チェックまで。AIエージェントに読み込ませる単機能スキル90点、全点¥380・買い切り・自動更新なし。まずは無料サンプル5点で出力の型を確認できます。": {"en": "Turn meeting notes into decisions and action items, Chatwork and email into reply drafts that lead with the conclusion, and articles into pre-publish checks. 90 single-purpose skills to load into your AI agent — each ¥380, one-time, no auto-renewal. Start with the 5 free samples to see the output format.", "zh": "把会议记录整理成决定与待办，把Chatwork・邮件写成结论先行的回复稿，把文章做到发布前检查。共90款可让AI智能体读取的单功能技能，每款¥380，一次性购买，不自动续费。先用5款免费样品确认输出格式。", "ko": "회의 메모는 결정・숙제까지, Chatwork・메일은 결론부터 쓰는 답장문으로, 글은 공개 전 체크까지. AI 에이전트에 읽히는 단일 기능 스킬 90종, 전종 각 ¥380・일회성 결제・자동 갱신 없음. 먼저 무료 샘플 5종으로 출력 형식을 확인하세요."},
+});
