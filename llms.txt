@@ -26,3 +26,6 @@
 ## フォロー・質問
 - note: https://note.com/modern_yarrow516
 - Instagram: https://www.instagram.com/takiz2026/
+- EN landing: https://hiroshi57.github.io/R-325-games-zen/en.html (short: r/en.html)
+- ZH landing: https://hiroshi57.github.io/R-325-games-zen/zh.html (short: r/zh.html)
+- KO landing: https://hiroshi57.github.io/R-325-games-zen/ko.html (short: r/ko.html)

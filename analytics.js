@@ -46,7 +46,10 @@
         if (!a) return;
         var href = a.getAttribute("href") || "";
         var path = null;
-        if (a.getAttribute("data-track") === "sample-next" || href.indexOf("exp-sample-next") >= 0) {
+        var dt = a.getAttribute("data-track");
+        if (dt && /^[a-z0-9-]{1,32}$/.test(dt)) {
+          path = "/click/" + dt;
+        } else if (href.indexOf("exp-sample-next") >= 0) {
           path = "/click/sample-next";
         } else if (href.indexOf("buy.stripe.com") >= 0) {
           path = "/click/buy";

@@ -488,3 +488,24 @@ window.ZEN_I18N = Object.assign(window.ZEN_I18N || {}, {
 "AIエージェント用単機能スキル90点のうち5点を無料公開。検索意図分類・議事録要約・Chatwork返信・メール返信・SNSフック。": {"en": "Five of our 90 single-purpose skills for AI agents, published free: search-intent classification, meeting-minutes summaries, Chatwork replies, email replies, and SNS hooks.", "zh": "AI智能体用单功能技能90款中，免费公开5款：搜索意图分类・会议纪要摘要・Chatwork回复・邮件回复・SNS开头钩子。", "ko": "AI 에이전트용 단일 기능 스킬 90종 중 5종을 무료 공개. 검색 의도 분류・회의록 요약・Chatwork 답장・메일 답장・SNS 후크."},
 "スキル詳細一覧（90点）": {"en": "Skill details (all 90)", "zh": "技能详细列表（共90款）", "ko": "스킬 상세 목록(전 90종)"},
 });
+
+/* === exp-2026-12-21 country measures === */
+window.ZEN_I18N = Object.assign(window.ZEN_I18N || {}, {
+"🎁 無料サンプル": {"en": "🎁 Free samples", "zh": "🎁 免费样品", "ko": "🎁 무료 샘플"},
+"次の一手：無料サンプルで型を確かめる": {"en": "Next step: check the format with free samples", "zh": "下一步：用免费样品确认格式", "ko": "다음 단계: 무료 샘플로 형식 확인하기"},
+"議事録・返信・点検の型を、まず無料5点で。全90点は各¥380・買い切りです。": {"en": "Start with five free templates for minutes, replies, and checks. All 90 skills are ¥380 each, one-time.", "zh": "先用5款免费样品试试会议纪要・回复・检查的格式。全部90款每款¥380，一次性购买。", "ko": "회의록・답장・점검 형식을 먼저 무료 5종으로 확인하세요. 전 90종 각 ¥380, 일회성 결제입니다."},
+"無料サンプル5点": {"en": "5 free samples", "zh": "5款免费样品", "ko": "무료 샘플 5종"},
+"スキル詳細一覧": {"en": "Skill details", "zh": "技能详细列表", "ko": "스킬 상세 목록"},
+"迷ったら、悩みで選ぶ3点": {"en": "Not sure? Pick by your pain point", "zh": "拿不准？按烦恼选这3款", "ko": "고민되면, 고민별로 고르는 3종"},
+"会議の決定が蒸し返される": {"en": "Meeting decisions keep getting relitigated", "zh": "会议决定总被翻旧账", "ko": "회의 결정이 자꾸 번복된다"},
+"返事が来ない・判断が止まる": {"en": "No reply, decisions stall", "zh": "没人回复、判断卡住", "ko": "답장이 없고 판단이 멈춘다"},
+"Excel図形の文字を手で直す": {"en": "Fixing text inside Excel shapes by hand", "zh": "手动修改Excel图形里的文字", "ko": "Excel 도형 속 글자를 손으로 고친다"},
+"買う前に、3つだけ確認": {"en": "Three things to check before you buy", "zh": "购买前先确认这3点", "ko": "구매 전에 3가지만 확인하세요"},
+"納品：購入後、メールで通常3日以内に送付します": {"en": "Delivery: sent by email after purchase, usually within 3 days", "zh": "交付：购买后通过邮件发送，通常3天内", "ko": "납품: 구매 후 이메일로 보통 3일 이내 발송합니다"},
+"料金：各¥380・買い切り・自動更新なし。決済画面の商品名は代表名で表示されます": {"en": "Price: ¥380 each, one-time, no auto-renewal. Checkout shows a representative product name", "zh": "价格：每款¥380，一次性购买，不自动续费。结账页显示代表商品名", "ko": "요금: 각 ¥380, 일회성 결제, 자동 갱신 없음. 결제 화면에는 대표 상품명이 표시됩니다"},
+"返金：原則不可。不具合・重複・説明と大きく違う場合は14日以内に連絡ください": {"en": "Refunds: generally not available. For defects, duplicates, or major differences from the description, contact us within 14 days", "zh": "退款：原则上不退款。如有缺陷・重复・与说明明显不符，请在14天内联系", "ko": "환불: 원칙적으로 불가. 결함・중복・설명과 크게 다른 경우 14일 이내에 연락 주세요"},
+"特定商取引法・返金ポリシーを見る": {"en": "See the legal / refund policy", "zh": "查看特定商取引法・退款政策", "ko": "특정상거래법・환불 정책 보기"},
+"先に無料サンプル5点を試す": {"en": "Try the 5 free samples first", "zh": "先试用5款免费样品", "ko": "먼저 무료 샘플 5종 써보기"},
+"次の一手：型が合うか、無料で確かめる": {"en": "Next step: check the format for free", "zh": "下一步：免费确认格式是否合用", "ko": "다음 단계: 형식이 맞는지 무료로 확인하기"},
+"他の分野も見る（全90点）": {"en": "See other categories (all 90)", "zh": "查看其他领域（共90款）", "ko": "다른 분야도 보기(전 90종)"}
+});
