@@ -1,0 +1,25 @@
+{
+  "name": "静家（しずか）/ Shizuka",
+  "short_name": "静家",
+  "description": "話すだけで、おうちが覚えておく。言葉が庭の石になる、静かな記憶の場所。",
+  "lang": "ja",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f1ea",
+  "theme_color": "#f4f1ea",
+  "categories": [
+    "productivity",
+    "lifestyle"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
