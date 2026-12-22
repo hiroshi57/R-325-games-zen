@@ -3737,4 +3737,9 @@ window.ZEN_I18N = Object.assign(window.ZEN_I18N||{}, {
  "ステージを1つクリアする": {"en": "Clear 1 stage", "zh": "通关1个关卡", "ko": "스테이지 1개 클리어"}
 ,
  " ✓達成！ソラ「今日の星、いただき！」": {"en": " ✓ Done! Sora: “Today's star is ours!”", "zh": " ✓达成！索拉：“今天的星星，拿下了！”", "ko": " ✓ 달성! 소라「오늘의 별, 겟!」"}
+,
+ "挑戦に2回出る": {"en": "Take on 2 battles", "zh": "出战2次", "ko": "도전 2회 출전"},
+ "ウェーブ5に到達する": {"en": "Reach wave 5", "zh": "到达第5波", "ko": "웨이브 5 도달"},
+ "ボスを1体倒す": {"en": "Defeat 1 boss", "zh": "击败1个Boss", "ko": "보스 1마리 처치"},
+ " ✓達成！ミラ「今日の切り札、決まったね！」": {"en": " ✓ Done! Mira: \u201cThat was today's trump card!\u201d", "zh": " ✓达成！米拉：“今天的王牌，定下来了！”", "ko": " ✓ 달성! 미라「오늘의 비장의 카드, 정해졌네!」"},
 });

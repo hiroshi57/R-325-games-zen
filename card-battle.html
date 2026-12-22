@@ -387,8 +387,18 @@ let cardRecords={plays:0,bestWave:0,bossWins:0};
 try{const v=JSON.parse(localStorage.getItem('mg_card_records')||'{}');for(const k in cardRecords)cardRecords[k]=Math.max(0,parseInt(v[k],10)||0);}catch(e){}
 function saveCardRecords(){try{localStorage.setItem('mg_card_records',JSON.stringify(cardRecords));}catch(e){}}
 const CARD_ACH=[['初陣',()=>cardRecords.plays>=1],['5回挑戦',()=>cardRecords.plays>=5],['ウェーブ5到達',()=>cardRecords.bestWave>=5],['ウェーブ10到達',()=>cardRecords.bestWave>=10],['決勝到達',()=>cardRecords.bestWave>=12],['ボス撃破',()=>cardRecords.bossWins>=1],['連勝3',()=>rankData.bestStreak>=3]];
+/* 今日のミッション（2026-12-22追加）: 日替わり目標（挑戦2回／ウェーブ5到達／ボス撃破）を永続化 */
+function cardDailyInit(){const d=new Date();const key=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+ let v=null;try{v=JSON.parse(localStorage.getItem('mg_card_daily')||'null');}catch(e){}
+ if(!v||v.date!==key){v={date:key,plays:0,bestWave:0,bossWins:0};try{localStorage.setItem('mg_card_daily',JSON.stringify(v));}catch(e){}}
+ const kind=Math.floor(d.getTime()/86400000)%3;
+ const missions=[{label:'挑戦に2回出る',target:2,get:()=>v.plays},{label:'ウェーブ5に到達する',target:5,get:()=>v.bestWave},{label:'ボスを1体倒す',target:1,get:()=>v.bossWins}];
+ return {daily:v,mission:missions[kind]};}
+function bumpCardDaily(key,val){const t=cardDailyInit();if(key==='bestWave')t.daily.bestWave=Math.max(t.daily.bestWave,val||0);else t.daily[key]=(t.daily[key]|0)+1;try{localStorage.setItem('mg_card_daily',JSON.stringify(t.daily));}catch(e){}}
 function refreshCardRecords(){const el=document.getElementById('records');if(!el)return;const got=CARD_ACH.filter(a=>a[1]()).map(a=>a[0]);
- el.innerHTML='累計：挑戦 '+cardRecords.plays+'回／最高ウェーブ '+cardRecords.bestWave+'／ボス撃破 '+cardRecords.bossWins+'回<br>実績 '+got.length+'/'+CARD_ACH.length+(got.length?'：'+got.join('・'):'（最初の挑戦で「初陣」）');}
+ el.innerHTML='累計：挑戦 '+cardRecords.plays+'回／最高ウェーブ '+cardRecords.bestWave+'／ボス撃破 '+cardRecords.bossWins+'回<br>実績 '+got.length+'/'+CARD_ACH.length+(got.length?'：'+got.join('・'):'（最初の挑戦で「初陣」）');
+ const t=cardDailyInit(),cur=Math.min(t.mission.get(),t.mission.target);
+ el.innerHTML+='<br>🎯 今日のミッション: '+t.mission.label+'（'+cur+'/'+t.mission.target+'）'+(cur>=t.mission.target?' ✓達成！ミラ「今日の切り札、決まったね！」':'');}
 refreshCardRecords();
 function showBubble(head,who,line,sub,dur){bubble={head:head,who:who,line:line,sub:sub,t:dur||3.4,max:dur||3.4};}
 function storyWave(w){const c=CHAPTERS[w];if(!c)return;
@@ -454,7 +464,7 @@ function startTurn(){
 }
 function startGame(){
  score=0;wave=1;turn=0;maxEnergy=3;reward=null;trim=null;busy=false;timers=[];particles=[];popups=[];projectiles=[];
- bubble=null;zenExpr='normal';zenExprT=0;rankLossDone=false;cardRecords.plays++;cardRecords.bestWave=Math.max(cardRecords.bestWave,1);saveCardRecords();refreshCardRecords();
+ bubble=null;zenExpr='normal';zenExprT=0;rankLossDone=false;cardRecords.plays++;cardRecords.bestWave=Math.max(cardRecords.bestWave,1);bumpCardDaily('plays');saveCardRecords();refreshCardRecords();
  P={hp:62,maxhp:62,block:0,str:0,poison:0,reflect:0,drawPenalty:0};
  deck=shuffle(['strike','strike','strike','strike','guard','guard','guard','guard','heavy','heal','draw','poison']);
  hand=[];discard=[];newEnemy();state='play';hideOverlay();startTurn();refreshHud();
@@ -481,10 +491,10 @@ function hurtPlayer(n,src){
  if(dmg>0){popup(112,168,'-'+dmg,'#ff8a80',24);burst(112,250,'#ef5350',14,3.4);doShake(6);sHurt();setZenExpr('hurt',.9);}
  refreshHud();
  if(P.hp<=0){P.hp=0;burst(112,260,'#ffca28',40,5);doFlash('#ef5350',.5);rankLose();
-  cardRecords.bestWave=Math.max(cardRecords.bestWave,wave);saveCardRecords();refreshCardRecords();schedule(.7,()=>endGame('ゲームオーバー',(src?src+'で':'')+'力尽きた… ウェーブ'+wave+'まで到達\n'+rankLine()+'\n——魔界の先兵は、まだ浮島にいる。\nカメじい「ほっほ、負けも修行のうちじゃ」\nゼン「まだまだ、ここから！」'));busy=true;}
+  cardRecords.bestWave=Math.max(cardRecords.bestWave,wave);bumpCardDaily('bestWave',wave);saveCardRecords();refreshCardRecords();schedule(.7,()=>endGame('ゲームオーバー',(src?src+'で':'')+'力尽きた… ウェーブ'+wave+'まで到達\n'+rankLine()+'\n——魔界の先兵は、まだ浮島にいる。\nカメじい「ほっほ、負けも修行のうちじゃ」\nゼン「まだまだ、ここから！」'));busy=true;}
 }
 function winWave(){
- busy=true;setZenExpr('joy',2.2);rankWin(!!E.boss);cardRecords.bestWave=Math.max(cardRecords.bestWave,wave);if(E.boss)cardRecords.bossWins++;saveCardRecords();refreshCardRecords();
+ busy=true;setZenExpr('joy',2.2);rankWin(!!E.boss);cardRecords.bestWave=Math.max(cardRecords.bestWave,wave);if(E.boss){cardRecords.bossWins++;bumpCardDaily('bossWins');}bumpCardDaily('bestWave',wave);saveCardRecords();refreshCardRecords();
  popup(W/2,432,rankLine()+(E.boss?'　ボス撃破+3pt！':''),'#ffe082',15);
  showBubble('勝利！',E.name.replace(' ★',''),E.lose||'まいった…！',
   wave%5===0?'ゼン「先兵を退けた！まだまだ、ここから！」':'ゼン「ぽよっと行こう！次も勝つよ！」',3.2);
