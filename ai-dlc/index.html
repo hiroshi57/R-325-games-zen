@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI開発手順チェック / AI Development Workflow Check｜無料</title>
+<meta name="description" content="AIに開発を任せる前に、決めることの入口を無料で確認。核心テンプレートは¥380スキルで。">
+<style>body{margin:0;font-family:system-ui,sans-serif;background:#17212b;color:#eef4f8;line-height:1.7}.w{max-width:640px;margin:auto;padding:24px 16px 56px}.card{background:#223140;border-radius:16px;padding:16px;margin:12px 0}label{display:block;padding:10px 0}button,a.cta{display:block;width:100%;text-align:center;background:#ffd166;color:#203a43;font-weight:800;border:0;border-radius:999px;padding:15px;text-decoration:none;font-size:16px}.langs button{width:auto;display:inline-block;padding:6px 12px;margin:2px;font-size:13px}</style>
+<script src="../analytics.js" defer></script></head><body><main class="w">
+<div class="langs" id="langs"></div>
+<h1 id="t"></h1><p id="sub"></p><div class="card" id="list"></div>
+<p id="result"></p>
+<a class="cta" href="https://buy.stripe.com/dRmcN63I262V4ynag42ZO0y?client_reference_id=zen-ai-development-workflow" id="buy"></a>
+<p><a href="../guide/ja/apps/ai-dlc.html" style="color:#ffd166">Guide / ガイド</a> · <a href="../shop.html#apps" style="color:#ffd166">Zen Store</a></p>
+<script>
+const D={ja:["AI開発手順チェック","作る前に決めること、入口だけ無料で確認できます。",["誰のための何か決めた","成功の見え方を決めた","作らない範囲を決めた","設計の判断理由を残す場所がある","リスクと戻し方を考えた"],"¥380スキルでテンプレート11点を受け取る","決まっている項目"],en:["AI Development Workflow Check","Check the entrance decisions for free before you build.",["Who it is for","What success looks like","What is out of scope","Where design decisions are recorded","Risks and rollback"],"Get 11 templates with the ¥380 skill","decided"],zh:["AI开发流程检查","动手前先免费确认入口决定。",["为谁而做","成功是什么样","不做什么","设计决定记录在哪里","风险与回退"],"用¥380技能获取11个模板","已决定"],ko:["AI 개발 절차 체크","만들기 전 입구 결정을 무료로 확인하세요.",["누구를 위한 것인가","성공의 모습","만들지 않을 범위","설계 결정 기록 장소","리스크와 되돌리기"],"¥380 스킬로 템플릿 11점 받기","결정됨"],hi:["AI विकास कार्यप्रवाह जाँच","बनाने से पहले प्रवेश फैसले मुफ़्त जाँचें।",["किसके लिए","सफलता कैसी दिखेगी","क्या नहीं बनाना","डिज़ाइन फैसले कहाँ दर्ज होंगे","जोखिम और वापसी"],"¥380 स्किल से 11 टेम्पलेट पाएँ","तय"],pt:["Checagem de fluxo de desenvolvimento com IA","Confira grátis as decisões de entrada antes de construir.",["Para quem é","Como é o sucesso","O que fica fora","Onde registrar decisões","Riscos e reversão"],"Receba 11 modelos com a skill de ¥380","decididos"],id:["Cek alur pengembangan AI","Periksa keputusan pintu masuk secara gratis sebelum membangun.",["Untuk siapa","Seperti apa suksesnya","Di luar cakupan","Tempat mencatat keputusan desain","Risiko dan rollback"],"Dapatkan 11 template dengan skill ¥380","diputuskan"],es:["Revisión de flujo de desarrollo con IA","Revisa gratis las decisiones de entrada antes de construir.",["Para quién es","Cómo se ve el éxito","Qué queda fuera","Dónde registrar decisiones","Riesgos y reversión"],"Recibe 11 plantillas con la skill de ¥380","decididos"]};
+let lang=new URLSearchParams(location.search).get('lang')||'ja'; if(!D[lang])lang='ja';
+function render(){const d=D[lang];document.documentElement.lang=lang;t.textContent=d[0];sub.textContent=d[1];buy.textContent=d[3];
+list.innerHTML=d[2].map((s,i)=>`<label><input type="checkbox" onchange="upd()"> ${s}</label>`).join('');upd();
+langs.innerHTML=Object.keys(D).map(l=>`<button onclick="lang='${l}';render()">${l}</button>`).join('');}
+function upd(){const n=document.querySelectorAll('input:checked').length;result.textContent=n+' / 5 '+D[lang][4];}
+render();
+</script></main></body></html>
