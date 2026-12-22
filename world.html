@@ -1,0 +1,189 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Zen ワールドマップ拡張｜Zen World Map Expansion</title>
+<meta name="description" content="砂漠・紅葉の谷・魔界ヴェルノクスを巡るZen Games拡張。物語・ステージ・ボス・育成、無料ブラウザゲーム。">
+<meta property="og:title" content="Zen ワールドマップ拡張｜Zen World Map Expansion">
+<meta property="og:description" content="Desert, Autumn Valley and the Demon Realm — new stages, bosses and growth for Zen.">
+<meta property="og:image" content="https://hiroshi57.github.io/R-325-games-zen/ogp.jpg">
+<script src="analytics.js" defer></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Hiragino Sans','Noto Sans JP',sans-serif;background:linear-gradient(180deg,#1a237e,#4a148c 55%,#263238);color:#fff;min-height:100vh}
+.wrap{max-width:640px;margin:0 auto;padding:14px 14px 40px}h1{font-size:26px;margin:8px 0 4px}.sub{opacity:.9;font-size:14px;line-height:1.6}
+.langs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.langs button,.btn{border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:8px 13px;font-weight:700;cursor:pointer}
+.langs button.on{background:#ffd166;color:#263238}.card{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:18px;padding:14px;margin:12px 0}
+.regions{display:grid;grid-template-columns:1fr;gap:10px}.region{border-radius:16px;padding:14px;border:2px solid rgba(255,255,255,.35);cursor:pointer;text-align:left;color:#fff;width:100%}
+.region h3{margin:0 0 4px;font-size:19px}.region p{margin:0;font-size:13px;line-height:1.55;opacity:.95}.region.locked{opacity:.45}
+#desert{background:linear-gradient(145deg,#ef6c00,#6d4c41)}#autumn{background:linear-gradient(145deg,#c62828,#ef6c00)}#demon{background:linear-gradient(145deg,#4a148c,#12002b)}
+body.altcolor #desert{background:linear-gradient(145deg,#00838f,#004d40)}body.altcolor #autumn{background:linear-gradient(145deg,#283593,#6a1b9a)}body.altcolor #demon{background:linear-gradient(145deg,#ad1457,#311b92)}
+canvas{width:100%;height:auto;display:block;border-radius:16px;background:#87ceeb;touch-action:none}
+.hud{display:flex;gap:8px;flex-wrap:wrap;font-weight:800;margin:10px 0}.hud span{background:rgba(0,0,0,.35);padding:6px 10px;border-radius:999px;font-size:13px}
+.pad{display:grid;grid-template-columns:64px 64px 64px;justify-content:center;gap:8px;margin-top:10px}.pad button{height:56px;font-size:22px;border-radius:14px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.18);color:#fff}
+#story{line-height:1.75;font-size:15px;white-space:pre-line}.primary{background:#ffd166!important;color:#263238!important;border:none!important;font-size:16px;padding:12px 20px}
+a{color:#ffd166}.mascot{font-size:44px;text-align:center}body.nochar .mascot{display:none}body.noemoji .emo{display:none}
+.flag{display:grid;grid-template-columns:1fr 1fr;gap:8px}.flag a{background:rgba(255,255,255,.12);border-radius:12px;padding:10px;text-decoration:none;color:#fff;font-weight:700;font-size:13px}
+</style></head><body><div class="wrap">
+<div class="mascot" aria-hidden="true">🪽🧒⚔️</div>
+<h1 id="title">Zen ワールドマップ拡張</h1><p class="sub" id="subtitle"></p>
+<div class="langs" id="langs"></div>
+<div class="hud"><span id="hudLv"></span><span id="hudStar"></span><span id="hudClear"></span></div>
+<section class="card"><h2 id="mapTitle" style="margin-top:0"></h2><div class="regions" id="regions"></div></section>
+<section class="card" id="playCard" hidden>
+<h2 id="stageTitle" style="margin-top:0"></h2><p id="story"></p>
+<div class="hud"><span id="hudHp"></span><span id="hudGoal"></span><span id="hudBoss"></span></div>
+<canvas id="cv" width="600" height="420"></canvas>
+<div class="pad" id="pad"><span></span><button data-k="up">▲</button><span></span><button data-k="left">◀</button><button data-k="down">▼</button><button data-k="right">▶</button></div>
+<p style="font-size:13px;opacity:.9" id="howto"></p>
+<button class="btn primary" id="startBtn"></button> <button class="btn" id="upgradeBtn" hidden></button>
+</section>
+<section class="card"><h2 id="flagTitle" style="margin-top:0"></h2><div class="flag" id="flag"></div>
+<p style="font-size:13px"><a href="characters.html" id="charLink"></a> ／ <a href="index.html" id="homeLink"></a></p></section>
+</div>
+<script>
+"use strict";
+var L={
+ja:{t:"Zen ワールドマップ拡張",s:"ツバサを手に入れたゼンが、砂漠・紅葉の谷・魔界ヴェルノクスへ。物語・ステージ・ボス・育成の拡張です。",map:"🗺 新しい3地域",lv:"Lv",star:"★",clear:"クリア",locked:"前の地域のボスを倒すと解放",stage:"ステージ",boss:"ボス",play:"▶ このステージで遊ぶ",how:"移動：画面ドラッグ／ボタン／矢印キー。剣は自動。★を集め、敵を倒そう。",hp:"HP",goal:"★",bossHp:"ボスHP",win:"クリア！",lose:"力尽きた…もう一度！",up:"育成：攻撃+1",flag:"⚔️ 旗艦5本へ戻る",char:"ワールドマップとキャラクター",home:"Zen Gamesトップ",
+ regions:[["🏜 砂漠","オアシスと砂に埋もれた遺跡。星の秘宝『砂時計の雫』を守るサンドゴーレムが眠る。"],["🍁 紅葉の谷","赤と金に染まる谷。風の精霊モミジが、落ち葉の迷路でゼンを試す。"],["🔮 魔界ヴェルノクス","世界の端の一地域。黒尖城で魔王ゼルガルドが星明かりを独り占めしようとしている。"]],
+ stories:["砂漠の入口。ゼン「ぽよっと行こう！ オアシスの水が、星みたいに光ってる」","遺跡の回廊。砂の番人たちが目を覚ました。","嵐の砂丘。星のかけらが風に運ばれていく！","ボス：サンドゴーレム。『砂時計の雫は、夜の王へ渡さぬ』","紅葉の谷。落ち葉が道を隠し、笑い声が風に混じる。","モミジの迷路。赤い葉の壁が、進むたびに形を変える。","金色の滝。谷の星明かりが、水面で踊っている。","ボス：風の精霊モミジ。『谷を通るなら、風と友だちになりなさい』","魔界の境界。紫霧の向こうに黒尖城グリムスパイア。","枯れ木の森。赤い稲妻が、遠くで何度も光る。","黒い浮島。翼ある魔物の影が城を旋回している。","最終ボス：魔王ゼルガルド。『静かな夜で包めば、星明かりはもっと美しい』"]},
+en:{t:"Zen World Map Expansion",s:"With his wings, Zen flies to the Desert, Autumn Valley and the Demon Realm — new story, stages, bosses and growth.",map:"🗺 Three new regions",lv:"Lv",star:"★",clear:"Cleared",locked:"Beat the previous boss to unlock",stage:"Stage",boss:"Boss",play:"▶ Play this stage",how:"Move: drag / buttons / arrow keys. Sword is automatic. Collect ★ and defeat foes.",hp:"HP",goal:"★",bossHp:"Boss HP",win:"Clear!",lose:"Down… try again!",up:"Grow: Attack +1",flag:"⚔️ Back to the flagship five",char:"World map & characters",home:"Zen Games home",
+ regions:[["🏜 Desert","An oasis and ruins buried in sand. A Sand Golem guards the Hourglass Drop."],["🍁 Autumn Valley","A valley dyed red and gold. Momiji, spirit of wind, tests Zen in a leaf maze."],["🔮 Demon Realm Vernoks","One region at the world's edge. Demon King Zelgard hoards the starlight."]],
+ stories:["Desert gate. Zen: 'Let's go! The oasis sparkles like stars.'","Ruins corridor. The sand guardians wake.","Storm dunes. Star shards ride the wind!","Boss: Sand Golem. 'The Hourglass Drop shall not go to the Night King.'","Autumn Valley. Fallen leaves hide the path; laughter rides the wind.","Momiji's maze. Red leaf walls shift as you walk.","Golden falls. Starlight dances on the water.","Boss: Momiji. 'Befriend the wind to pass this valley.'","Demon border. Grimspire castle beyond purple mist.","Withered forest. Red lightning flashes far away.","Black floating isles. Winged shadows circle the castle.","Final boss: Zelgard. 'Wrapped in quiet night, starlight shines brighter.'"]},
+zh:{t:"Zen 世界地图扩展",s:"获得翅膀的Zen飞向沙漠、红叶谷与魔界——新故事、关卡、Boss与养成。",map:"🗺 三个新地区",lv:"等级",star:"★",clear:"通关",locked:"击败前一地区Boss后解锁",stage:"关卡",boss:"Boss",play:"▶ 开始本关",how:"移动：拖动／按钮／方向键。剑自动攻击。收集★并击败敌人。",hp:"生命",goal:"★",bossHp:"Boss生命",win:"通关！",lose:"倒下了…再试一次！",up:"养成：攻击+1",flag:"⚔️ 回到旗舰五作",char:"世界地图与角色",home:"Zen Games主页",
+ regions:[["🏜 沙漠","绿洲与埋在沙中的遗迹，沙之魔像守护着沙漏之滴。"],["🍁 红叶谷","红与金染成的山谷，风之精灵红叶在落叶迷宫中试炼Zen。"],["🔮 魔界维尔诺克斯","世界边缘的一个地区，魔王泽尔加德想独占星光。"]],
+ stories:["沙漠入口。Zen：出发吧！绿洲像星星一样闪光。","遗迹走廊，沙之守卫苏醒了。","风暴沙丘，星之碎片随风飞舞！","Boss：沙之魔像。沙漏之滴绝不交给夜之王。","红叶谷，落叶藏起道路，笑声随风而来。","红叶的迷宫，红叶之墙不断变化。","金色瀑布，星光在水面起舞。","Boss：红叶。想通过山谷，就与风做朋友。","魔界边境，紫雾之后是黑尖城。","枯木森林，远处红雷闪烁。","黑色浮岛，有翼魔影绕城盘旋。","最终Boss：泽尔加德。静夜包裹之下，星光更美。"]},
+ko:{t:"Zen 월드맵 확장",s:"날개를 얻은 젠이 사막·단풍 골짜기·마계로 날아갑니다. 새 이야기·스테이지·보스·육성.",map:"🗺 새로운 3지역",lv:"Lv",star:"★",clear:"클리어",locked:"이전 보스를 이기면 해금",stage:"스테이지",boss:"보스",play:"▶ 이 스테이지 플레이",how:"이동: 드래그/버튼/방향키. 검은 자동. ★를 모으고 적을 물리치세요.",hp:"HP",goal:"★",bossHp:"보스 HP",win:"클리어!",lose:"쓰러졌다… 다시 도전!",up:"육성: 공격+1",flag:"⚔️ 플래그십 5작으로",char:"월드맵과 캐릭터",home:"Zen Games 홈",
+ regions:[["🏜 사막","오아시스와 모래에 묻힌 유적. 모래 골렘이 모래시계의 물방울을 지킵니다."],["🍁 단풍 골짜기","붉고 금빛으로 물든 골짜기. 바람의 정령 모미지가 낙엽 미로에서 젠을 시험합니다."],["🔮 마계 베르녹스","세계 끝의 한 지역. 마왕 젤가르드가 별빛을 독차지하려 합니다."]],
+ stories:["사막 입구. 젠: 가자! 오아시스가 별처럼 빛나.","유적 회랑. 모래 수호자들이 깨어났다.","폭풍 사구. 별 조각이 바람에 날린다!","보스: 모래 골렘. 모래시계의 물방울은 밤의 왕에게 주지 않겠다.","단풍 골짜기. 낙엽이 길을 숨기고 웃음소리가 바람에 섞인다.","모미지의 미로. 붉은 잎 벽이 계속 바뀐다.","금빛 폭포. 별빛이 수면에서 춤춘다.","보스: 모미지. 골짜기를 지나려면 바람과 친구가 되렴.","마계 경계. 보랏빛 안개 너머 검은 성.","마른 나무 숲. 먼 곳에서 붉은 번개가 친다.","검은 부유섬. 날개 달린 그림자가 성을 돈다.","최종 보스: 젤가르드. 고요한 밤에 싸이면 별빛은 더 아름답다."]},
+hi:{t:"Zen विश्व मानचित्र विस्तार",s:"पंख पाकर Zen रेगिस्तान, पतझड़ घाटी और दानव लोक की ओर उड़ता है — नई कहानी, चरण, बॉस और विकास।",map:"🗺 तीन नए क्षेत्र",lv:"स्तर",star:"★",clear:"पूर्ण",locked:"पिछले बॉस को हराने पर खुलेगा",stage:"चरण",boss:"बॉस",play:"▶ यह चरण खेलें",how:"चलें: ड्रैग / बटन / तीर कुंजियाँ। तलवार स्वतः चलती है। ★ इकट्ठा करें।",hp:"HP",goal:"★",bossHp:"बॉस HP",win:"पूर्ण!",lose:"हार गए… फिर कोशिश करें!",up:"विकास: हमला +1",flag:"⚔️ मुख्य पाँच खेल",char:"विश्व मानचित्र और पात्र",home:"Zen Games मुखपृष्ठ",
+ regions:[["🏜 रेगिस्तान","नखलिस्तान और रेत में दबे खंडहर। रेत का गोलेम खजाने की रक्षा करता है।"],["🍁 पतझड़ घाटी","लाल-सुनहरी घाटी। हवा की आत्मा मोमिजी पत्तों की भूलभुलैया में परीक्षा लेती है।"],["🔮 दानव लोक वर्नॉक्स","दुनिया के किनारे का एक क्षेत्र। दानव राजा ज़ेलगार्ड तारों की रोशनी हड़पना चाहता है।"]],
+ stories:["रेगिस्तान का द्वार। Zen: चलो! नखलिस्तान तारों जैसा चमकता है।","खंडहर का गलियारा। रेत के रक्षक जाग उठे।","तूफ़ानी टीले। तारे के टुकड़े हवा में उड़ रहे हैं!","बॉस: रेत गोलेम। यह खजाना रात के राजा को नहीं मिलेगा।","पतझड़ घाटी। गिरे पत्ते रास्ता छिपाते हैं।","मोमिजी की भूलभुलैया। लाल पत्तों की दीवारें बदलती हैं।","सुनहरा झरना। पानी पर तारों की रोशनी नाचती है।","बॉस: मोमिजी। घाटी पार करनी है तो हवा से दोस्ती करो।","दानव सीमा। बैंगनी धुंध के पार काला किला।","सूखा जंगल। दूर लाल बिजली चमकती है।","काले तैरते द्वीप। पंखों वाली छायाएँ किले के चारों ओर हैं।","अंतिम बॉस: ज़ेलगार्ड। शांत रात में तारों की रोशनी और सुंदर लगती है।"]},
+pt:{t:"Zen Expansão do Mapa-Múndi",s:"Com suas asas, Zen voa ao Deserto, Vale do Outono e Reino Demoníaco — nova história, fases, chefes e evolução.",map:"🗺 Três novas regiões",lv:"Nv",star:"★",clear:"Concluído",locked:"Derrote o chefe anterior para abrir",stage:"Fase",boss:"Chefe",play:"▶ Jogar esta fase",how:"Mova: arrastar / botões / setas. A espada é automática. Colete ★.",hp:"HP",goal:"★",bossHp:"HP do chefe",win:"Concluído!",lose:"Caiu… tente de novo!",up:"Evoluir: Ataque +1",flag:"⚔️ Voltar aos cinco principais",char:"Mapa-múndi e personagens",home:"Início Zen Games",
+ regions:[["🏜 Deserto","Um oásis e ruínas na areia. Um Golem de Areia guarda o tesouro."],["🍁 Vale do Outono","Vale vermelho e dourado. Momiji, espírito do vento, testa Zen num labirinto de folhas."],["🔮 Reino Demoníaco Vernoks","Uma região na borda do mundo. O Rei Demônio Zelgard quer toda a luz das estrelas."]],
+ stories:["Portão do deserto. Zen: Vamos! O oásis brilha como estrelas.","Corredor das ruínas. Os guardiões de areia acordam.","Dunas de tempestade. Fragmentos de estrela voam no vento!","Chefe: Golem de Areia. O tesouro não irá ao Rei da Noite.","Vale do Outono. Folhas escondem o caminho.","Labirinto de Momiji. Paredes de folhas mudam.","Cachoeira dourada. A luz das estrelas dança na água.","Chefe: Momiji. Faça amizade com o vento para passar.","Fronteira demoníaca. O castelo negro além da névoa roxa.","Floresta seca. Raios vermelhos ao longe.","Ilhas flutuantes negras. Sombras aladas cercam o castelo.","Chefe final: Zelgard. Na noite silenciosa, as estrelas brilham mais."]},
+id:{t:"Zen Ekspansi Peta Dunia",s:"Dengan sayapnya, Zen terbang ke Gurun, Lembah Musim Gugur, dan Alam Iblis — cerita, tahap, bos, dan pertumbuhan baru.",map:"🗺 Tiga wilayah baru",lv:"Lv",star:"★",clear:"Selesai",locked:"Kalahkan bos sebelumnya untuk membuka",stage:"Tahap",boss:"Bos",play:"▶ Main tahap ini",how:"Bergerak: seret / tombol / panah. Pedang otomatis. Kumpulkan ★.",hp:"HP",goal:"★",bossHp:"HP Bos",win:"Selesai!",lose:"Tumbang… coba lagi!",up:"Tumbuh: Serangan +1",flag:"⚔️ Kembali ke lima utama",char:"Peta dunia & karakter",home:"Beranda Zen Games",
+ regions:[["🏜 Gurun","Oasis dan reruntuhan terkubur pasir. Golem Pasir menjaga harta karun."],["🍁 Lembah Musim Gugur","Lembah merah dan emas. Momiji, roh angin, menguji Zen di labirin daun."],["🔮 Alam Iblis Vernoks","Satu wilayah di ujung dunia. Raja Iblis Zelgard ingin menguasai cahaya bintang."]],
+ stories:["Gerbang gurun. Zen: Ayo! Oasis berkilau seperti bintang.","Koridor reruntuhan. Penjaga pasir terbangun.","Bukit badai. Pecahan bintang terbang tertiup angin!","Bos: Golem Pasir. Harta ini takkan kuberikan pada Raja Malam.","Lembah Musim Gugur. Daun gugur menyembunyikan jalan.","Labirin Momiji. Dinding daun merah terus berubah.","Air terjun emas. Cahaya bintang menari di air.","Bos: Momiji. Bertemanlah dengan angin untuk lewat.","Perbatasan iblis. Kastel hitam di balik kabut ungu.","Hutan kering. Petir merah di kejauhan.","Pulau melayang hitam. Bayangan bersayap mengelilingi kastel.","Bos terakhir: Zelgard. Dalam malam sunyi, cahaya bintang lebih indah."]},
+es:{t:"Zen Expansión del Mapamundi",s:"Con sus alas, Zen vuela al Desierto, el Valle de Otoño y el Reino Demoníaco: nueva historia, niveles, jefes y progreso.",map:"🗺 Tres regiones nuevas",lv:"Nv",star:"★",clear:"Completado",locked:"Derrota al jefe anterior para abrir",stage:"Nivel",boss:"Jefe",play:"▶ Jugar este nivel",how:"Muévete: arrastrar / botones / flechas. La espada es automática. Recoge ★.",hp:"PV",goal:"★",bossHp:"PV del jefe",win:"¡Completado!",lose:"Caíste… ¡inténtalo otra vez!",up:"Mejorar: Ataque +1",flag:"⚔️ Volver a los cinco principales",char:"Mapamundi y personajes",home:"Inicio de Zen Games",
+ regions:[["🏜 Desierto","Un oasis y ruinas bajo la arena. Un Gólem de Arena guarda el tesoro."],["🍁 Valle de Otoño","Valle rojo y dorado. Momiji, espíritu del viento, prueba a Zen en un laberinto de hojas."],["🔮 Reino Demoníaco Vernoks","Una región al borde del mundo. El Rey Demonio Zelgard acapara la luz de las estrellas."]],
+ stories:["Puerta del desierto. Zen: ¡Vamos! El oasis brilla como estrellas.","Pasillo de ruinas. Los guardianes de arena despiertan.","Dunas de tormenta. ¡Fragmentos de estrella vuelan con el viento!","Jefe: Gólem de Arena. El tesoro no irá al Rey de la Noche.","Valle de Otoño. Las hojas ocultan el camino.","Laberinto de Momiji. Los muros de hojas cambian.","Cascada dorada. La luz estelar baila en el agua.","Jefe: Momiji. Hazte amigo del viento para pasar.","Frontera demoníaca. El castillo negro tras la niebla púrpura.","Bosque seco. Relámpagos rojos a lo lejos.","Islas flotantes negras. Sombras aladas rodean el castillo.","Jefe final: Zelgard. En la noche silenciosa, las estrellas brillan más."]}
+};
+var LANGS=[["ja","日本語"],["en","English"],["zh","中文"],["ko","한국어"],["hi","हिन्दी"],["pt","Português"],["id","Indonesia"],["es","Español"]];
+var q=new URLSearchParams(location.search),lang=q.get("lang")||localStorage.getItem("mg_lang")||"ja";if(!L[lang])lang="ja";
+var exp=q.get("exp")||"",variant=q.get("v")||"a";
+if(exp==="char"&&variant==="b")document.body.classList.add("nochar");
+if(exp==="emoji"&&variant==="b")document.body.classList.add("noemoji");
+if(exp==="color"&&variant==="b")document.body.classList.add("altcolor");
+var save=JSON.parse(localStorage.getItem("mg_world")||'{"cleared":[],"xp":0,"atk":1,"stars":0}');
+var cur=0,playing=false,keys={},drag=null;
+var cv=document.getElementById("cv"),ctx=cv.getContext("2d");
+var P,E,S,boss,goal,got,hp,frame;
+function t(){return L[lang]}
+function persist(){localStorage.setItem("mg_world",JSON.stringify(save))}
+function level(){return 1+Math.floor(save.xp/50)}
+function unlocked(r){return r===0||save.cleared.indexOf(r*4-1)>=0}
+function render(){
+ document.documentElement.lang=lang;document.title=t().t+"｜Zen World Map Expansion";
+ document.getElementById("title").textContent=t().t;
+ document.getElementById("subtitle").textContent=(exp==="text"&&variant==="b")?t().s.split("。")[0]+"。":t().s;
+ document.getElementById("mapTitle").textContent=t().map;
+ document.getElementById("hudLv").textContent=t().lv+" "+level()+" / ATK "+save.atk;
+ document.getElementById("hudStar").textContent=t().star+" "+save.stars;
+ document.getElementById("hudClear").textContent=t().clear+" "+save.cleared.length+"/12";
+ var lg=document.getElementById("langs");lg.innerHTML="";
+ LANGS.forEach(function(x){var b=document.createElement("button");b.textContent=x[1];if(x[0]===lang)b.className="on";b.onclick=function(){lang=x[0];localStorage.setItem("mg_lang",lang);render()};lg.appendChild(b)});
+ var rg=document.getElementById("regions");rg.innerHTML="";
+ ["desert","autumn","demon"].forEach(function(id,r){
+  var d=document.createElement("div");d.className="region"+(unlocked(r)?"":" locked");d.id=id;
+  var stages="";for(var s=0;s<4;s++){var idx=r*4+s;stages+='<button class="btn" data-stage="'+idx+'" '+(unlocked(r)?"":"disabled")+'>'+(s===3?t().boss:t().stage+" "+(s+1))+(save.cleared.indexOf(idx)>=0?" ✓":"")+"</button> "}
+  d.innerHTML="<h3>"+t().regions[r][0]+"</h3><p>"+t().regions[r][1]+(unlocked(r)?"":"<br>"+t().locked)+"</p><p style='margin-top:8px'>"+stages+"</p>";
+  rg.appendChild(d)});
+ rg.querySelectorAll("[data-stage]").forEach(function(b){b.onclick=function(){selectStage(+b.dataset.stage)}});
+ document.getElementById("flagTitle").textContent=t().flag;
+ document.getElementById("flag").innerHTML=[["survivor.html","Zen サバイバルアリーナ"],["dungeon.html","Zen ダンジョン探検"],["platformer.html","Zen ほしぞらアドベンチャー"],["card-battle.html","Zen カードバトル"],["tower-defense.html","Zen まもりの塔"]].map(function(x){return '<a href="'+x[0]+'?lang='+lang+'">'+x[1]+"</a>"}).join("");
+ document.getElementById("charLink").textContent=t().char;document.getElementById("homeLink").textContent=t().home;
+ if(exp==="buttons"&&variant==="b")document.getElementById("pad").style.display="none";else document.getElementById("pad").style.display="grid";
+ selectStage(cur,true);
+}
+function selectStage(idx,keep){
+ cur=idx;var r=Math.floor(idx/4),s=idx%4;
+ document.getElementById("playCard").hidden=false;
+ document.getElementById("stageTitle").textContent=t().regions[r][0]+" — "+(s===3?t().boss:t().stage+" "+(s+1));
+ document.getElementById("story").textContent=t().stories[idx];
+ document.getElementById("howto").textContent=t().how;
+ document.getElementById("startBtn").textContent=t().play;
+ document.getElementById("upgradeBtn").textContent=t().up+" ("+t().star+"10)";
+ document.getElementById("upgradeBtn").hidden=save.stars<10;
+ if(!keep||!playing)drawIdle(r);
+ updateHud();
+}
+function palette(r){return [["#ffe082","#ef6c00","#8d6e63"],["#ffcc80","#c62828","#6d4c41"],["#311b92","#4a148c","#12002b"]][r]}
+function drawIdle(r){var c=palette(r),g=ctx.createLinearGradient(0,0,0,420);g.addColorStop(0,c[0]);g.addColorStop(1,c[1]);ctx.fillStyle=g;ctx.fillRect(0,0,600,420);
+ ctx.fillStyle="rgba(255,255,255,.85)";for(var i=0;i<24;i++){ctx.beginPath();ctx.arc((i*97)%600,(i*53)%180+10,2.5,0,7);ctx.fill()}
+ ctx.fillStyle=c[2];ctx.beginPath();ctx.moveTo(0,420);ctx.lineTo(140,300);ctx.lineTo(300,380);ctx.lineTo(460,290);ctx.lineTo(600,370);ctx.lineTo(600,420);ctx.fill();
+ drawZen(300,300,1);}
+function drawZen(x,y,dir){ctx.save();ctx.translate(x,y);ctx.scale(dir,1);
+ ctx.fillStyle="#fff8e1";ctx.beginPath();ctx.ellipse(-26,-16,30,12,-.7,0,7);ctx.ellipse(26,-16,30,12,.7,0,7);ctx.fill();
+ ctx.fillStyle="#00897b";ctx.fillRect(-14,-8,28,34);ctx.fillStyle="#ffccbc";ctx.beginPath();ctx.arc(0,-24,19,0,7);ctx.fill();
+ ctx.fillStyle="#6d4c41";ctx.beginPath();ctx.arc(0,-34,20,Math.PI,0);ctx.fill();ctx.fillRect(-20,-36,9,26);ctx.fillRect(11,-36,9,26);
+ ctx.fillStyle="#263238";ctx.beginPath();ctx.arc(-7,-24,3,0,7);ctx.arc(7,-24,3,0,7);ctx.fill();
+ ctx.strokeStyle="#1e88e5";ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(-10,-8);ctx.quadraticCurveTo(-38,4,-46,20);ctx.stroke();
+ ctx.strokeStyle="#eceff1";ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(18,8);ctx.lineTo(42,-8);ctx.stroke();
+ ctx.fillStyle="#8d6e63";ctx.beginPath();ctx.arc(-20,12,15,0,7);ctx.fill();ctx.fillStyle="#ffd166";ctx.font="16px sans-serif";ctx.fillText("★",-27,18);
+ ctx.restore();}
+function updateHud(){document.getElementById("hudHp").textContent=t().hp+" "+(hp==null?"—":Math.max(0,Math.ceil(hp)));
+ document.getElementById("hudGoal").textContent=t().goal+" "+(got||0)+"/"+(goal||0);
+ document.getElementById("hudBoss").textContent=boss?t().bossHp+" "+Math.max(0,Math.ceil(boss.hp)):"";}
+function start(){
+ var r=Math.floor(cur/4),s=cur%4;playing=true;frame=0;got=0;goal=s===3?5:6+s*2;hp=30+level()*5;
+ P={x:300,y:330,dir:1,inv:0};E=[];S=[];boss=null;
+ for(var i=0;i<goal+3;i++)S.push({x:50+Math.random()*500,y:60+Math.random()*280});
+ var n=3+s+r*2;for(var j=0;j<n;j++)E.push(mkEnemy(r,s));
+ if(s===3)boss={x:300,y:110,hp:40+r*35+cur*3,max:40+r*35+cur*3,r:44,hit:0};
+ requestAnimationFrame(loop);
+}
+function mkEnemy(r,s){return{x:60+Math.random()*480,y:50+Math.random()*180,hp:3+r*2+s,r:20,sp:.7+Math.random()*.6+r*.25,hit:0}}
+function loop(){
+ if(!playing)return;frame++;var r=Math.floor(cur/4),s=cur%4;
+ var dx=(keys.right?1:0)-(keys.left?1:0),dy=(keys.down?1:0)-(keys.up?1:0);
+ if(drag){dx=drag.x-P.x;dy=drag.y-P.y;var d=Math.hypot(dx,dy);if(d>8){dx/=d;dy/=d}else{dx=dy=0}}
+ var sp=3.4;if(dx)P.dir=dx>0?1:-1;P.x=Math.max(24,Math.min(576,P.x+dx*sp));P.y=Math.max(40,Math.min(396,P.y+dy*sp));
+ if(P.inv>0)P.inv--;
+ drawIdle(r);
+ S=S.filter(function(st){if(Math.hypot(st.x-P.x,st.y-P.y)<34){got++;save.stars++;return false}return true});
+ ctx.fillStyle="#ffd166";ctx.font="26px sans-serif";S.forEach(function(st){ctx.fillText("★",st.x-12,st.y+9)});
+ function hitFoe(f,big){
+   var d=Math.hypot(f.x-P.x,f.y-P.y);
+   if(d<86&&frame%22===0){f.hp-=save.atk;f.hit=6}
+   if(d<f.r+22&&P.inv===0){hp-=big?6:3;P.inv=45}
+ }
+ E=E.filter(function(e){var d=Math.hypot(P.x-e.x,P.y-e.y)||1;e.x+=(P.x-e.x)/d*e.sp;e.y+=(P.y-e.y)/d*e.sp;hitFoe(e,false);
+   ctx.fillStyle=e.hit>0?"#fff":["#a1887f","#e65100","#7b1fa2"][r];if(e.hit>0)e.hit--;
+   ctx.beginPath();ctx.arc(e.x,e.y,e.r,0,7);ctx.fill();ctx.fillStyle="#263238";ctx.beginPath();ctx.arc(e.x-6,e.y-4,3,0,7);ctx.arc(e.x+6,e.y-4,3,0,7);ctx.fill();
+   return e.hp>0});
+ if(boss){var bd=Math.hypot(P.x-boss.x,P.y-boss.y)||1;boss.x+=(P.x-boss.x)/bd*.55;boss.y+=(P.y-boss.y)/bd*.55;hitFoe(boss,true);
+   ctx.fillStyle=boss.hit>0?"#fff":["#8d6e63","#d84315","#311b92"][r];if(boss.hit>0)boss.hit--;
+   ctx.beginPath();ctx.arc(boss.x,boss.y,boss.r,0,7);ctx.fill();
+   ctx.fillStyle="#ff5252";ctx.beginPath();ctx.arc(boss.x-14,boss.y-10,6,0,7);ctx.arc(boss.x+14,boss.y-10,6,0,7);ctx.fill();
+   ctx.fillStyle="rgba(0,0,0,.5)";ctx.fillRect(150,16,300,14);ctx.fillStyle="#ff5252";ctx.fillRect(152,18,296*Math.max(0,boss.hp/boss.max),10);
+   if(boss.hp<=0)boss=null;}
+ if(frame%22<8){ctx.strokeStyle="rgba(255,255,255,.75)";ctx.lineWidth=4;ctx.beginPath();ctx.arc(P.x,P.y,72,frame*.2,frame*.2+1.6);ctx.stroke()}
+ if(P.inv%10<6)drawZen(P.x,P.y,P.dir);
+ updateHud();
+ var clearedStage=got>=goal&&E.length===0&&(s!==3||!boss);
+ if(hp<=0){playing=false;document.getElementById("story").textContent=t().lose+"\n"+t().stories[cur];persist();render();return}
+ if(clearedStage){playing=false;if(save.cleared.indexOf(cur)<0)save.cleared.push(cur);save.xp+=20+cur*5;persist();
+   document.getElementById("story").textContent=t().win+" "+t().lv+" "+level()+"\n"+t().stories[cur];render();
+   document.getElementById("story").textContent=t().win+" "+t().lv+" "+level()+"\n"+t().stories[cur];return}
+ requestAnimationFrame(loop);
+}
+document.getElementById("startBtn").onclick=start;
+document.getElementById("upgradeBtn").onclick=function(){if(save.stars>=10){save.stars-=10;save.atk++;persist();render()}};
+document.querySelectorAll("#pad button").forEach(function(b){var k=b.dataset.k;
+ b.addEventListener("pointerdown",function(e){e.preventDefault();keys[k]=true});
+ ["pointerup","pointerleave","pointercancel"].forEach(function(ev){b.addEventListener(ev,function(){keys[k]=false})});});
+addEventListener("keydown",function(e){var m={ArrowUp:"up",ArrowDown:"down",ArrowLeft:"left",ArrowRight:"right"};if(m[e.key]){keys[m[e.key]]=true;e.preventDefault()}});
+addEventListener("keyup",function(e){var m={ArrowUp:"up",ArrowDown:"down",ArrowLeft:"left",ArrowRight:"right"};if(m[e.key])keys[m[e.key]]=false});
+function pos(e){var r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*600/r.width,y:(e.clientY-r.top)*420/r.height}}
+cv.addEventListener("pointerdown",function(e){drag=pos(e)});cv.addEventListener("pointermove",function(e){if(drag)drag=pos(e)});
+["pointerup","pointercancel"].forEach(function(ev){cv.addEventListener(ev,function(){drag=null})});
+render();
+</script></body></html>
