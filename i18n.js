@@ -1,17 +1,17 @@
 /* Zen i18n engine: JA (default) / EN / ZH-CN / KO / HI
-   Usage: ?lang=en | ?lang=zh | ?lang=ko | ?lang=hi | ?lang=ja  (saved to localStorage zen_lang)
+   Usage: ?lang=en | ?lang=zh | ?lang=ko | ?lang=hi | ?lang=pt | ?lang=id | ?lang=es | ?lang=ja  (saved to localStorage zen_lang)
    Dictionaries: i18n-dict-*.js register window.ZEN_I18N = { "日本語": {en:"...", zh:"...", ko:"...", hi:"..."} } */
 (function(){
   'use strict';
   var params = new URLSearchParams(location.search);
   var lang = params.get('lang') || localStorage.getItem('zen_lang') || 'ja';
-  if(['ja','en','zh','ko','hi'].indexOf(lang)<0) lang='ja';
+  if(['ja','en','zh','ko','hi','pt','id','es'].indexOf(lang)<0) lang='ja';
   if(params.get('lang')) localStorage.setItem('zen_lang', lang);
   window.ZEN_LANG = lang;
   document.documentElement.lang = lang==='zh' ? 'zh-CN' : lang;
   if(lang==='ja'){ addSwitcher(); return; }
 
-  var DICTS = ['i18n-dict-flagship-a.js','i18n-dict-flagship-b.js','i18n-dict-mini-a.js','i18n-dict-mini-b.js','i18n-dict-pages.js','i18n-dict-pages2.js','i18n-dict-common.js','i18n-dict-hi.js'];
+  var DICTS = ['i18n-dict-flagship-a.js','i18n-dict-flagship-b.js','i18n-dict-mini-a.js','i18n-dict-mini-b.js','i18n-dict-pages.js','i18n-dict-pages2.js','i18n-dict-common.js','i18n-dict-hi.js','i18n-dict-pt.js','i18n-dict-id.js','i18n-dict-es.js'];
   var base = (document.currentScript && document.currentScript.src || '').replace(/i18n\.js.*$/,'');
   var keys = [];
   function rebuildKeys(){
@@ -100,7 +100,7 @@
       var bar=document.createElement('div');
       bar.id='zen-lang-switch';
       bar.style.cssText='position:fixed;top:8px;right:8px;z-index:99999;display:flex;gap:4px;font:13px sans-serif';
-      [['ja','日本語'],['en','EN'],['zh','中文'],['ko','한국어'],['hi','हिन्दी']].forEach(function(pair){
+      [['ja','日本語'],['en','EN'],['zh','中文'],['ko','한국어'],['hi','हिन्दी'],['pt','Português'],['id','Bahasa Indonesia'],['es','Español']].forEach(function(pair){
         var b=document.createElement('button');
         b.textContent=pair[1];
         b.style.cssText='padding:4px 10px;border-radius:999px;border:1px solid rgba(0,0,0,.25);cursor:pointer;'+
