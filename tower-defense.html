@@ -288,10 +288,20 @@ function tdAchievements(){return [
  ['撃破100体',tdStats.totalKills>=100],['撃破500体',tdStats.totalKills>=500],
  ['ウェーブ10到達',progress.bestWave>=10],['ウェーブ20到達',progress.bestWave>=20],
  ['ウェーブ30制覇',progress.cleared30]];}
+/* 今日のミッション（2026-12-23追加）: 日替わり目標（防衛2回／ウェーブ10到達／撃破50体）を永続化 */
+function tdDailyInit(){var d=new Date();var key=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+ var v=null;try{v=JSON.parse(localStorage.getItem('mg_td_daily')||'null');}catch(e){}
+ if(!v||v.date!==key){v={date:key,plays:0,bestWave:0,kills:0};try{localStorage.setItem('mg_td_daily',JSON.stringify(v));}catch(e){}}
+ var kind=Math.floor(d.getTime()/86400000)%3;
+ var missions=[{label:'防衛に2回出る',target:2,get:function(){return v.plays;}},{label:'ウェーブ10に到達する',target:10,get:function(){return v.bestWave;}},{label:'敵を50体倒す',target:50,get:function(){return v.kills;}}];
+ return {daily:v,mission:missions[kind]};}
+function bumpTdDaily(key,val){var t=tdDailyInit();if(key==='bestWave')t.daily.bestWave=Math.max(t.daily.bestWave,val||0);else t.daily[key]=(t.daily[key]|0)+1;try{localStorage.setItem('mg_td_daily',JSON.stringify(t.daily));}catch(e){}}
 function updateAchieveLine(){var el=$('achieveLine');if(!el)return;
  var a=tdAchievements(),got=a.filter(function(x){return x[1];});
  el.textContent='累計: プレイ'+tdStats.plays+'回・撃破'+tdStats.totalKills+'体　実績 '+got.length+'/7'+
-  (got.length?'（'+got.map(function(x){return x[0];}).join('／')+'）':'');}
+  (got.length?'（'+got.map(function(x){return x[0];}).join('／')+'）':'');
+ var dm=tdDailyInit(),cur=Math.min(dm.mission.get(),dm.mission.target);
+ el.textContent+='　🎯 今日のミッション: '+dm.mission.label+'（'+cur+'/'+dm.mission.target+'）'+(cur>=dm.mission.target?' ✓達成！ルナ姫「今日の塔は、星明かりでいっぱいです！」':'');}
 function updateProgressLine(){var el=$('progressLine');if(!el)return;
  el.textContent=progress.bestWave>0?
   ('到達ウェーブ: '+progress.bestWave+(progress.cleared30?'　★ウェーブ30制覇！':'　（ウェーブ30に副将モルガーナ）')):
@@ -331,7 +341,7 @@ if(window.ZenWings){ZenWings.check();
 function burst(x,y,color,n,sp){for(var i=0;i<(n||10);i++){var a=Math.random()*6.283,v=(.6+Math.random()*2.7)*(sp||1);
  particles.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1,life:1,color:color,r:1.8+Math.random()*3.4});}}
 function popup(x,y,text,color,size){popups.push({x:x,y:y,text:text,color:color||'#fff',life:1,size:size||15});}
-function start(){audio();tdStats.plays++;saveTdStats();reset();state='play';$('overlay').classList.add('hidden');
+function start(){audio();tdStats.plays++;saveTdStats();bumpTdDaily('plays');reset();state='play';$('overlay').classList.add('hidden');
  $('storyBox').style.display='';
  $('ovTitle').innerHTML='Zen<br>まもりの塔';$('result').innerHTML='';$('newBest').textContent='';
  popup(W/2,250,'塔を建てて「ウェーブ開始」！','#fde68a',19);
@@ -391,7 +401,7 @@ function buildWave(w){
  else if(w%10===0)q.push('boss');   /* waves 10/20/40...: Don Mochino */
  return q;}
 function startWave(){if(state!=='play'||waveActive)return;audio();
- waveActive=true;spawnQueue=buildWave(wave);spawnT=0;sWave();saveProgress(wave);
+ waveActive=true;spawnQueue=buildWave(wave);spawnT=0;sWave();saveProgress(wave);bumpTdDaily('bestWave',wave);
  popup(W/2,120,'ウェーブ '+wave+(wave%10===0?'　⚠ ボス接近！':''),wave%10===0?'#fda4af':'#86efac',26);
  if(wave%10===0){shake=Math.max(shake,7);if(lives>6)setZenMood('resolve',3600);}
  var ev=CHAPTER_EVENTS[wave];
@@ -420,7 +430,7 @@ function damageEnemy(e,dmg,slowF,slowMs,pierce){
  if(base.armor&&!pierce)dmg*= (1-base.armor);
  e.hp-=dmg;e.flashT=80;
  if(slowF){e.slowF=Math.min(e.slowF,slowF);e.slowT=Math.max(e.slowT,slowMs);}
- if(e.hp<=0){e.dead=true;kills++;tdStats.totalKills++;saveTdStats();gold+=e.reward;
+ if(e.hp<=0){e.dead=true;kills++;tdStats.totalKills++;saveTdStats();bumpTdDaily('kills');gold+=e.reward;
   score+=e.reward*10+(isBossType(e.type)?2000:0);
   burst(e.x,e.y,base.main,isBossType(e.type)?54:15,isBossType(e.type)?1.7:1);
   burst(e.x,e.y,'#fde68a',isBossType(e.type)?26:6);

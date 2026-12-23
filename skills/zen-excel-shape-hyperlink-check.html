@@ -61,14 +61,16 @@ body{padding-bottom:72px}}
 <h1>Zen Excel図形 リンク・遷移先点検スキル</h1>
 <p class="en" lang="en">Zen Excel Shape Hyperlink Check Skill — an AI agent skill (SKILL.md) for Excel Shape Text. One-time purchase, ¥380.</p>
 <p class="lead">Excel図形に付けたハイパーリンクの遷移先が古い・切れている箇所を洗い出す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。</p>
-<h2>できることは？</h2><ul><li>Excel図形に付けたハイパーリンクの遷移先が古い・切れている箇所を洗い出す。</li><li>抜け・ゆれを理由付きで一覧化し、着手順まで出す</li></ul>
-<h2>向いている人は？</h2><ul><li>AIエージェントに定型作業を任せたい人</li></ul>
+<h2>何ができる？</h2><p>Excelファイル内の図形（ボタン・吹き出し等）に付けたハイパーリンクについて、遷移先が古い・存在しない・表示文言と合っていない箇所を一覧化し、直す順を出す。リンク先の実在確認は入力情報の範囲で行い、未確認のものはその旨を明示する。</p>
+<h2>できることは？</h2><ul><li>旧フォルダ・個人PCパス・旧ドメインの洗い出し</li><li>表示テキストと遷移先の不一致点検</li><li>直す順付きの修正一覧</li></ul>
+<h2>向いている人は？</h2><ul><li>図形ボタン付きExcelを引き継いだ人</li><li>配布前にリンク切れを確認したい人</li></ul>
 <h2>向いていない人は？</h2><ul><li>AIエージェント（Muse等）を使う環境がなく、単体アプリとして動くものを探している人</li><li>出力を確認せず、そのまま提出・送信したい人（要確認項目の確認が前提の設計です）</li><li>1つのスキルで作業全体を完全自動化したい人（単機能に刻んだスキルです）</li><li>Excelファイル自体を直接書き換える自動化がほしい人（テキストの抽出・点検・置換案の提示が中心です）</li></ul>
 <h2>作業時間の目安は？</h2><div class="card"><p>未計測のため、数字はまだ出しません（推測の削減時間は載せない方針です）。</p><p class="note">実測したら「手作業○分 → スキル利用○分（入力○分＋確認○分）」の形でここに追記します。測り方: 同じ入力で手作業とスキル利用を各1回計測し、入力・確認時間を含めて記録する。</p></div>
-<h2>入力するものは？（サンプル）</h2><ul><li>図形名とリンク先の一覧</li><li>希望する出力の長さ・相手（分かる範囲）</li></ul>
+<h2>入力するものは？（サンプル）</h2><ul><li>図形名・表示テキスト・リンク先の一覧（シート名付きが望ましい）</li><li>現在の正しい遷移先のルール（新フォルダ名・新URL・シート名等、分かる範囲）</li><li>配布先（社内のみ／社外配布。社外配布ではローカルパスが問題になる）</li></ul>
 <p class="note">不足している情報は、AIが必要な項目だけを質問します。分からないことは推測で埋めず「要確認」と明示する設計です。</p>
 <h2>出力イメージは？</h2><pre># Excel図形 リンク・遷移先点検
-|対象|判定|理由|次の作業|</pre>
+| シート／図形名 | 表示テキスト | 現在の遷移先 | 判定 | 理由 | 修正案 |
+|---|---|---|---|---|---|</pre>
 <h2>使い方の流れは？</h2><div class="card" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="tag">1 入力する</span><span>→</span><span class="tag">2 スキルが仕分ける</span><span>→</span><span class="tag">3 出力フォーマットで受け取る</span><span>→</span><span class="tag">4 要確認だけ答える</span></div>
 <h2>使い方は？</h2>
 <ol><li>購入後メールで届く SKILL.md を、利用中のAIエージェント（Muse等）のスキルフォルダに配置する</li><li>対応する作業を依頼すると、スキルが自動で読み込まれ、手順と出力フォーマットに沿って実行される</li></ol>
@@ -76,7 +78,7 @@ body{padding-bottom:72px}}
 <p><span class="price">¥380</span> <span class="note">買い切り・自動更新なし／1年使えば1日あたり約1円</span></p>
 <p><a class="buy" href="https://buy.stripe.com/dRmcN63I262V4ynag42ZO0y?client_reference_id=zen-excel-shape-hyperlink-check" target="_blank" rel="noopener">購入する</a><a class="sub" href="https://hiroshi57.github.io/R-325-games-zen/free-sample.md">無料サンプル5点を見る</a></p>
 <p class="note">購入後、入力いただいたメールアドレス宛にスキル（SKILL.md）をお送りします。※決済画面には価格帯の代表商品名（Quote-Zen Pro等）が表示されますが、購入対象はこのスキルです。</p>
-<p class="note">同じ分野をまとめるなら <a href="https://hiroshi57.github.io/R-325-games-zen/shop.html#bundles">Excel図形テキストまとめパック¥980</a>、全96点なら <a href="https://hiroshi57.github.io/R-325-games-zen/shop.html#bundles">全点コンプリートパック¥9,800</a> もあります。</p>
+<p class="note">同じ分野をまとめるなら <a href="https://hiroshi57.github.io/R-325-games-zen/shop.html#bundles">Excel図形テキストまとめパック¥980</a>、全104点なら <a href="https://hiroshi57.github.io/R-325-games-zen/shop.html#bundles">全点コンプリートパック¥9,800</a> もあります。</p>
 </div>
 <h2>同じ分野（Excel図形テキスト）のスキルは？</h2><ul>
 <li><a href="https://hiroshi57.github.io/R-325-games-zen/skills/zen-excel-shape-text.html">Zen Excel図形テキスト抽出スキル</a>（¥380）</li>
@@ -90,6 +92,7 @@ body{padding-bottom:72px}}
 <li><a href="https://hiroshi57.github.io/R-325-games-zen/skills/zen-excel-shape-style-check.html">Zen Excel図形 色・フォント統一点検スキル</a>（¥380）</li>
 <li><a href="https://hiroshi57.github.io/R-325-games-zen/skills/zen-excel-shape-number-check.html">Zen Excel図形 数字・日付表記点検スキル</a>（¥380）</li>
 <li><a href="https://hiroshi57.github.io/R-325-games-zen/skills/zen-excel-shape-reading-order-check.html">Zen Excel図形 読み順点検スキル</a>（¥380）</li>
+<li><a href="https://hiroshi57.github.io/R-325-games-zen/skills/zen-excel-shape-group-check.html">Zen Excel図形 グループ化・階層点検スキル / Zen Excel Shape Grouping and Layer Check Skill</a>（¥380）</li>
 </ul>
 <div class="sticky-cta" id="sticky-cta" aria-hidden="true"><a class="buy" href="https://buy.stripe.com/dRmcN63I262V4ynag42ZO0y?client_reference_id=zen-excel-shape-hyperlink-check">¥380で購入する</a><a class="sub" href="https://hiroshi57.github.io/R-325-games-zen/free-sample.md" style="margin-left:0">無料サンプル5点</a><button type="button" id="sticky-close" aria-label="閉じる">×</button></div>
 <script>(function(){var bar=document.getElementById("sticky-cta"),closed=false;
@@ -101,7 +104,7 @@ window.addEventListener("scroll",update,{passive:true});update();})();</script>
 
 <section style="margin:36px 0 0;padding:18px;border:1px solid rgba(255,209,102,.45);border-radius:16px;text-align:center"><h2 style="margin:0 0 8px;font-size:20px;border:none;padding:0">質問・感想・こんなスキルが欲しい、を聞かせてください</h2><p style="margin:0 0 12px;font-size:14px;opacity:.92">買う前の質問も、使ってみた感想も歓迎です。いただいた声は次の改善・新作のネタにします。</p><p style="margin:0;display:flex;flex-wrap:wrap;gap:10px;justify-content:center"><a href="https://note.com/modern_yarrow516" style="color:#ffd166;font-weight:700">noteのコメントで質問する</a><a href="https://www.instagram.com/takiz2026/" style="color:#ffd166;font-weight:700">Instagramで質問する</a><a href="https://github.com/hiroshi57/R-325-games-zen/issues/new" style="color:#ffd166;font-weight:700">感想・バグ報告（GitHub）</a></p></section>
 <div class="foot">
-<p><a href="https://hiroshi57.github.io/R-325-games-zen/skills.html">AIスキル詳細一覧（全96点）</a>｜<a href="https://hiroshi57.github.io/R-325-games-zen/shop.html">Zen Store</a>｜<a href="https://hiroshi57.github.io/R-325-games-zen/free-sample.md">無料サンプル5点</a>｜<a href="https://hiroshi57.github.io/R-325-games-zen/">無料ブラウザゲーム30本</a>｜<a href="https://hiroshi57.github.io/R-325-games-zen/tokushoho.html">特定商取引法に基づく表記・返金ポリシー</a>｜<a href="https://note.com/modern_yarrow516">noteをフォロー</a>｜<a href="https://www.instagram.com/takiz2026/">Instagramをフォロー</a></p>
+<p><a href="https://hiroshi57.github.io/R-325-games-zen/skills.html">AIスキル詳細一覧（全104点）</a>｜<a href="https://hiroshi57.github.io/R-325-games-zen/shop.html">Zen Store</a>｜<a href="https://hiroshi57.github.io/R-325-games-zen/free-sample.md">無料サンプル5点</a>｜<a href="https://hiroshi57.github.io/R-325-games-zen/">無料ブラウザゲーム30本</a>｜<a href="https://hiroshi57.github.io/R-325-games-zen/tokushoho.html">特定商取引法に基づく表記・返金ポリシー</a>｜<a href="https://note.com/modern_yarrow516">noteをフォロー</a>｜<a href="https://www.instagram.com/takiz2026/">Instagramをフォロー</a></p>
 <p class="note">ZenスキルはAIエージェント（Muse等）に読み込ませて使う単機能スキル（SKILL.md）です。全点¥380・買い切り・自動更新なし。購入後、入力いただいたメールアドレス宛にスキル（SKILL.md）をお送りします。※決済画面には価格帯の代表商品名が表示されます。</p>
 </div>
 </div>

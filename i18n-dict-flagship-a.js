@@ -720,6 +720,10 @@ window.ZEN_I18N = Object.assign(window.ZEN_I18N||{}, {
   "zh": "达到10级",
   "ko": "레벨 10 도달"
  },
+ "防衛に2回出る": {en:"Defend 2 times", zh:"出战防守2次", ko:"방어에 2회 출격"},
+ "ウェーブ10に到達する": {en:"Reach wave 10", zh:"到达第10波", ko:"웨이브 10 도달"},
+ "敵を50体倒す": {en:"Defeat 50 enemies", zh:"击败50个敌人", ko:"적 50마리 처치"},
+ " ✓達成！ルナ姫「今日の塔は、星明かりでいっぱいです！」": {en:" \u2713 Done! Princess Luna: \u201cToday's tower is full of starlight!\u201d", zh:" \u2713达成！露娜公主：\u201c今天的塔满是星光！\u201d", ko:" \u2713 달성! 루나 공주「오늘의 탑은 별빛으로 가득해요!」"},
  "🎯 今日のミッション: ": {
   "en": "🎯 Today's mission: ",
   "zh": "🎯 今日任务：",
