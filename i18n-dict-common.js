@@ -15,5 +15,7 @@ window.ZEN_I18N = Object.assign(window.ZEN_I18N||{}, {
 "🧣 マフラー":{en:"🧣 Scarf",zh:"🧣 围巾",ko:"🧣 머플러"},
 "🪽 ツバサ":{en:"🪽 Wings",zh:"🪽 翅膀",ko:"🪽 날개"},
 "マフラー":{en:"Scarf",zh:"围巾",ko:"머플러"},
-"ツバサ":{en:"Wings",zh:"翅膀",ko:"날개"}
+"ツバサ":{en:"Wings",zh:"翅膀",ko:"날개"},
+"無料サンプル":{en:"Free samples",zh:"免费样本",ko:"무료 샘플"},
+"感想・バグ報告":{en:"Feedback / bug report",zh:"反馈·问题报告",ko:"의견·버그 신고"}
 });

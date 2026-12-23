@@ -1,0 +1,18 @@
+/* Zen mini games common CSS (2026-12-23)
+   Fixes: fixed-pill overlap / duplicate pill / emoji-heavy pills / zoom ban.
+   Applied to the 25 mini games (flagship 5 excluded). */
+.zen-pill-bar,.zen-pill-feedback{position:fixed!important;z-index:9999!important;font-size:12px!important;line-height:1.4}
+.zen-pill-bar{left:10px!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;display:flex!important;gap:6px;max-width:calc(100vw - 20px);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.zen-pill-bar::-webkit-scrollbar{display:none}
+.zen-pill-feedback{right:10px!important;bottom:calc(10px + env(safe-area-inset-bottom))!important}
+.zen-pill-bar a,.zen-pill-feedback a{white-space:nowrap;display:inline-block}
+/* Duplicate: top header already links back to the game list */
+.zen-pill-dup{display:none!important}
+/* Support button sits above the pill row, never on top of it */
+#support,#supportBtn{bottom:calc(56px + env(safe-area-inset-bottom))!important;right:10px!important;z-index:9998!important}
+@media (max-width:640px){
+  /* Stack feedback above the bar instead of overlapping it on narrow phones */
+  .zen-pill-feedback{bottom:calc(52px + env(safe-area-inset-bottom))!important}
+  #support,#supportBtn{bottom:calc(98px + env(safe-area-inset-bottom))!important}
+  .zen-pill-bar a,.zen-pill-feedback a{padding:7px 10px!important}
+}
