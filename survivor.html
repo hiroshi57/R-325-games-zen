@@ -231,10 +231,16 @@ function missionToday(){var d=new Date();var key=d.getFullYear()+'-'+(d.getMonth
 var dailyRec={key:'',kills:0,timeMs:0,plays:0,bestLevel:0,done:false};
 try{var _d=JSON.parse(localStorage.getItem('mg_daily_survivor')||'null');if(_d)dailyRec=_d;}catch(e){}
 function dailyInit(){var t=missionToday();if(dailyRec.key!==t.key){dailyRec={key:t.key,kills:0,timeMs:0,plays:0,bestLevel:0,done:false};try{localStorage.setItem('mg_daily_survivor',JSON.stringify(dailyRec));}catch(e){}}return t;}
+var streakRec={lastDone:'',streak:0,total:0};
+try{var _s=JSON.parse(localStorage.getItem('mg_streak_survivor')||'null');if(_s)streakRec=_s;}catch(e){}
+function streakText(){return streakRec.total>0?'　🔥連続'+streakRec.streak+'日・累計'+streakRec.total+'回達成':'';}
 function updateDailyMission(){var el=$('dailyMission');if(!el)return;var t=dailyInit();var cur=Math.min(t.mission.get(dailyRec),t.mission.target);
- el.textContent='🎯 今日のミッション: '+t.mission.label+'（'+cur+'/'+t.mission.target+'）'+(dailyRec.done?' ✓達成！ミミィ「今日の星、いただき！」':'');}
+ el.textContent='🎯 今日のミッション: '+t.mission.label+'（'+cur+'/'+t.mission.target+'）'+(dailyRec.done?' ✓達成！ミミィ「今日の星、いただき！」':'')+streakText();}
 function recordDailyMission(){dailyInit();dailyRec.plays++;dailyRec.kills+=kills;dailyRec.timeMs+=timeMs;if(level>dailyRec.bestLevel)dailyRec.bestLevel=level;
- var t=missionToday();var newlyDone=!dailyRec.done&&t.mission.get(dailyRec)>=t.mission.target;if(newlyDone)dailyRec.done=true;
+ var t=missionToday();var newlyDone=!dailyRec.done&&t.mission.get(dailyRec)>=t.mission.target;
+ if(newlyDone){dailyRec.done=true;var _y=new Date(Date.now()-86400000);var yKey=_y.getFullYear()+'-'+(_y.getMonth()+1)+'-'+_y.getDate();
+  streakRec.streak=(streakRec.lastDone===yKey)?streakRec.streak+1:1;streakRec.lastDone=t.key;streakRec.total++;
+  try{localStorage.setItem('mg_streak_survivor',JSON.stringify(streakRec));}catch(e){}}
  try{localStorage.setItem('mg_daily_survivor',JSON.stringify(dailyRec));}catch(e){}updateDailyMission();return newlyDone;}
 updateDailyMission();
 /* ツバサ装備: 開始画面で解放チェック＋装備切替UI */
