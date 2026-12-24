@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://hiroshi57.github.io/R-325-games-zen/</loc><lastmod>2026-12-17</lastmod><priority>1.0</priority></url>
-<url><loc>https://hiroshi57.github.io/R-325-games-zen/shop.html</loc><lastmod>2026-12-17</lastmod><priority>0.9</priority></url>
+<url><loc>https://hiroshi57.github.io/R-325-games-zen/</loc><lastmod>2026-12-24</lastmod><priority>1.0</priority></url>
+<url><loc>https://hiroshi57.github.io/R-325-games-zen/shop.html</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
 <url><loc>https://hiroshi57.github.io/R-325-games-zen/characters.html</loc><lastmod>2026-12-15</lastmod><priority>0.9</priority></url>
 <url><loc>https://hiroshi57.github.io/R-325-games-zen/survivor.html</loc><lastmod>2026-12-15</lastmod><priority>0.9</priority></url>
 <url><loc>https://hiroshi57.github.io/R-325-games-zen/dungeon.html</loc><lastmod>2026-12-15</lastmod><priority>0.9</priority></url>
@@ -1478,4 +1478,5 @@
   <url><loc>https://hiroshi57.github.io/R-325-games-zen/skills/zen-estimate-tax-display-check.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://hiroshi57.github.io/R-325-games-zen/skills/zen-ai-development-workflow.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://hiroshi57.github.io/R-325-games-zen/skills/zen-factcheck-cross.html</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://hiroshi57.github.io/R-325-games-zen/ai-work.html</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
 </urlset>
