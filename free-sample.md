@@ -1,6 +1,6 @@
 # Zenスキル無料サンプル5点
 
-AIエージェントに読み込ませて使う単機能スキル（SKILL.md）のサンプルです。有料スキルは全90点、Zen Store で全点¥380（買い切り・自動更新なし）。分野別まとめパック¥980／全90点コンプリート¥9,800もあります。
+AIエージェントに読み込ませて使う単機能スキル（SKILL.md）のサンプルです。有料スキルは全96点、Zen Store で全点¥300（買い切り・自動更新なし）。分野別まとめパック¥490／全96点コンプリート¥4,900もあります。
 スキル詳細一覧（使い方・出力イメージ）: https://hiroshi57.github.io/R-325-games-zen/skills.html
 https://hiroshi57.github.io/R-325-games-zen/shop.html
 
@@ -232,8 +232,8 @@ description: SNS投稿・記事の冒頭1行（フック）を複数案作成す
 
 ## 有料版・まとめパック
 
-- 単品スキル90点は全点¥380（買い切り・自動更新なし）: https://hiroshi57.github.io/R-325-games-zen/shop.html
-- 分野別まとめパック¥980／全90点コンプリート¥9,800（単品合計¥34,200）も同ページから購入できます
+- 単品スキル96点は全点¥300（買い切り・自動更新なし）: https://hiroshi57.github.io/R-325-games-zen/shop.html
+- 分野別まとめパック¥490／全96点コンプリート¥4,900（通常単品合計¥36,480）も同ページから購入できます
 - スキル詳細一覧（使い方・出力イメージ）: https://hiroshi57.github.io/R-325-games-zen/skills.html
 - 特定商取引法に基づく表記・返金ポリシー: https://hiroshi57.github.io/R-325-games-zen/tokushoho.html
 - 購入後、入力いただいたメールアドレス宛にスキル（SKILL.md）／パックZIPをお送りします

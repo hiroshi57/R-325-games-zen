@@ -6,7 +6,7 @@
 |---|---|---|
 | 🎮 無料ブラウザゲーム30本 | インストール不要、スマホのブラウザでそのまま遊べる | https://hiroshi57.github.io/R-325-games-zen/ |
 | 🤖 AIスキル78点・詳細ページ | SEO／LLMO／Excel図形／議事録／Chatwork／見積 ほか | https://hiroshi57.github.io/R-325-games-zen/skills.html |
-| 🛒 Zen Store | AIスキル販売・単品¥380〜、分野別まとめパックあり | https://hiroshi57.github.io/R-325-games-zen/shop.html |
+| 🛒 Zen Store | AIスキル販売・単品¥300〜、分野別まとめパックあり | https://hiroshi57.github.io/R-325-games-zen/shop.html |
 | 🎁 無料サンプル5点 | 購入前に試せる | https://hiroshi57.github.io/R-325-games-zen/free-sample.md |
 
 **使い方の流れ：** ① ゲームで遊ぶ → ② スキル詳細を見る → ③ 無料サンプルを試す → ④ Zen Storeで購入
