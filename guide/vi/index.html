@@ -26,7 +26,7 @@
 
 <body><!--sale1-banner--><div style="background:#7c2d12;color:#fff;text-align:center;padding:10px 14px;font-weight:700;font-size:15px;line-height:1.5">Ưu đãi năm mới 27/12/2026–4/1/2027: skill lẻ ¥300 (thường ¥380) / gói ¥490 (thường ¥980) / trọn 122 ¥4,900 (thường ¥9,800), thanh toán một lần, không tự động gia hạn</div><!--/sale1-banner-->
 <div class="wrap">
-<p class="crumb"><a href="../../?exp=guide1">Zen Games</a> &gt; Hướng dẫn</p>
+<p class="crumb"><a href="../../?exp=guide1&amp;lang=vi">Zen Games</a> &gt; Hướng dẫn</p>
 <h1>イメージで選ぶガイド</h1>
 <p class="en-title" lang="en">Chọn bằng hình: Cẩm nang Zen</p>
 <p class="lead">Hãy chọn theo thay đổi bạn muốn có trong ngày của mình, không phải theo tên sản phẩm. Tổng cộng 135 hướng dẫn: 96 cho công việc, 30 trò chơi, 9 cho đời sống và học tập. Chạm vào thay đổi giống bạn nhất để hình dung trước và sau.</p>
@@ -207,14 +207,15 @@
 <p class="note" id="gnone" hidden>Không có kết quả phù hợp. Hãy thử từ khác.</p>
 <h2>Đọc bằng ngôn ngữ khác</h2><nav class="langnav"><a href="../ja/" hreflang="ja">日本語</a><a href="../en/" hreflang="en">English</a><a href="../zh/" hreflang="zh">中文</a><a href="../ko/" hreflang="ko">한국어</a><a href="../hi/" hreflang="hi">हिन्दी</a><a href="../pt/" hreflang="pt">Português</a><a href="../id/" hreflang="id">Bahasa Indonesia</a><a href="../es/" hreflang="es">Español</a><span aria-current="true">Tiếng Việt</span><a href="../th/" hreflang="th">ภาษาไทย</a></nav>
 <div class="foot">
-<p><a href="../../shop.html?exp=guide1">Zen Store</a>｜<a href="../../free-sample.html?exp=guide1" data-track="guide-sample">Xem trước 5 mẫu miễn phí</a>｜<a href="../../tokushoho.html">Điều khoản &amp; chính sách hoàn tiền (tiếng Nhật)</a></p>
+<p><a href="../../shop.html?exp=guide1&amp;lang=vi">Zen Store</a>｜<a href="../../free-sample.html?exp=guide1&amp;lang=vi" data-track="guide-sample">Xem trước 5 mẫu miễn phí</a>｜<a href="../../tokushoho.html?lang=vi">Điều khoản &amp; chính sách hoàn tiền (tiếng Nhật)</a></p>
+<p class="note" data-checkout-lang-note>Lưu ý: trang mua hàng (thanh toán) chỉ có tiếng Nhật.</p>
 <p class="note">Các hướng dẫn này chỉ là phần giới thiệu. Phần cốt lõi — các bước, mẫu, cách chiến thắng — nằm trong từng sản phẩm và từng lượt chơi.</p>
 </div>
 </div>
 <script>
 (function(){
-var q=document.getElementById('gq'),chips=[].slice.call(document.querySelectorTất cả('.gchip')),
-cards=[].slice.call(document.querySelectorTất cả('.gcard')),filter='all',
+var q=document.getElementById('gq'),chips=[].slice.call(document.querySelectorAll('.gchip')),
+cards=[].slice.call(document.querySelectorAll('.gcard')),filter='all',
 count=document.getElementById('gcount'),none=document.getElementById('gnone'),
 tpl='Showing {n}';
 function apply(){
@@ -223,12 +224,12 @@ cards.forEach(function(c){
 var ok=(filter==='all'||c.dataset.kind===filter)&&words.every(function(w){return c.dataset.search.indexOf(w)>=0;});
 c.style.display=ok?'':'none';if(ok)shown++;
 });
-document.querySelectorTất cả('.gcat').forEach(function(h){
+document.querySelectorAll('.gcat').forEach(function(h){
 var any=cards.some(function(c){return c.dataset.cat===h.dataset.cathead&&c.style.display!=='none';});
 h.style.display=any?'':'none';
 });
-document.querySelectorTất cả('.gsec').forEach(function(sec){
-var any=[].slice.call(sec.querySelectorTất cả('.gcard')).some(function(c){return c.style.display!=='none';});
+document.querySelectorAll('.gsec').forEach(function(sec){
+var any=[].slice.call(sec.querySelectorAll('.gcard')).some(function(c){return c.style.display!=='none';});
 sec.style.display=any?'':'none';
 });
 count.textContent=tpl.replace('{n}',shown);
@@ -242,6 +243,7 @@ filter=ch.dataset.filter;apply();
 apply();
 })();
 </script>
+<script data-zen-lang-store>try{localStorage.setItem("zen_lang","vi");}catch(e){}</script>
 <script src="../../analytics.js" defer></script>
 </body>
 </html>

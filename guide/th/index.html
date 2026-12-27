@@ -26,7 +26,7 @@
 
 <body><!--sale1-banner--><div style="background:#7c2d12;color:#fff;text-align:center;padding:10px 14px;font-weight:700;font-size:15px;line-height:1.5">โปรปีใหม่ 27 ธ.ค. 2026–4 ม.ค. 2027: สกิลเดี่ยว ¥300 (ปกติ ¥380) / ชุดรวม ¥490 (ปกติ ¥980) / ครบ 122 ชิ้น ¥4,900 (ปกติ ¥9,800) จ่ายครั้งเดียว ไม่ต่ออายุอัตโนมัติ</div><!--/sale1-banner-->
 <div class="wrap">
-<p class="crumb"><a href="../../?exp=guide1">Zen Games</a> &gt; คู่มือ</p>
+<p class="crumb"><a href="../../?exp=guide1&amp;lang=th">Zen Games</a> &gt; คู่มือ</p>
 <h1>イメージで選ぶガイド</h1>
 <p class="en-title" lang="en">เลือกจากภาพ: คู่มือ Zen</p>
 <p class="lead">เลือกจากความเปลี่ยนแปลงที่อยากให้เกิดในแต่ละวัน ไม่ใช่จากชื่อผลิตภัณฑ์ คู่มือทั้งหมด 135 รายการ: สำหรับงาน 96 เกม 30 และชีวิตกับการเรียนรู้ 9 แตะความเปลี่ยนแปลงที่ตรงกับคุณเพื่อเห็นภาพก่อนและหลัง</p>
@@ -207,14 +207,15 @@
 <p class="note" id="gnone" hidden>ไม่พบรายการที่ตรงกัน ลองใช้คำอื่นดู</p>
 <h2>อ่านในภาษาอื่น</h2><nav class="langnav"><a href="../ja/" hreflang="ja">日本語</a><a href="../en/" hreflang="en">English</a><a href="../zh/" hreflang="zh">中文</a><a href="../ko/" hreflang="ko">한국어</a><a href="../hi/" hreflang="hi">हिन्दी</a><a href="../pt/" hreflang="pt">Português</a><a href="../id/" hreflang="id">Bahasa Indonesia</a><a href="../es/" hreflang="es">Español</a><a href="../vi/" hreflang="vi">Tiếng Việt</a><span aria-current="true">ภาษาไทย</span></nav>
 <div class="foot">
-<p><a href="../../shop.html?exp=guide1">Zen Store</a>｜<a href="../../free-sample.html?exp=guide1" data-track="guide-sample">ดูตัวอย่างฟรี 5 รายการก่อน</a>｜<a href="../../tokushoho.html">ข้อกำหนดและนโยบายการคืนเงิน (ภาษาญี่ปุ่น)</a></p>
+<p><a href="../../shop.html?exp=guide1&amp;lang=th">Zen Store</a>｜<a href="../../free-sample.html?exp=guide1&amp;lang=th" data-track="guide-sample">ดูตัวอย่างฟรี 5 รายการก่อน</a>｜<a href="../../tokushoho.html?lang=th">ข้อกำหนดและนโยบายการคืนเงิน (ภาษาญี่ปุ่น)</a></p>
+<p class="note" data-checkout-lang-note>หมายเหตุ: หน้าซื้อ (ชำระเงิน) มีเฉพาะภาษาญี่ปุ่น</p>
 <p class="note">คู่มือเหล่านี้เป็นเพียงบทแนะนำ แก่นสำคัญ ทั้งขั้นตอน เทมเพลต และวิธีเอาชนะ อยู่ในผลิตภัณฑ์แต่ละชิ้นและการเล่นแต่ละรอบ</p>
 </div>
 </div>
 <script>
 (function(){
-var q=document.getElementById('gq'),chips=[].slice.call(document.querySelectorทั้งหมด('.gchip')),
-cards=[].slice.call(document.querySelectorทั้งหมด('.gcard')),filter='all',
+var q=document.getElementById('gq'),chips=[].slice.call(document.querySelectorAll('.gchip')),
+cards=[].slice.call(document.querySelectorAll('.gcard')),filter='all',
 count=document.getElementById('gcount'),none=document.getElementById('gnone'),
 tpl='Showing {n}';
 function apply(){
@@ -223,12 +224,12 @@ cards.forEach(function(c){
 var ok=(filter==='all'||c.dataset.kind===filter)&&words.every(function(w){return c.dataset.search.indexOf(w)>=0;});
 c.style.display=ok?'':'none';if(ok)shown++;
 });
-document.querySelectorทั้งหมด('.gcat').forEach(function(h){
+document.querySelectorAll('.gcat').forEach(function(h){
 var any=cards.some(function(c){return c.dataset.cat===h.dataset.cathead&&c.style.display!=='none';});
 h.style.display=any?'':'none';
 });
-document.querySelectorทั้งหมด('.gsec').forEach(function(sec){
-var any=[].slice.call(sec.querySelectorทั้งหมด('.gcard')).some(function(c){return c.style.display!=='none';});
+document.querySelectorAll('.gsec').forEach(function(sec){
+var any=[].slice.call(sec.querySelectorAll('.gcard')).some(function(c){return c.style.display!=='none';});
 sec.style.display=any?'':'none';
 });
 count.textContent=tpl.replace('{n}',shown);
@@ -242,6 +243,7 @@ filter=ch.dataset.filter;apply();
 apply();
 })();
 </script>
+<script data-zen-lang-store>try{localStorage.setItem("zen_lang","th");}catch(e){}</script>
 <script src="../../analytics.js" defer></script>
 </body>
 </html>

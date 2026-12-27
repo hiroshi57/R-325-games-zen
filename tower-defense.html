@@ -136,6 +136,7 @@ div[style*="left:10px;bottom:10px"]{bottom:calc(10px + env(safe-area-inset-botto
 <p id="ovText">下で塔を選んで、草地をタップして建設<br>🏹アロー速射 💣キャノン範囲 ❄フロスト減速 ⚡ボルト連鎖 🎯スナイプ長射程・装甲貫通<br>建てた塔をタップで強化（Lv3で分岐選択）・売却<br>ウェーブ10・20は大将ドン・モチーノ、30は副将モルガーナ！</p>
 <div id="result"></div><div id="newBest"></div>
 <div id="wingsMount"></div>
+<p class="zen-howto" style="margin:0;max-width:92%;padding:7px 12px;border-radius:999px;background:rgba(255,209,102,.16);border:1px solid rgba(255,209,102,.5);font-size:12.5px;line-height:1.5;text-align:center">塔を選んで草地タップで建設 ／ 塔タップで強化（Lv3分岐） ／ Space ウェーブ開始 ／ P 一時停止</p>
 <button class="btn" id="startBtn">スタート</button></div></div>
 <div id="shop">
 <button class="towerBtn sel" data-t="arrow"><b>🏹 アロー</b><span>50G・速射</span></button>
@@ -2631,5 +2632,55 @@ document.addEventListener('keydown',function(e){
  else if(e.code==='KeyU')upgradeTower();});
 })();
 </script><div style="position:fixed;right:10px;bottom:10px;z-index:9999;font-size:12px"><a href="https://github.com/hiroshi57/R-325-games-zen/issues/new" target="_blank" rel="noopener" style="background:rgba(20,16,43,.85);color:#ffd166;padding:7px 12px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,209,102,.5)">感想・バグ報告</a></div><script src="share.js" defer></script>
-<div style="position:fixed;left:10px;bottom:10px;z-index:9999;font-size:12px;display:flex;gap:6px"><a href="index.html" style="background:rgba(20,16,43,.85);color:#fff;padding:7px 12px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,255,255,.35)">🎮 他のゲーム</a><a href="free-sample.html?utm_source=games&utm_medium=fixed_bar&utm_campaign=exp_game_sample&utm_content=exp-game-sample" data-track="game-sample" style="background:rgba(255,255,255,.92);color:#203a43;font-weight:700;padding:7px 12px;border-radius:999px;text-decoration:none">🎁 無料サンプル</a><a href="shop.html?utm_source=games&utm_medium=fixed_bar&utm_campaign=exp_game_store&utm_content=exp-game-store" data-track="game-store" style="background:rgba(255,209,102,.92);color:#203a43;font-weight:700;padding:7px 12px;border-radius:999px;text-decoration:none">🛒 Zen Store</a></div><div style="position:fixed;left:8px;bottom:52px;z-index:9999"><a href="world.html?cat=game&exp=world1" style="background:linear-gradient(145deg,#ef6c00,#4a148c);color:#fff;font-weight:800;padding:8px 13px;border-radius:999px;text-decoration:none;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.35)">🗺 新地域：砂漠・紅葉・魔界</a></div><script src="i18n.js"></script>
+<div style="position:fixed;left:10px;bottom:10px;z-index:9999;font-size:12px;display:flex;gap:6px"><a href="index.html" style="background:rgba(20,16,43,.85);color:#fff;padding:7px 12px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,255,255,.35)">🎮 他のゲーム</a><a href="free-sample.html?utm_source=games&utm_medium=fixed_bar&utm_campaign=exp_game_sample&utm_content=exp-game-sample" data-track="game-sample" style="background:rgba(255,255,255,.92);color:#203a43;font-weight:700;padding:7px 12px;border-radius:999px;text-decoration:none">🎁 無料サンプル</a><a href="shop.html?utm_source=games&utm_medium=fixed_bar&utm_campaign=exp_game_store&utm_content=exp-game-store" data-track="game-store" style="background:rgba(255,209,102,.92);color:#203a43;font-weight:700;padding:7px 12px;border-radius:999px;text-decoration:none">🛒 Zen Store</a></div><div style="position:fixed;left:8px;bottom:52px;z-index:9999"><a href="world.html?cat=game&exp=world1" style="background:linear-gradient(145deg,#ef6c00,#4a148c);color:#fff;font-weight:800;padding:8px 13px;border-radius:999px;text-decoration:none;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.35)">🗺 新地域：砂漠・紅葉・魔界</a></div><script src="analytics.js" defer></script>
+<script src="i18n.js"></script>
+<script data-zen-game-track>
+(function(){
+  var slug=location.pathname.split('/').pop().replace(/\.html$/,'');
+  var NOTES={"ja": "※購入（決済）画面は日本語のみです。", "en": "Note: The checkout page is in Japanese only.", "zh": "注意：购买（结账）页面仅提供日文。", "ko": "참고: 구매(결제) 화면은 일본어로만 제공됩니다.", "hi": "नोट: खरीद (चेकआउट) पेज केवल जापानी में है।", "pt": "Observação: a página de compra (checkout) está apenas em japonês.", "id": "Catatan: halaman pembelian (checkout) hanya dalam bahasa Jepang.", "es": "Nota: la página de compra (pago) está solo en japonés.", "vi": "Lưu ý: trang mua hàng (thanh toán) chỉ có tiếng Nhật.", "th": "หมายเหตุ: หน้าซื้อ (ชำระเงิน) มีเฉพาะภาษาญี่ปุ่น"};
+  var lang='ja';
+  try{lang=new URLSearchParams(location.search).get('lang')||window.ZEN_LANG||localStorage.getItem('zen_lang')||'ja';}catch(e){}
+  if(!NOTES[lang])lang='ja';
+  // lang保持: 内部リンクへ ?lang= を引き継ぐ（utm等は保持）
+  try{
+    document.querySelectorAll('a[href]').forEach(function(a){
+      var h=a.getAttribute('href')||'';
+      if(/^(index|shop|free-sample|world)\.html(\?|$)/.test(h)){
+        var u=new URL(h,location.href);u.searchParams.set('lang',lang);
+        a.setAttribute('href',u.pathname.split('/').pop()+u.search);
+      }
+    });
+    var shop=document.querySelector('a[data-track="game-store"]');
+    if(shop&&!shop.querySelector('[data-checkout-lang-note]')){
+      var sm=document.createElement('small');
+      sm.setAttribute('data-checkout-lang-note','');
+      sm.style.cssText='display:block;font-size:9px;font-weight:600;line-height:1.3;margin-top:2px';
+      sm.textContent=NOTES[lang];shop.appendChild(sm);
+    }
+  }catch(e){}
+  // 計測: analytics.js の data-track 方式（/click/<name>、utm_content=ゲーム名）
+  function track(name){
+    try{
+      if(typeof window.zenTrack==='function'){window.zenTrack(name,slug);return;}
+      var a=document.createElement('a');
+      a.href=location.pathname+'?utm_content='+encodeURIComponent(slug);
+      a.setAttribute('data-track',name);a.style.display='none';
+      a.addEventListener('click',function(ev){ev.preventDefault();});
+      document.body.appendChild(a);a.click();a.remove();
+    }catch(e){}
+  }
+  var inRun=false,playMs=0,last=Date.now(),sent60=false;
+  var rb=document.getElementById('restartBtn');
+  if(rb)rb.addEventListener('click',function(){inRun=false;playMs=0;sent60=false;});
+  setInterval(function(){
+    var st=null;try{st=state;}catch(e){return;}
+    var now=Date.now(),dt=now-last;last=now;
+    if(st==='play'&&!inRun){inRun=true;playMs=0;sent60=false;track('game-start');}
+    if(inRun&&(st==='play'||st==='levelup'))playMs+=dt;
+    if(inRun&&!sent60&&playMs>=60000){sent60=true;track('game-60s');}
+    if(inRun&&st==='over'){inRun=false;track('game-complete');}
+  },500);
+})();
+</script>
+
 </body></html>

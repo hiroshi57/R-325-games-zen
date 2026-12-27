@@ -26,7 +26,7 @@
 
 <body><!--sale1-banner--><div style="background:#7c2d12;color:#fff;text-align:center;padding:10px 14px;font-weight:700;font-size:15px;line-height:1.5">Sale Tahun Baru 27 Des 2026–4 Jan 2027: skill satuan ¥300 (normal ¥380) / paket ¥490 (normal ¥980) / semua 122 ¥4,900 (normal ¥9,800), sekali bayar, tanpa perpanjangan otomatis</div><!--/sale1-banner-->
 <div class="wrap">
-<p class="crumb"><a href="../../?exp=guide1">Zen Games</a> &gt; Panduan</p>
+<p class="crumb"><a href="../../?exp=guide1&amp;lang=id">Zen Games</a> &gt; Panduan</p>
 <h1>イメージで選ぶガイド</h1>
 <p class="en-title" lang="en">Pick by Picture: The Zen Guide</p>
 <p class="lead">Pilih dari perubahan yang kamu inginkan dalam keseharian, bukan dari nama produk. Total 135 panduan: 96 untuk kerja, 30 game, 9 untuk hidup dan belajar. Ketuk perubahan yang terasa seperti kamu, lalu bayangkan sebelum dan sesudahnya.</p>
@@ -207,14 +207,15 @@
 <p class="note" id="gnone" hidden>Tidak ada yang cocok. Coba kata lain.</p>
 <h2>Baca dalam bahasa lain</h2><nav class="langnav"><a href="../ja/" hreflang="ja">日本語</a><a href="../en/" hreflang="en">English</a><a href="../zh/" hreflang="zh">中文</a><a href="../ko/" hreflang="ko">한국어</a><a href="../hi/" hreflang="hi">हिन्दी</a><a href="../pt/" hreflang="pt">Português</a><span aria-current="true">Bahasa Indonesia</span><a href="../es/" hreflang="es">Español</a><a href="../vi/" hreflang="vi">Tiếng Việt</a><a href="../th/" hreflang="th">ภาษาไทย</a></nav>
 <div class="foot">
-<p><a href="../../shop.html?exp=guide1">Zen Store</a>｜<a href="../../free-sample.html?exp=guide1" data-track="guide-sample">Lihat dulu 5 contoh gratis</a>｜<a href="../../tokushoho.html">Syarat &amp; kebijakan pengembalian dana (JP)</a></p>
+<p><a href="../../shop.html?exp=guide1&amp;lang=id">Zen Store</a>｜<a href="../../free-sample.html?exp=guide1&amp;lang=id" data-track="guide-sample">Lihat dulu 5 contoh gratis</a>｜<a href="../../tokushoho.html?lang=id">Syarat &amp; kebijakan pengembalian dana (JP)</a></p>
+<p class="note" data-checkout-lang-note>Catatan: halaman pembelian (checkout) hanya dalam bahasa Jepang.</p>
 <p class="note">Panduan ini hanya pengantar. Intinya — langkah, templat, cara menang — ada di dalam tiap produk dan tiap sesi bermain.</p>
 </div>
 </div>
 <script>
 (function(){
-var q=document.getElementById('gq'),chips=[].slice.call(document.querySelectorSemua('.gchip')),
-cards=[].slice.call(document.querySelectorSemua('.gcard')),filter='all',
+var q=document.getElementById('gq'),chips=[].slice.call(document.querySelectorAll('.gchip')),
+cards=[].slice.call(document.querySelectorAll('.gcard')),filter='all',
 count=document.getElementById('gcount'),none=document.getElementById('gnone'),
 tpl='Menampilkan {n}';
 function apply(){
@@ -223,12 +224,12 @@ cards.forEach(function(c){
 var ok=(filter==='all'||c.dataset.kind===filter)&&words.every(function(w){return c.dataset.search.indexOf(w)>=0;});
 c.style.display=ok?'':'none';if(ok)shown++;
 });
-document.querySelectorSemua('.gcat').forEach(function(h){
+document.querySelectorAll('.gcat').forEach(function(h){
 var any=cards.some(function(c){return c.dataset.cat===h.dataset.cathead&&c.style.display!=='none';});
 h.style.display=any?'':'none';
 });
-document.querySelectorSemua('.gsec').forEach(function(sec){
-var any=[].slice.call(sec.querySelectorSemua('.gcard')).some(function(c){return c.style.display!=='none';});
+document.querySelectorAll('.gsec').forEach(function(sec){
+var any=[].slice.call(sec.querySelectorAll('.gcard')).some(function(c){return c.style.display!=='none';});
 sec.style.display=any?'':'none';
 });
 count.textContent=tpl.replace('{n}',shown);
@@ -242,6 +243,7 @@ filter=ch.dataset.filter;apply();
 apply();
 })();
 </script>
+<script data-zen-lang-store>try{localStorage.setItem("zen_lang","id");}catch(e){}</script>
 <script src="../../analytics.js" defer></script>
 </body>
 </html>
