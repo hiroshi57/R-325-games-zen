@@ -2,5 +2,6 @@
 var q=new URLSearchParams(location.search);var src=(q.get("src")||"note").replace(/[^a-z0-9_-]/gi,"").slice(0,24);
 var cat=(q.get("cat")||"").replace(/[^a-z0-9_-]/gi,"").slice(0,24);
 var exp=(q.get("exp")||"hi1").replace(/[^a-z0-9_-]/gi,"").slice(0,24);
-location.replace("https://hiroshi57.github.io/R-325-games-zen/hi.html?lang=hi&exp="+exp+(cat?"&cat="+cat:"")+"&utm_source="+src+"&utm_medium=short&utm_campaign=exp_hi_landing&utm_content=exp-hi-short");
+var zenVerify=q.has("verify")&&["0","off","false"].indexOf(q.get("verify"))<0;
+location.replace("https://hiroshi57.github.io/R-325-games-zen/hi.html?lang=hi&exp="+exp+(cat?"&cat="+cat:"")+"&utm_source="+src+"&utm_medium=short&utm_campaign=exp_hi_landing&utm_content=exp-hi-short"+(zenVerify?"&verify=1":""));
 </script></head><body><a href="https://hiroshi57.github.io/R-325-games-zen/hi.html?lang=hi&exp=hi1">Zen</a></body></html>

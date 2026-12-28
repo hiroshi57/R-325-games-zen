@@ -437,5 +437,11 @@ window.ZEN_I18N = Object.assign(window.ZEN_I18N || {}, {
 "業務ツール":{id:"Alat kerja"},
 "全点":{id:"Semua"},
 "点です":{id:" item."},
-"90点":{id:"90 item"}
+"90点":{id:"90 item"},
+/* flagship howto 2026-12-28 */
+"ドラッグ／WASD・矢印キーで移動 ／ P 一時停止":{id:"Seret / WASD / tombol panah untuk bergerak · P untuk jeda"},
+"矢印／WASD・スワイプ・十字ボタンで移動　Qで薬　.で待機　敵にぶつかると攻撃・宝箱で装備強化":{id:"Panah / WASD / usap / tombol arah untuk bergerak · Q: ramuan · .: tunggu · Tabrak musuh untuk menyerang · Peti memperkuat perlengkapan"},
+"◀▶／A・Dキーで移動　Aボタン／Space・Zでジャンプ（長押しで高く）":{id:"◀▶ / tombol A·D untuk bergerak　Tombol A / Space·Z untuk melompat (tahan untuk lompat lebih tinggi)"},
+"カードをタップ／数字キー1〜5で使用　ターン終了はボタンかSpace":{id:"Ketuk kartu / tombol 1–5 untuk memakai　Akhiri giliran dengan tombol atau Space"},
+"塔を選んで草地タップで建設 ／ 塔タップで強化（Lv3分岐） ／ Space ウェーブ開始 ／ P 一時停止":{id:"Pilih menara lalu ketuk rumput untuk membangun / Ketuk menara untuk memperkuat (cabang di Lv3) / Space: mulai gelombang / P: jeda"},
 });

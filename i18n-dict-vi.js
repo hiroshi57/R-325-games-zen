@@ -419,4 +419,10 @@ window.ZEN_I18N = Object.assign(window.ZEN_I18N || {}, {
 "全点":{vi:"Tất cả"},
 "点です":{vi:"mục"},
 "90点":{vi:"90 skill"},
+/* flagship howto 2026-12-28 */
+"ドラッグ／WASD・矢印キーで移動 ／ P 一時停止":{vi:"Kéo / WASD / phím mũi tên để di chuyển · P để tạm dừng"},
+"矢印／WASD・スワイプ・十字ボタンで移動　Qで薬　.で待機　敵にぶつかると攻撃・宝箱で装備強化":{vi:"Mũi tên / WASD / vuốt / nút chữ thập để di chuyển · Q: thuốc · .: chờ · Đâm vào kẻ địch để tấn công · Rương nâng cấp trang bị"},
+"◀▶／A・Dキーで移動　Aボタン／Space・Zでジャンプ（長押しで高く）":{vi:"◀▶ / phím A·D để di chuyển　Nút A / Space·Z để nhảy (giữ để nhảy cao hơn)"},
+"カードをタップ／数字キー1〜5で使用　ターン終了はボタンかSpace":{vi:"Chạm vào lá bài / phím 1–5 để dùng　Kết thúc lượt bằng nút hoặc Space"},
+"塔を選んで草地タップで建設 ／ 塔タップで強化（Lv3分岐） ／ Space ウェーブ開始 ／ P 一時停止":{vi:"Chọn tháp rồi chạm vào cỏ để xây / Chạm vào tháp để nâng cấp (rẽ nhánh ở Lv3) / Space: bắt đầu đợt / P: tạm dừng"},
 });

@@ -437,5 +437,11 @@ window.ZEN_I18N = Object.assign(window.ZEN_I18N || {}, {
 "業務ツール":{pt:"Ferramentas de trabalho"},
 "全点":{pt:"Cada uma "},
 "点です":{pt:" skills"},
-"90点":{pt:"90 skills"}
+"90点":{pt:"90 skills"},
+/* flagship howto 2026-12-28 */
+"ドラッグ／WASD・矢印キーで移動 ／ P 一時停止":{pt:"Arraste / WASD / setas para mover · P para pausar"},
+"矢印／WASD・スワイプ・十字ボタンで移動　Qで薬　.で待機　敵にぶつかると攻撃・宝箱で装備強化":{pt:"Setas / WASD / deslize / botões direcionais para mover · Q: poção · .: esperar · Encoste nos inimigos para atacar · Baús melhoram o equipamento"},
+"◀▶／A・Dキーで移動　Aボタン／Space・Zでジャンプ（長押しで高く）":{pt:"◀▶ / teclas A·D para mover　Botão A / Space·Z para pular (segure para pular mais alto)"},
+"カードをタップ／数字キー1〜5で使用　ターン終了はボタンかSpace":{pt:"Toque numa carta / teclas 1–5 para usar　Encerre o turno com o botão ou Space"},
+"塔を選んで草地タップで建設 ／ 塔タップで強化（Lv3分岐） ／ Space ウェーブ開始 ／ P 一時停止":{pt:"Escolha uma torre e toque na grama para construir / Toque na torre para melhorar (ramificação no Lv3) / Space: iniciar a onda / P: pausar"},
 });

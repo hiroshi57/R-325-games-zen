@@ -26,8 +26,8 @@
 //   付いた到達は、PVもクリックも送らない。同じタブ内では sessionStorage に
 //   記録して以降の遷移・クリックも除外し、内部リンクへ verify=1 を補って
 //   新しいタブでも除外が続くようにする。解除は ?verify=0（または off）。
-//   注意: r/*.html は現状 verify を遷移先へ引き継がないため、短縮URLで
-//   自己確認する場合は遷移先URLに直接 ?verify=1 を付けること。
+//   r/*.html も ?verify=1 を遷移先へ引き継ぐ（2026-12-28）。短縮URL経由の
+//   自己確認も計測されない。
 (function () {
   try {
     if (navigator.doNotTrack === "1") return;

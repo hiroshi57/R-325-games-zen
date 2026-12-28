@@ -415,4 +415,10 @@ window.ZEN_I18N = Object.assign(window.ZEN_I18N || {}, {
 "全点":{es:"Todas"},
 "点です":{es:""},
 "90点":{es:"90"},
+/* flagship howto 2026-12-28 */
+"ドラッグ／WASD・矢印キーで移動 ／ P 一時停止":{es:"Arrastra / WASD / flechas para moverte · P para pausar"},
+"矢印／WASD・スワイプ・十字ボタンで移動　Qで薬　.で待機　敵にぶつかると攻撃・宝箱で装備強化":{es:"Flechas / WASD / desliza / cruceta para moverte · Q: poción · .: esperar · Choca con enemigos para atacar · Los cofres mejoran tu equipo"},
+"◀▶／A・Dキーで移動　Aボタン／Space・Zでジャンプ（長押しで高く）":{es:"◀▶ / teclas A·D para moverte　Botón A / Space·Z para saltar (mantén para saltar más alto)"},
+"カードをタップ／数字キー1〜5で使用　ターン終了はボタンかSpace":{es:"Toca una carta / teclas 1–5 para jugarla　Termina el turno con el botón o Space"},
+"塔を選んで草地タップで建設 ／ 塔タップで強化（Lv3分岐） ／ Space ウェーブ開始 ／ P 一時停止":{es:"Elige una torre y toca la hierba para construir / Toca la torre para mejorarla (ramificación en Nv3) / Space: iniciar oleada / P: pausar"},
 });
