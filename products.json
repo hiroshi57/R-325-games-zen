@@ -1,1341 +1,1401 @@
 {
- "source": "skills/*.html detail pages (regenerated 2026-12-28)",
- "skill_count": 128,
- "price_single_jpy": 300,
- "regular_price_single_jpy": 380,
- "price_bundle_jpy": 490,
- "regular_price_bundle_jpy": 980,
- "price_complete_jpy": 4900,
- "regular_price_complete_jpy": 9800,
- "sale_until": "2027-01-04",
- "single_total_jpy": 38400,
- "category_count": 11,
- "categories": [
-  {
-   "name": "AI開発・検証",
-   "skill_count": 2
-  },
-  {
-   "name": "Chatwork返信",
-   "skill_count": 17
-  },
-  {
-   "name": "Excel図形テキスト",
-   "skill_count": 17
-  },
-  {
-   "name": "LLMO（AI検索対策）",
-   "skill_count": 18
-  },
-  {
-   "name": "SEO記事構成",
-   "skill_count": 19
-  },
-  {
-   "name": "SNS投稿",
-   "skill_count": 5
-  },
-  {
-   "name": "キーワード調査",
-   "skill_count": 5
-  },
-  {
-   "name": "プレゼン構成",
-   "skill_count": 4
-  },
-  {
-   "name": "メール返信",
-   "skill_count": 6
-  },
-  {
-   "name": "見積書",
-   "skill_count": 17
-  },
-  {
-   "name": "議事録",
-   "skill_count": 18
-  }
- ],
- "skills": [
-  {
-   "slug": "zen-ai-development-workflow",
-   "title": "Zen AI開発手順スキル / Zen AI Development Workflow Skill",
-   "category_name": "AI開発・検証",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "AIに開発を任せる前に、決めることを順番にそろえ、各段階を合格／不合格で判定して手戻りを減らすスキル。AIエージェント用スキル（SKILL.md）＋記入用テンプレート11点同梱／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-ai-development-workflow.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-chatwork-approval-request",
-   "title": "Zen Chatwork 承認依頼文スキル",
-   "category_name": "Chatwork返信",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "承認依頼を、判断材料・期限・①②③の選択肢が1画面で分かる8行以内の文面にする。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-chatwork-approval-request.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-chatwork-attachment-name-check",
-   "title": "Zen Chatwork 添付ファイル名点検スキル / Zen Chatwork Attachment Filename Check Skill",
-   "category_name": "Chatwork返信",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "Chatwork送信前に、添付ファイル名が中身・版・日付を表しているか点検し、探し直しにならない名前案を出す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-chatwork-attachment-name-check.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-chatwork-audience-check",
-   "title": "Zen Chatwork 共有範囲・宛先漏れ点検スキル / Zen Chatwork Audience Check Skill",
-   "category_name": "Chatwork返信",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "Chatwork送信前に、共有範囲・宛先・添付の見せてよい相手が合っているか点検する。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-chatwork-audience-check.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-chatwork-deadline-confirm",
-   "title": "Zen Chatwork 期限確認・合意文スキル",
-   "category_name": "Chatwork返信",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "期限の認識ずれを防ぐため、期限・完了条件・遅れる場合の連絡を1通で合意するChatwork文を作る。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-chatwork-deadline-confirm.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-chatwork-decision-request",
-   "title": "Zen Chatwork 判断依頼・選択肢提示スキル",
-   "category_name": "Chatwork返信",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "Chatworkで判断を仰ぐ文を、選択肢・推奨・期限・返信方法が1通で分かる形に整える。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-chatwork-decision-request.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-chatwork-escalation-report",
-   "title": "Zen Chatwork 障害・遅延の第一報文スキル / Zen Chatwork Incident First-Report Skill",
-   "category_name": "Chatwork返信",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "障害・遅延が起きた直後の第一報を、影響範囲・分かっていること・次の連絡時刻の3点で短く作る。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-chatwork-escalation-report.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-chatwork-file-share-notice",
-   "title": "Zen Chatwork ファイル共有連絡文スキル / Zen Chatwork File-Sharing Notice Skill",
-   "category_name": "Chatwork返信",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "Chatworkでファイルを共有するとき、版・場所・見てほしい箇所・期限が伝わる連絡文を作る。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-chatwork-file-share-notice.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-chatwork-handover",
-   "title": "Zen Chatwork 引継ぎ文スキル",
-   "category_name": "Chatwork返信",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "案件メモから、引き継ぐ人がそのまま動ける引継ぎメッセージを作るスキルです。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-chatwork-handover.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-chatwork-mention-check",
-   "title": "Zen Chatwork 宛先・メンション点検スキル / Zen Chatwork Mention Check Skill",
-   "category_name": "Chatwork返信",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "Chatwork文の宛先・メンション漏れと不要な全体通知を点検し、読むべき人にだけ届く文面に直す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-chatwork-mention-check.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-chatwork-newyear-greeting",
-   "title": "Zen Chatwork 年明け挨拶・仕事始め連絡スキル",
-   "category_name": "Chatwork返信",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "年明けのChatwork挨拶を、稼働開始日と直近用件まで入れた6行以内の文面にする。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-chatwork-newyear-greeting.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-chatwork-reminder",
-   "title": "Zen Chatwork催促・確認文スキル",
-   "category_name": "Chatwork返信",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "角を立てない催促・確認文を作成するスキルです。催促回数に応じた強さ調整付きです。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-chatwork-reminder.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-chatwork-reply",
-   "title": "Zen Chatwork返信文スキル",
-   "category_name": "Chatwork返信",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "ビジネスチャットの返信文を作成するスキルです。結論先行で、社内・社外のトーン調整まで行います。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-chatwork-reply.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-chatwork-report",
-   "title": "Zen Chatwork報告文スキル",
-   "category_name": "Chatwork返信",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "進捗・完了報告の文面を作成するスキルです。状態・結果・残課題を型で整理します。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-chatwork-report.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-chatwork-request",
-   "title": "Zen Chatwork依頼文スキル",
-   "category_name": "Chatwork返信",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "相手がすぐ動ける依頼文を作成するスキルです。期限・完了条件・資料を型に沿って整えます。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-chatwork-request.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-chatwork-schedule-adjust",
-   "title": "Zen Chatwork 日程調整・候補提示文スキル",
-   "category_name": "Chatwork返信",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "Chatworkで日程候補を3つ出し、相手が選びやすい調整文を作る。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-chatwork-schedule-adjust.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-chatwork-thanks-report",
-   "title": "Zen Chatwork お礼・完了報告スキル",
-   "category_name": "Chatwork返信",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "Chatworkで、対応完了のお礼と結果報告を1通にまとめる文面を作成する。何が終わり、次に何が要るかを短く伝える。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-chatwork-thanks-report.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-chatwork-yearend-absence",
-   "title": "Zen Chatwork 年末不在・引継ぎ連絡スキル",
-   "category_name": "Chatwork返信",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "Chatworkで年末年始の不在連絡を、期間・引継ぎ先・緊急時の連絡方法まで含めて作る。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-chatwork-yearend-absence.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-email-apology",
-   "title": "Zen お詫びメールスキル",
-   "category_name": "メール返信",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "お詫びメールを作成するスキルです。事実・対応・再発防止の型で信頼回復を図ります。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-email-apology.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-email-followup",
-   "title": "Zen フォロー・催促メールスキル",
-   "category_name": "メール返信",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "フォロー・催促メールを作成するスキルです。選択肢形式で返信のハードルを下げます。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-email-followup.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-email-newyear-greeting",
-   "title": "Zen メール 年明け挨拶・仕事始めスキル",
-   "category_name": "メール返信",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "取引先への年明け挨拶を、件名から署名までそのまま送れる1通にまとめる。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-email-newyear-greeting.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-email-reply",
-   "title": "Zen メール返信スキル",
-   "category_name": "メール返信",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "ビジネスメールの返信文を下書きするスキルです。質問分解で回答漏れを防ぎます。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-email-reply.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-email-request",
-   "title": "Zen 依頼メールスキル",
-   "category_name": "メール返信",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "依頼メールを作成するスキルです。件名設計から調整余地の添え方まで含みます。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-email-request.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-email-yearend-greeting",
-   "title": "Zen 年末挨拶メールスキル",
-   "category_name": "メール返信",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "年末の挨拶メールを、今年の感謝・来年の予定・休業案内で短く作るスキルです。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-email-yearend-greeting.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-estimate-breakdown",
-   "title": "Zen 見積・工数分解スキル",
-   "category_name": "見積書",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "案件を工程・作業単位に分解して工数表を作るスキルです。漏れやすい確認・修正工数まで積みます。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-estimate-breakdown.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-estimate-comparison",
-   "title": "Zen 見積 比較表作成スキル",
-   "category_name": "見積書",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "見積案A・B（金額・工数・前提条件）を同じ項目で並べ、差が出る理由と選び方の観点を比較表にする。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-estimate-comparison.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-estimate-conditions",
-   "title": "Zen 見積・前提条件スキル",
-   "category_name": "見積書",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "見積の前提条件・除外事項を明文化するスキルです。後日の認識齟齬と無償追加作業を防ぎます。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-estimate-conditions.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-estimate-currency-check",
-   "title": "Zen 見積 通貨・為替表記点検スキル / Zen Estimate Currency & Exchange-Rate Check Skill",
-   "category_name": "見積書",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "見積書の通貨・為替レート・換算時点の表記がそろっているか点検し、金額の取り違えを防ぐ直し方を出す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-estimate-currency-check.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-estimate-deliverable-list-check",
-   "title": "Zen 見積 成果物一覧・納品形式点検スキル / Zen Estimate Deliverable List Check Skill",
-   "category_name": "見積書",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "見積書の成果物一覧と納品形式（ファイル形式・部数・納品先）の欠けを点検し、納品時の食い違いを防ぐ。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-estimate-deliverable-list-check.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-estimate-discount-explanation",
-   "title": "Zen 見積 値引き・調整理由提示スキル",
-   "category_name": "見積書",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "見積の値引きや調整額の理由を、相手が納得できる短い説明にまとめる。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-estimate-discount-explanation.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-estimate-exclusions",
-   "title": "Zen 見積 対象外・別途費用一覧スキル",
-   "category_name": "見積書",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "見積の対象外・別途費用・追加条件を一覧化し、後からの「含まれると思っていた」を防ぐ提示文を作る。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-estimate-exclusions.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-estimate-items",
-   "title": "Zen 見積項目表スキル",
-   "category_name": "見積書",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "見積項目表を顧客向けに整形するスキルです。検算とオプション分離まで含みます。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-estimate-items.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-estimate-message",
-   "title": "Zen 見積・金額提示文スキル",
-   "category_name": "見積書",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "見積の金額提示文を作成するスキルです。根拠・条件・次のステップを型で伝えます。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-estimate-message.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-estimate-newyear-start",
-   "title": "Zen 見積 年明け着手条件提示スキル",
-   "category_name": "見積書",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "見積に年明け着手の条件（発注期限・素材準備・確認体制）を明示し、年内の駆け込みを防ぐ。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-estimate-newyear-start.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-estimate-payment-terms",
-   "title": "Zen 見積 支払条件・請求タイミング提示スキル",
-   "category_name": "見積書",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "見積に支払条件・請求タイミング・遅延時の扱いを明示し、後からの認識ずれを防ぐ提示文を作る。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-estimate-payment-terms.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-estimate-quantity-unit-check",
-   "title": "Zen 見積 数量・単位点検スキル / Zen Estimate Quantity & Unit Check Skill",
-   "category_name": "見積書",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "見積項目の数量・単位・単価の掛け算と表記ゆれを点検し、合計が合わない見積を出す前に止める。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-estimate-quantity-unit-check.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-estimate-revision-history-check",
-   "title": "Zen 見積 改訂履歴・版管理点検スキル / Zen Estimate Revision History Check Skill",
-   "category_name": "見積書",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "見積書の版番号・改訂日・変更点がそろっているか点検し、旧版と取り違えない形に整える。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-estimate-revision-history-check.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-estimate-risk",
-   "title": "Zen 見積 リスク・バッファ提示スキル",
-   "category_name": "見積書",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "見積項目ごとに不確実性を洗い出し、バッファ率の根拠と条件分岐を提示するスキルです。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-estimate-risk.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-estimate-tax-display-check",
-   "title": "Zen 見積 税込・税別表記点検スキル / Zen Estimate Tax-Inclusive Display Check Skill",
-   "category_name": "見積書",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "見積書の税込・税別・消費税額の表記が項目ごとにそろっているか点検し、合計の誤読を防ぐ。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-estimate-tax-display-check.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-estimate-validity-period",
-   "title": "Zen 見積 有効期限・条件変更提示スキル",
-   "category_name": "見積書",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "見積の有効期限を、根拠と再見積り条件まで含めた角の立たない3行の提示文にする。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-estimate-validity-period.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-estimate-yearend-schedule",
-   "title": "Zen 見積 年末年始スケジュール提示スキル",
-   "category_name": "見積書",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "見積に年末年始の休業・納期・確認待ちを織り込んだスケジュール提示文を作るスキルです。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-estimate-yearend-schedule.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-excel-shape-align-check",
-   "title": "Zen Excel図形 位置・サイズ点検スキル",
-   "category_name": "Excel図形テキスト",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "Excel図形の位置ずれ・サイズ不揃いを点検し、整列の直し方を示すスキルです。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-excel-shape-align-check.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-excel-shape-alttext",
-   "title": "Zen Excel図形 代替テキスト点検スキル",
-   "category_name": "Excel図形テキスト",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "Excel図形の代替テキスト未設定・「図1」等の無意味な文を洗い出し、読み上げで伝わる説明文案を作るスキルです。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-excel-shape-alttext.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-excel-shape-arrow-check",
-   "title": "Zen Excel図形 矢印・コネクタ接続点検スキル / Zen Excel Shape Arrow & Connector Check Skill",
-   "category_name": "Excel図形テキスト",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "Excel図形の矢印・コネクタが指す先のずれ・逆向き・未接続を一覧化し、図の意味が伝わる直し方を出す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-excel-shape-arrow-check.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-excel-shape-border-check",
-   "title": "Zen Excel図形 枠線・線種点検スキル / Zen Excel Shape Border Check Skill",
-   "category_name": "Excel図形テキスト",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "Excel図形の枠線の有無・色・太さ・線種がばらついていないか点検し、統一案を出す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-excel-shape-border-check.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-excel-shape-font-check",
-   "title": "Zen Excel図形 フォント・文字サイズ点検スキル / Zen Excel Shape Font Check Skill",
-   "category_name": "Excel図形テキスト",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "Excel図形内のフォント・サイズ・太字のばらつきを一覧化し、提出前に見た目をそろえる修正案を出す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-excel-shape-font-check.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-excel-shape-group-check",
-   "title": "Zen Excel図形 グループ化・階層点検スキル / Zen Excel Shape Grouping and Layer Check Skill",
-   "category_name": "Excel図形テキスト",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "Excel図形のグループ化の深さと重なり順を点検し、後から直せない図の原因を洗い出す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-excel-shape-group-check.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-excel-shape-hyperlink-check",
-   "title": "Zen Excel図形 リンク・遷移先点検スキル",
-   "category_name": "Excel図形テキスト",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "Excel図形に付けたハイパーリンクの遷移先が古い・切れている箇所を洗い出す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-excel-shape-hyperlink-check.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-excel-shape-list",
-   "title": "Zen Excel図形一覧化スキル",
-   "category_name": "Excel図形テキスト",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "Excel内の図形オブジェクトを棚卸し一覧にするスキルです。資料移行や構成把握の前作業に使えます。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-excel-shape-list.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-excel-shape-naming-check",
-   "title": "Zen Excel図形 命名点検スキル",
-   "category_name": "Excel図形テキスト",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "Excel図形・テキストボックスの名前（図形1、TextBox 3等）を一覧化し、後から探せる命名案と重複・連番抜けを点検する。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-excel-shape-naming-check.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-excel-shape-number-check",
-   "title": "Zen Excel図形 数字・日付表記点検スキル",
-   "category_name": "Excel図形テキスト",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "Excel図形内の金額・日付・単位の表記ゆれを一覧化し、統一ルールと直す順を出す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-excel-shape-number-check.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-excel-shape-overlap-check",
-   "title": "Zen Excel図形 重なり・隠れ点検スキル",
-   "category_name": "Excel図形テキスト",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "Excel図形の重なりで文字・矢印・数値が隠れていないか点検し、前面・背面の直し順まで示す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-excel-shape-overlap-check.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-excel-shape-print-check",
-   "title": "Zen Excel図形 印刷はみ出し点検スキル",
-   "category_name": "Excel図形テキスト",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "Excel図形が印刷範囲からはみ出していないか点検し、収める直し方を示す。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-excel-shape-print-check.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-excel-shape-reading-order-check",
-   "title": "Zen Excel図形 読み順点検スキル",
-   "category_name": "Excel図形テキスト",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "Excel図形の読み上げ・抽出順が見た目の並びと合っているか点検し、並べ替え順まで示す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-excel-shape-reading-order-check.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-excel-shape-replace",
-   "title": "Zen Excel図形テキスト一括置換スキル",
-   "category_name": "Excel図形テキスト",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "Excel図形内テキストの一括置換スキルです。プレビュー付きで、表記統一や社名変更を安全に行えます。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-excel-shape-replace.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-excel-shape-shadow-check",
-   "title": "Zen Excel図形 影・立体効果点検スキル / Zen Excel Shape Shadow Check Skill",
-   "category_name": "Excel図形テキスト",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "Excel図形の影・ぼかし・立体効果がばらついていないか点検し、印刷でも崩れない統一案を出す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-excel-shape-shadow-check.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-excel-shape-style-check",
-   "title": "Zen Excel図形 色・フォント統一点検スキル",
-   "category_name": "Excel図形テキスト",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "Excel図形の色・フォント・線のばらつきを一覧化し、統一ルール案と直す順を出す。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-excel-shape-style-check.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-excel-shape-text",
-   "title": "Zen Excel図形テキスト抽出スキル",
-   "category_name": "Excel図形テキスト",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "Excel図形・テキストボックス内のテキストを一括抽出するスキルです。VBAマクロとXML抽出の2方法を用意し、コピペ作業をなくします。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-excel-shape-text.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-factcheck-cross",
-   "title": "2系統ファクトチェックスキル / Zen Cross Fact-Check Skill",
-   "category_name": "AI開発・検証",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "重要成果物の数値・引用・事実主張を、互いの結果を見せない2系統のAIで独立検証し、一致したものだけ採用、不一致は人判断に回すスキル。AIエージェント用スキル（SKILL.md）／¥380買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-factcheck-cross.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-headline-structure",
-   "title": "Zen 見出し構成スキル",
-   "category_name": "SEO記事構成",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "検索意図からH2/H3構成案を、書く内容と目安文字数付きで作るスキルです。ライター発注書としてそのまま渡せる粒度で出力します。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-headline-structure.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-internal-link",
-   "title": "Zen 内部リンク提案スキル",
-   "category_name": "SEO記事構成",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "既存記事一覧から内部リンク候補を関連度順に選び、アンカーテキストと設置位置まで提案するスキルです。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-internal-link.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-keyword-classify",
-   "title": "Zen キーワード意図分類スキル",
-   "category_name": "キーワード調査",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "キーワードリストを意図・テーマ別に分類し、記事化単位に束ねるスキルです。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-keyword-classify.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-keyword-gap",
-   "title": "Zen 競合キーワードギャップスキル",
-   "category_name": "キーワード調査",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "競合とのキーワード差分を洗い出し、対応候補に優先順位を付けるスキルです。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-keyword-gap.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-keyword-longtail",
-   "title": "Zen ロングテール展開スキル",
-   "category_name": "キーワード調査",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "メインKWからロングテール候補をカテゴリ別に展開するスキルです。記事ネタの量産に使えます。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-keyword-longtail.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-keyword-priority",
-   "title": "Zen キーワード優先順位スキル",
-   "category_name": "キーワード調査",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "キーワード候補に着手順を付けるスキルです。データがなくても定性評価で判断できます。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-keyword-priority.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-keyword-seasonal-check",
-   "title": "Zen キーワード季節性チェックスキル",
-   "category_name": "キーワード調査",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "キーワード一覧を季節・行事・月ごとの需要変化で点検し、公開・更新を先回りする月と理由を出す。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-keyword-seasonal-check.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-llmo-answer-first-check",
-   "title": "Zen LLMO 結論先行点検スキル",
-   "category_name": "LLMO（AI検索対策）",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "LLMO対策として、FAQ・説明文の1文目に結論（金額・日数・可否）があるか点検し、AI検索に拾われる書き換え案を出す。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-llmo-answer-first-check.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-llmo-author-info-check",
-   "title": "Zen LLMO 著者・出典情報点検スキル",
-   "category_name": "LLMO（AI検索対策）",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "AI検索に引用されやすいよう、著者・更新日・出典の書き方がそろっているか点検する。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-llmo-author-info-check.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-llmo-citation-check",
-   "title": "Zen LLMO 引用されやすさ点検スキル",
-   "category_name": "LLMO（AI検索対策）",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "記事本文を「定義文・数値の出典・更新日・著者情報・結論の明示」で採点し、直す順番を出すスキルです。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-llmo-citation-check.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-llmo-contradiction-check",
-   "title": "Zen LLMO 記事内矛盾点検スキル / Zen LLMO In-Article Contradiction Check Skill",
-   "category_name": "LLMO（AI検索対策）",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "記事の中で数字・条件・結論が食い違っていないか点検し、AI検索に誤って引用される矛盾を先に潰す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-llmo-contradiction-check.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-llmo-definition",
-   "title": "Zen LLMO 定義文スキル",
-   "category_name": "LLMO（AI検索対策）",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "サービス・用語の定義文を、AIが引用しやすい一文形式で3案作るスキルです。LLMOの土台作りに使えます。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-llmo-definition.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-llmo-entity-check",
-   "title": "Zen LLMO 固有名詞表記ゆれ点検スキル",
-   "category_name": "LLMO（AI検索対策）",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "会社名・商品名・人名の表記ゆれを洗い出し、AI検索に同一対象と認識される正式表記への置換リストを出す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-llmo-entity-check.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-llmo-entity-name-check",
-   "title": "Zen LLMO 固有名詞表記ゆれ点検スキル / Zen LLMO Entity Name Consistency Check Skill",
-   "category_name": "LLMO（AI検索対策）",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "記事内の会社名・商品名・人名の表記ゆれ（略称・旧名・全角半角）を洗い出し、AI検索に同一物と伝わる統一表記へ直す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-llmo-entity-name-check.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-llmo-example-check",
-   "title": "Zen LLMO 具体例・数値根拠点検スキル / Zen LLMO Example & Evidence Check Skill",
-   "category_name": "LLMO（AI検索対策）",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "記事の主張に具体例・数値・条件が付いているか点検し、AI検索に引用されやすい根拠付きの文へ直す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-llmo-example-check.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-llmo-faq",
-   "title": "Zen LLMO FAQ生成スキル",
-   "category_name": "LLMO（AI検索対策）",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "サービスFAQを段階別に洗い出して生成するスキルです。不明点は要確認リストに分離するので、誤情報の公開を防げます。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-llmo-faq.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-llmo-freshness-check",
-   "title": "Zen LLMO 年末情報鮮度点検スキル",
-   "category_name": "LLMO（AI検索対策）",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "LLMO対策として、記事内の年号・数値・制度名の古さを点検し、AI検索に誤引用されない形に直す。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-llmo-freshness-check.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-llmo-heading-question-check",
-   "title": "Zen LLMO 見出し質問形点検スキル / Zen LLMO Question-Heading Check Skill",
-   "category_name": "LLMO（AI検索対策）",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "記事の見出しが、読者とAI検索の質問にそのまま答える形か点検し、質問形への書き換え案を出す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-llmo-heading-question-check.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-llmo-pricing-check",
-   "title": "Zen LLMO 料金・条件引用点検スキル",
-   "category_name": "LLMO（AI検索対策）",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "料金・無料範囲・返金条件がAI検索に誤引用されない書き方か点検し、1文で言い切る書き換え案を出す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-llmo-pricing-check.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-llmo-procedure-step-check",
-   "title": "Zen LLMO 手順ステップ点検スキル",
-   "category_name": "LLMO（AI検索対策）",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "手順文の前提・順番・完了条件の抜けを点検し、AI検索に引用されても通る形の追加文案を出す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-llmo-procedure-step-check.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-llmo-qa",
-   "title": "Zen LLMO Q&A形式化スキル",
-   "category_name": "LLMO（AI検索対策）",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "記事をAI検索に引用されやすいQ&A形式へ書き換えるスキルです。結論先行・自己完結の回答文を作ります。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-llmo-qa.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-llmo-source-list",
-   "title": "Zen LLMO 出典・根拠一覧スキル",
-   "category_name": "LLMO（AI検索対策）",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "LLMO対策として記事の主張ごとに出典・数値・根拠を一覧化し、引用されやすい形に整えるスキルです。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-llmo-source-list.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-llmo-summary",
-   "title": "Zen LLMO 要約文スキル",
-   "category_name": "LLMO（AI検索対策）",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "記事冒頭の結論ボックス（3行要約）を作るスキルです。AI検索の引用と読者の離脱防止を両立します。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-llmo-summary.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-llmo-table-check",
-   "title": "Zen LLMO 表・数値引用点検スキル",
-   "category_name": "LLMO（AI検索対策）",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "表や数値がAI検索に引用されやすい形か点検し、単位・時点・出典の抜けを直す順に出す。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-llmo-table-check.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-llmo-update-date-check",
-   "title": "Zen LLMO 更新日・情報時点点検スキル / Zen LLMO Update-Date Check Skill",
-   "category_name": "LLMO（AI検索対策）",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "記事の公開日・更新日・情報の時点が本文と食い違っていないか点検し、AI検索に古い情報と誤解されない直し方を出す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-llmo-update-date-check.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-meta-description",
-   "title": "Zen メタディスクリプション作成スキル",
-   "category_name": "SEO記事構成",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "検索結果で選ばれる説明文を3案作るスキルです。冒頭30文字の設計と文字数管理まで含みます。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-meta-description.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-minutes-amount-check",
-   "title": "Zen 議事録 金額・数値表記点検スキル / Zen Meeting Minutes Amount & Number Check Skill",
-   "category_name": "議事録",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "議事録内の金額・数量・割合の表記ゆれと単位の欠けを点検し、後から読み返しても誤解しない形へそろえる。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-minutes-amount-check.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-minutes-approval-status-check",
-   "title": "Zen 議事録 承認状態点検スキル / Zen Minutes Approval Status Check Skill",
-   "category_name": "議事録",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "議事録の決定事項が「承認済み／確認中／保留」のどれか曖昧な箇所を洗い出し、状態と確認者を明記する。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-minutes-approval-status-check.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-minutes-completion-check",
-   "title": "Zen 議事録 宿題の完了条件点検スキル / Zen Meeting Minutes Completion-Criteria Check Skill",
-   "category_name": "議事録",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "議事録の宿題が「何ができたら完了か」まで書けているか点検し、曖昧な宿題を完了条件付きに書き直す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-minutes-completion-check.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-minutes-date-format-check",
-   "title": "Zen 議事録 日付・期限表記点検スキル",
-   "category_name": "議事録",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "議事録の日付・期限の書き方がばらばらで誤読されないよう、表記をそろえる。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-minutes-date-format-check.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-minutes-deadline-check",
-   "title": "Zen 議事録 担当・期限抜け点検スキル",
-   "category_name": "議事録",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "議事録の宿題ごとに担当者と期限の抜けを点検し、そのまま送れる確認質問を1行ずつ作る。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-minutes-deadline-check.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-minutes-decision-reason",
-   "title": "Zen 議事録 決定理由抽出スキル",
-   "category_name": "議事録",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "議事録から決定事項と、その理由・前提・見直し条件をセットで抜き出し、後から蒸し返さない形にする。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-minutes-decision-reason.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-minutes-decisions",
-   "title": "Zen 議事録・決定事項抽出スキル",
-   "category_name": "議事録",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "会議メモから決定事項と未決事項を分けて抽出するスキルです。「言った言わない」を防ぐ議事録の核を作ります。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-minutes-decisions.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-minutes-due-time-check",
-   "title": "Zen 議事録 期限時刻点検スキル / Zen Meeting Minutes Due-Time Check Skill",
-   "category_name": "議事録",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "議事録の期限に日付だけで時刻がない・「午前中」等あいまいな宿題を洗い出し、確認文まで出す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-minutes-due-time-check.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-minutes-glossary",
-   "title": "Zen 議事録 用語・略語集スキル",
-   "category_name": "議事録",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "会議メモから用語・略語・固有名詞を拾い、文脈から分かる範囲で定義し、不明は要確認に分けるスキルです。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-minutes-glossary.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-minutes-handover-check",
-   "title": "Zen 議事録 引継ぎ漏れ点検スキル",
-   "category_name": "議事録",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "担当者が不在でも進められるか、議事録から引継ぎに足りない情報（経緯・置き場所・判断基準）を点検する。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-minutes-handover-check.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-minutes-next-agenda",
-   "title": "Zen 議事録 次回アジェンダ作成スキル",
-   "category_name": "議事録",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "議事録の未決事項・宿題から、次回会議のアジェンダ（議題・担当・持ち寄る資料・目安時間）を作成する。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-minutes-next-agenda.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-minutes-owner-name-check",
-   "title": "Zen 議事録 担当者名表記点検スキル",
-   "category_name": "議事録",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "議事録の担当者名の略称・役職・同姓の混在を点検し、統一表記への置換リストを出す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-minutes-owner-name-check.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-minutes-pending-list",
-   "title": "Zen 議事録 未決事項一覧スキル",
-   "category_name": "議事録",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "議事録から未決事項だけを抜き出し、決める人・期限・次回確認日で一覧化するスキルです。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-minutes-pending-list.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-minutes-quote-check",
-   "title": "Zen 議事録 発言引用・要約区別点検スキル / Zen Meeting Minutes Quote Check Skill",
-   "category_name": "議事録",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "議事録で発言そのままの引用と要約・解釈が混ざっていないか点検し、区別して書き直す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-minutes-quote-check.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-minutes-share",
-   "title": "Zen 議事録・共有文スキル",
-   "category_name": "議事録",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "議事録共有の添え文を作るスキルです。決定と宿題を先出しし、読まれる共有文にします。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-minutes-share.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-minutes-summary",
-   "title": "Zen 議事録・要約スキル",
-   "category_name": "議事録",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "会議メモを標準形式の議事録に要約するスキルです。概要3行＋議題別要点＋決定・宿題の型で統一します。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-minutes-summary.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-minutes-tasks",
-   "title": "Zen 議事録・宿題抽出スキル",
-   "category_name": "議事録",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "会議の宿題を担当・期限付きで抽出するスキルです。不明点は要確認に分離し、抜け漏れを防ぎます。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-minutes-tasks.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-minutes-yearend-review",
-   "title": "Zen 議事録 年末振り返り抽出スキル",
-   "category_name": "議事録",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "1年分の議事録から、決まったこと・続けること・やめること・年明けの宿題を抽出する。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-minutes-yearend-review.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-presentation-outline",
-   "title": "Zen プレゼン構成スキル",
-   "category_name": "プレゼン構成",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "プレゼンのスライド構成と時間配分を設計するスキルです。結論先行の型で迷わず作れます。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-presentation-outline.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-presentation-qa",
-   "title": "Zen 想定質問対策スキル",
-   "category_name": "プレゼン構成",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "想定質問と回答を事前に用意するスキルです。弱みへの質問まで含めて準備できます。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-presentation-qa.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-presentation-script",
-   "title": "Zen 発表原稿スキル",
-   "category_name": "プレゼン構成",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "発表原稿を作成するスキルです。時間換算と削り箇所の指定まで含みます。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-presentation-script.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-presentation-title",
-   "title": "Zen スライドタイトルスキル",
-   "category_name": "プレゼン構成",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "スライドタイトルをメッセージ型に書き換えるスキルです。タイトル一覧で資料の説得力が上がります。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-presentation-title.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-search-intent",
-   "title": "Zen 検索意図分類スキル",
-   "category_name": "SEO記事構成",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "キーワードから検索意図を分類し、作るべき記事タイプを即決できる単機能スキルです。構成作りの前に意図を固定することで、的外れな記事を防ぎます。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-search-intent.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-seo-anchor-text-check",
-   "title": "Zen SEO アンカーテキスト点検スキル / Zen SEO Anchor Text Check Skill",
-   "category_name": "SEO記事構成",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "内部リンクのアンカーテキストが「こちら」だらけで遷移先が伝わらない箇所を洗い出し、書き換え案を出す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-seo-anchor-text-check.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-seo-breadcrumb-check",
-   "title": "Zen SEO パンくずリスト点検スキル / Zen SEO Breadcrumb Check Skill",
-   "category_name": "SEO記事構成",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "記事のパンくずリストが階層・リンク先・構造化データと食い違っていないか点検し、直し方を出す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-seo-breadcrumb-check.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-seo-canonical-check",
-   "title": "Zen SEO canonical・重複URL点検スキル",
-   "category_name": "SEO記事構成",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "似たURLが複数ある記事で、canonical（正規URL）の向き先と重複の直し順を点検する。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-seo-canonical-check.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-seo-faq-schema",
-   "title": "Zen SEO FAQ構造化データ下書きスキル",
-   "category_name": "SEO記事構成",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "Q&A一覧から検索結果リッチリザルト向けJSON-LDを生成し、本文との一致をチェックするスキルです。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-seo-faq-schema.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-seo-heading-hierarchy-check",
-   "title": "Zen SEO 見出し階層点検スキル",
-   "category_name": "SEO記事構成",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "見出しの階層飛び・重複・中身とのずれを点検し、構造から直す順番まで示す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-seo-heading-hierarchy-check.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-seo-image-alttext",
-   "title": "Zen SEO 画像代替テキスト案スキル",
-   "category_name": "SEO記事構成",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "記事内の画像ごとに、内容と文脈が伝わる代替テキスト案を出し、装飾画像と要説明画像を分ける。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-seo-image-alttext.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-seo-image-filename-check",
-   "title": "Zen SEO 画像ファイル名点検スキル / Zen SEO Image Filename Check Skill",
-   "category_name": "SEO記事構成",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "記事の画像ファイル名がIMG_1234等の無意味な名前になっていないか点検し、内容が分かる英小文字名への置換案を出す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-seo-image-filename-check.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-seo-newyear-plan",
-   "title": "Zen SEO 年明け記事計画スキル",
-   "category_name": "SEO記事構成",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "年明け1か月の記事計画を、検索意図と鮮度で週ごとに並べ、見送り・統合候補まで示す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-seo-newyear-plan.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-seo-ogp-check",
-   "title": "Zen SEO OGP・シェア表示点検スキル",
-   "category_name": "SEO記事構成",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "記事をシェアしたときのタイトル・説明文・画像が崩れていないか、公開前に点検する。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-seo-ogp-check.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-seo-prepublish-check",
-   "title": "Zen SEO 公開前チェックスキル",
-   "category_name": "SEO記事構成",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "SEO記事を公開する前に、タイトル・見出し・内部リンク・メタ情報の抜けを3分で点検し、直す順に並べる。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-seo-prepublish-check.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-seo-redirect-check",
-   "title": "Zen SEO リダイレクト・移転点検スキル / Zen SEO Redirect Check Skill",
-   "category_name": "SEO記事構成",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "旧URL→新URLの対応表で、転送先の欠け・連鎖・トップ集約を洗い出し、移転で評価を落とさない対応表に直す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-seo-redirect-check.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-seo-refresh-check",
-   "title": "Zen SEO リライト優先順位スキル",
-   "category_name": "SEO記事構成",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "SEO記事のリライト優先順位を、検索順位・流入・鮮度の3軸で決めるスキルです。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-seo-refresh-check.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-seo-toc-anchor-check",
-   "title": "Zen SEO 目次・アンカー対応点検スキル / Zen SEO Table-of-Contents Anchor Check Skill",
-   "category_name": "SEO記事構成",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "記事の目次と見出し・アンカーリンクが対応しているか点検し、飛べない目次と表記ずれの直し方を出す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-seo-toc-anchor-check.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-seo-yearend-audit",
-   "title": "Zen SEO 年末コンテンツ棚卸しスキル",
-   "category_name": "SEO記事構成",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "SEO記事を年末に棚卸しし、残す・直す・統合する・下げるを流入と鮮度で仕分ける。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-seo-yearend-audit.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-sns-hashtag",
-   "title": "Zen ハッシュタグ選定スキル",
-   "category_name": "SNS投稿",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "ハッシュタグを3層構造で選定するスキルです。媒体別の個数調整まで行います。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-sns-hashtag.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-sns-hook",
-   "title": "Zen SNS冒頭フックスキル",
-   "category_name": "SNS投稿",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "冒頭1行のフックを型違いで10案作るスキルです。投稿・記事の読まれ始めを改善します。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-sns-hook.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-sns-instagram",
-   "title": "Zen Instagramキャプションスキル",
-   "category_name": "SNS投稿",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "Instagramキャプションを作成するスキルです。冒頭設計からハッシュタグ整理まで行います。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-sns-instagram.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-sns-note",
-   "title": "Zen note記事構成スキル",
-   "category_name": "SNS投稿",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "note記事のタイトルと構成を作成するスキルです。記事タイプ別の流れ設計付きです。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-sns-note.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-sns-x",
-   "title": "Zen X投稿文スキル",
-   "category_name": "SNS投稿",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "X投稿文を型違いで3案作るスキルです。文字数管理とリンク配置まで含みます。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-sns-x.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  },
-  {
-   "slug": "zen-title-ideas",
-   "title": "Zen タイトル案作成スキル",
-   "category_name": "SEO記事構成",
-   "price_jpy": 300,
-   "regular_price_jpy": 380,
-   "description": "型の異なるタイトル案を10本作り、推奨案まで絞り込むスキルです。クリック率を意識したタイトル付けを短時間で終わらせます。",
-   "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-title-ideas.html",
-   "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
-  }
- ]
+  "source": "skills/*.html detail pages (regenerated 2026-12-28)",
+  "skill_count": 134,
+  "price_single_jpy": 300,
+  "regular_price_single_jpy": 380,
+  "price_bundle_jpy": 490,
+  "regular_price_bundle_jpy": 980,
+  "price_complete_jpy": 4900,
+  "regular_price_complete_jpy": 9800,
+  "sale_until": "2027-01-04",
+  "single_total_jpy": 40200,
+  "category_count": 11,
+  "categories": [
+    {
+      "name": "AI開発・検証",
+      "skill_count": 2
+    },
+    {
+      "name": "Chatwork返信",
+      "skill_count": 18
+    },
+    {
+      "name": "Excel図形テキスト",
+      "skill_count": 18
+    },
+    {
+      "name": "LLMO（AI検索対策）",
+      "skill_count": 19
+    },
+    {
+      "name": "SEO記事構成",
+      "skill_count": 20
+    },
+    {
+      "name": "SNS投稿",
+      "skill_count": 5
+    },
+    {
+      "name": "キーワード調査",
+      "skill_count": 5
+    },
+    {
+      "name": "プレゼン構成",
+      "skill_count": 4
+    },
+    {
+      "name": "メール返信",
+      "skill_count": 6
+    },
+    {
+      "name": "見積書",
+      "skill_count": 18
+    },
+    {
+      "name": "議事録",
+      "skill_count": 19
+    }
+  ],
+  "skills": [
+    {
+      "slug": "zen-ai-development-workflow",
+      "title": "Zen AI開発手順スキル / Zen AI Development Workflow Skill",
+      "category_name": "AI開発・検証",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "AIに開発を任せる前に、決めることを順番にそろえ、各段階を合格／不合格で判定して手戻りを減らすスキル。AIエージェント用スキル（SKILL.md）＋記入用テンプレート11点同梱／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-ai-development-workflow.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-chatwork-approval-request",
+      "title": "Zen Chatwork 承認依頼文スキル",
+      "category_name": "Chatwork返信",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "承認依頼を、判断材料・期限・①②③の選択肢が1画面で分かる8行以内の文面にする。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-chatwork-approval-request.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-chatwork-attachment-name-check",
+      "title": "Zen Chatwork 添付ファイル名点検スキル / Zen Chatwork Attachment Filename Check Skill",
+      "category_name": "Chatwork返信",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "Chatwork送信前に、添付ファイル名が中身・版・日付を表しているか点検し、探し直しにならない名前案を出す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-chatwork-attachment-name-check.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-chatwork-audience-check",
+      "title": "Zen Chatwork 共有範囲・宛先漏れ点検スキル / Zen Chatwork Audience Check Skill",
+      "category_name": "Chatwork返信",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "Chatwork送信前に、共有範囲・宛先・添付の見せてよい相手が合っているか点検する。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-chatwork-audience-check.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-chatwork-deadline-confirm",
+      "title": "Zen Chatwork 期限確認・合意文スキル",
+      "category_name": "Chatwork返信",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "期限の認識ずれを防ぐため、期限・完了条件・遅れる場合の連絡を1通で合意するChatwork文を作る。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-chatwork-deadline-confirm.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-chatwork-decision-request",
+      "title": "Zen Chatwork 判断依頼・選択肢提示スキル",
+      "category_name": "Chatwork返信",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "Chatworkで判断を仰ぐ文を、選択肢・推奨・期限・返信方法が1通で分かる形に整える。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-chatwork-decision-request.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-chatwork-escalation-report",
+      "title": "Zen Chatwork 障害・遅延の第一報文スキル / Zen Chatwork Incident First-Report Skill",
+      "category_name": "Chatwork返信",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "障害・遅延が起きた直後の第一報を、影響範囲・分かっていること・次の連絡時刻の3点で短く作る。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-chatwork-escalation-report.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-chatwork-file-share-notice",
+      "title": "Zen Chatwork ファイル共有連絡文スキル / Zen Chatwork File-Sharing Notice Skill",
+      "category_name": "Chatwork返信",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "Chatworkでファイルを共有するとき、版・場所・見てほしい箇所・期限が伝わる連絡文を作る。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-chatwork-file-share-notice.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-chatwork-handover",
+      "title": "Zen Chatwork 引継ぎ文スキル",
+      "category_name": "Chatwork返信",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "案件メモから、引き継ぐ人がそのまま動ける引継ぎメッセージを作るスキルです。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-chatwork-handover.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-chatwork-mention-check",
+      "title": "Zen Chatwork 宛先・メンション点検スキル / Zen Chatwork Mention Check Skill",
+      "category_name": "Chatwork返信",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "Chatwork文の宛先・メンション漏れと不要な全体通知を点検し、読むべき人にだけ届く文面に直す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-chatwork-mention-check.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-chatwork-newyear-greeting",
+      "title": "Zen Chatwork 年明け挨拶・仕事始め連絡スキル",
+      "category_name": "Chatwork返信",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "年明けのChatwork挨拶を、稼働開始日と直近用件まで入れた6行以内の文面にする。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-chatwork-newyear-greeting.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-chatwork-reminder",
+      "title": "Zen Chatwork催促・確認文スキル",
+      "category_name": "Chatwork返信",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "角を立てない催促・確認文を作成するスキルです。催促回数に応じた強さ調整付きです。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-chatwork-reminder.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-chatwork-reply",
+      "title": "Zen Chatwork返信文スキル",
+      "category_name": "Chatwork返信",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "ビジネスチャットの返信文を作成するスキルです。結論先行で、社内・社外のトーン調整まで行います。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-chatwork-reply.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-chatwork-report",
+      "title": "Zen Chatwork報告文スキル",
+      "category_name": "Chatwork返信",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "進捗・完了報告の文面を作成するスキルです。状態・結果・残課題を型で整理します。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-chatwork-report.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-chatwork-request",
+      "title": "Zen Chatwork依頼文スキル",
+      "category_name": "Chatwork返信",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "相手がすぐ動ける依頼文を作成するスキルです。期限・完了条件・資料を型に沿って整えます。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-chatwork-request.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-chatwork-schedule-adjust",
+      "title": "Zen Chatwork 日程調整・候補提示文スキル",
+      "category_name": "Chatwork返信",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "Chatworkで日程候補を3つ出し、相手が選びやすい調整文を作る。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-chatwork-schedule-adjust.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-chatwork-thanks-report",
+      "title": "Zen Chatwork お礼・完了報告スキル",
+      "category_name": "Chatwork返信",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "Chatworkで、対応完了のお礼と結果報告を1通にまとめる文面を作成する。何が終わり、次に何が要るかを短く伝える。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-chatwork-thanks-report.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-chatwork-yearend-absence",
+      "title": "Zen Chatwork 年末不在・引継ぎ連絡スキル",
+      "category_name": "Chatwork返信",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "Chatworkで年末年始の不在連絡を、期間・引継ぎ先・緊急時の連絡方法まで含めて作る。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-chatwork-yearend-absence.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-email-apology",
+      "title": "Zen お詫びメールスキル",
+      "category_name": "メール返信",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "お詫びメールを作成するスキルです。事実・対応・再発防止の型で信頼回復を図ります。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-email-apology.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-email-followup",
+      "title": "Zen フォロー・催促メールスキル",
+      "category_name": "メール返信",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "フォロー・催促メールを作成するスキルです。選択肢形式で返信のハードルを下げます。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-email-followup.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-email-newyear-greeting",
+      "title": "Zen メール 年明け挨拶・仕事始めスキル",
+      "category_name": "メール返信",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "取引先への年明け挨拶を、件名から署名までそのまま送れる1通にまとめる。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-email-newyear-greeting.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-email-reply",
+      "title": "Zen メール返信スキル",
+      "category_name": "メール返信",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "ビジネスメールの返信文を下書きするスキルです。質問分解で回答漏れを防ぎます。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-email-reply.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-email-request",
+      "title": "Zen 依頼メールスキル",
+      "category_name": "メール返信",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "依頼メールを作成するスキルです。件名設計から調整余地の添え方まで含みます。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-email-request.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-email-yearend-greeting",
+      "title": "Zen 年末挨拶メールスキル",
+      "category_name": "メール返信",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "年末の挨拶メールを、今年の感謝・来年の予定・休業案内で短く作るスキルです。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-email-yearend-greeting.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-estimate-breakdown",
+      "title": "Zen 見積・工数分解スキル",
+      "category_name": "見積書",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "案件を工程・作業単位に分解して工数表を作るスキルです。漏れやすい確認・修正工数まで積みます。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-estimate-breakdown.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-estimate-comparison",
+      "title": "Zen 見積 比較表作成スキル",
+      "category_name": "見積書",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "見積案A・B（金額・工数・前提条件）を同じ項目で並べ、差が出る理由と選び方の観点を比較表にする。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-estimate-comparison.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-estimate-conditions",
+      "title": "Zen 見積・前提条件スキル",
+      "category_name": "見積書",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "見積の前提条件・除外事項を明文化するスキルです。後日の認識齟齬と無償追加作業を防ぎます。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-estimate-conditions.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-estimate-currency-check",
+      "title": "Zen 見積 通貨・為替表記点検スキル / Zen Estimate Currency & Exchange-Rate Check Skill",
+      "category_name": "見積書",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "見積書の通貨・為替レート・換算時点の表記がそろっているか点検し、金額の取り違えを防ぐ直し方を出す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-estimate-currency-check.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-estimate-deliverable-list-check",
+      "title": "Zen 見積 成果物一覧・納品形式点検スキル / Zen Estimate Deliverable List Check Skill",
+      "category_name": "見積書",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "見積書の成果物一覧と納品形式（ファイル形式・部数・納品先）の欠けを点検し、納品時の食い違いを防ぐ。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-estimate-deliverable-list-check.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-estimate-discount-explanation",
+      "title": "Zen 見積 値引き・調整理由提示スキル",
+      "category_name": "見積書",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "見積の値引きや調整額の理由を、相手が納得できる短い説明にまとめる。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-estimate-discount-explanation.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-estimate-exclusions",
+      "title": "Zen 見積 対象外・別途費用一覧スキル",
+      "category_name": "見積書",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "見積の対象外・別途費用・追加条件を一覧化し、後からの「含まれると思っていた」を防ぐ提示文を作る。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-estimate-exclusions.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-estimate-items",
+      "title": "Zen 見積項目表スキル",
+      "category_name": "見積書",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "見積項目表を顧客向けに整形するスキルです。検算とオプション分離まで含みます。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-estimate-items.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-estimate-message",
+      "title": "Zen 見積・金額提示文スキル",
+      "category_name": "見積書",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "見積の金額提示文を作成するスキルです。根拠・条件・次のステップを型で伝えます。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-estimate-message.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-estimate-newyear-start",
+      "title": "Zen 見積 年明け着手条件提示スキル",
+      "category_name": "見積書",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "見積に年明け着手の条件（発注期限・素材準備・確認体制）を明示し、年内の駆け込みを防ぐ。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-estimate-newyear-start.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-estimate-payment-terms",
+      "title": "Zen 見積 支払条件・請求タイミング提示スキル",
+      "category_name": "見積書",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "見積に支払条件・請求タイミング・遅延時の扱いを明示し、後からの認識ずれを防ぐ提示文を作る。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-estimate-payment-terms.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-estimate-quantity-unit-check",
+      "title": "Zen 見積 数量・単位点検スキル / Zen Estimate Quantity & Unit Check Skill",
+      "category_name": "見積書",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "見積項目の数量・単位・単価の掛け算と表記ゆれを点検し、合計が合わない見積を出す前に止める。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-estimate-quantity-unit-check.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-estimate-revision-history-check",
+      "title": "Zen 見積 改訂履歴・版管理点検スキル / Zen Estimate Revision History Check Skill",
+      "category_name": "見積書",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "見積書の版番号・改訂日・変更点がそろっているか点検し、旧版と取り違えない形に整える。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-estimate-revision-history-check.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-estimate-risk",
+      "title": "Zen 見積 リスク・バッファ提示スキル",
+      "category_name": "見積書",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "見積項目ごとに不確実性を洗い出し、バッファ率の根拠と条件分岐を提示するスキルです。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-estimate-risk.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-estimate-tax-display-check",
+      "title": "Zen 見積 税込・税別表記点検スキル / Zen Estimate Tax-Inclusive Display Check Skill",
+      "category_name": "見積書",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "見積書の税込・税別・消費税額の表記が項目ごとにそろっているか点検し、合計の誤読を防ぐ。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-estimate-tax-display-check.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-estimate-validity-period",
+      "title": "Zen 見積 有効期限・条件変更提示スキル",
+      "category_name": "見積書",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "見積の有効期限を、根拠と再見積り条件まで含めた角の立たない3行の提示文にする。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-estimate-validity-period.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-estimate-yearend-schedule",
+      "title": "Zen 見積 年末年始スケジュール提示スキル",
+      "category_name": "見積書",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "見積に年末年始の休業・納期・確認待ちを織り込んだスケジュール提示文を作るスキルです。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-estimate-yearend-schedule.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-excel-shape-align-check",
+      "title": "Zen Excel図形 位置・サイズ点検スキル",
+      "category_name": "Excel図形テキスト",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "Excel図形の位置ずれ・サイズ不揃いを点検し、整列の直し方を示すスキルです。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-excel-shape-align-check.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-excel-shape-alttext",
+      "title": "Zen Excel図形 代替テキスト点検スキル",
+      "category_name": "Excel図形テキスト",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "Excel図形の代替テキスト未設定・「図1」等の無意味な文を洗い出し、読み上げで伝わる説明文案を作るスキルです。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-excel-shape-alttext.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-excel-shape-arrow-check",
+      "title": "Zen Excel図形 矢印・コネクタ接続点検スキル / Zen Excel Shape Arrow & Connector Check Skill",
+      "category_name": "Excel図形テキスト",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "Excel図形の矢印・コネクタが指す先のずれ・逆向き・未接続を一覧化し、図の意味が伝わる直し方を出す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-excel-shape-arrow-check.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-excel-shape-border-check",
+      "title": "Zen Excel図形 枠線・線種点検スキル / Zen Excel Shape Border Check Skill",
+      "category_name": "Excel図形テキスト",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "Excel図形の枠線の有無・色・太さ・線種がばらついていないか点検し、統一案を出す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-excel-shape-border-check.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-excel-shape-font-check",
+      "title": "Zen Excel図形 フォント・文字サイズ点検スキル / Zen Excel Shape Font Check Skill",
+      "category_name": "Excel図形テキスト",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "Excel図形内のフォント・サイズ・太字のばらつきを一覧化し、提出前に見た目をそろえる修正案を出す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-excel-shape-font-check.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-excel-shape-group-check",
+      "title": "Zen Excel図形 グループ化・階層点検スキル / Zen Excel Shape Grouping and Layer Check Skill",
+      "category_name": "Excel図形テキスト",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "Excel図形のグループ化の深さと重なり順を点検し、後から直せない図の原因を洗い出す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-excel-shape-group-check.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-excel-shape-hyperlink-check",
+      "title": "Zen Excel図形 リンク・遷移先点検スキル",
+      "category_name": "Excel図形テキスト",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "Excel図形に付けたハイパーリンクの遷移先が古い・切れている箇所を洗い出す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-excel-shape-hyperlink-check.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-excel-shape-list",
+      "title": "Zen Excel図形一覧化スキル",
+      "category_name": "Excel図形テキスト",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "Excel内の図形オブジェクトを棚卸し一覧にするスキルです。資料移行や構成把握の前作業に使えます。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-excel-shape-list.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-excel-shape-naming-check",
+      "title": "Zen Excel図形 命名点検スキル",
+      "category_name": "Excel図形テキスト",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "Excel図形・テキストボックスの名前（図形1、TextBox 3等）を一覧化し、後から探せる命名案と重複・連番抜けを点検する。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-excel-shape-naming-check.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-excel-shape-number-check",
+      "title": "Zen Excel図形 数字・日付表記点検スキル",
+      "category_name": "Excel図形テキスト",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "Excel図形内の金額・日付・単位の表記ゆれを一覧化し、統一ルールと直す順を出す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-excel-shape-number-check.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-excel-shape-overlap-check",
+      "title": "Zen Excel図形 重なり・隠れ点検スキル",
+      "category_name": "Excel図形テキスト",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "Excel図形の重なりで文字・矢印・数値が隠れていないか点検し、前面・背面の直し順まで示す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-excel-shape-overlap-check.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-excel-shape-print-check",
+      "title": "Zen Excel図形 印刷はみ出し点検スキル",
+      "category_name": "Excel図形テキスト",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "Excel図形が印刷範囲からはみ出していないか点検し、収める直し方を示す。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-excel-shape-print-check.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-excel-shape-reading-order-check",
+      "title": "Zen Excel図形 読み順点検スキル",
+      "category_name": "Excel図形テキスト",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "Excel図形の読み上げ・抽出順が見た目の並びと合っているか点検し、並べ替え順まで示す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-excel-shape-reading-order-check.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-excel-shape-replace",
+      "title": "Zen Excel図形テキスト一括置換スキル",
+      "category_name": "Excel図形テキスト",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "Excel図形内テキストの一括置換スキルです。プレビュー付きで、表記統一や社名変更を安全に行えます。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-excel-shape-replace.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-excel-shape-shadow-check",
+      "title": "Zen Excel図形 影・立体効果点検スキル / Zen Excel Shape Shadow Check Skill",
+      "category_name": "Excel図形テキスト",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "Excel図形の影・ぼかし・立体効果がばらついていないか点検し、印刷でも崩れない統一案を出す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-excel-shape-shadow-check.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-excel-shape-style-check",
+      "title": "Zen Excel図形 色・フォント統一点検スキル",
+      "category_name": "Excel図形テキスト",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "Excel図形の色・フォント・線のばらつきを一覧化し、統一ルール案と直す順を出す。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-excel-shape-style-check.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-excel-shape-text",
+      "title": "Zen Excel図形テキスト抽出スキル",
+      "category_name": "Excel図形テキスト",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "Excel図形・テキストボックス内のテキストを一括抽出するスキルです。VBAマクロとXML抽出の2方法を用意し、コピペ作業をなくします。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-excel-shape-text.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-factcheck-cross",
+      "title": "2系統ファクトチェックスキル / Zen Cross Fact-Check Skill",
+      "category_name": "AI開発・検証",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "重要成果物の数値・引用・事実主張を、互いの結果を見せない2系統のAIで独立検証し、一致したものだけ採用、不一致は人判断に回すスキル。AIエージェント用スキル（SKILL.md）／¥380買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-factcheck-cross.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-headline-structure",
+      "title": "Zen 見出し構成スキル",
+      "category_name": "SEO記事構成",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "検索意図からH2/H3構成案を、書く内容と目安文字数付きで作るスキルです。ライター発注書としてそのまま渡せる粒度で出力します。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-headline-structure.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-internal-link",
+      "title": "Zen 内部リンク提案スキル",
+      "category_name": "SEO記事構成",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "既存記事一覧から内部リンク候補を関連度順に選び、アンカーテキストと設置位置まで提案するスキルです。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-internal-link.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-keyword-classify",
+      "title": "Zen キーワード意図分類スキル",
+      "category_name": "キーワード調査",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "キーワードリストを意図・テーマ別に分類し、記事化単位に束ねるスキルです。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-keyword-classify.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-keyword-gap",
+      "title": "Zen 競合キーワードギャップスキル",
+      "category_name": "キーワード調査",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "競合とのキーワード差分を洗い出し、対応候補に優先順位を付けるスキルです。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-keyword-gap.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-keyword-longtail",
+      "title": "Zen ロングテール展開スキル",
+      "category_name": "キーワード調査",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "メインKWからロングテール候補をカテゴリ別に展開するスキルです。記事ネタの量産に使えます。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-keyword-longtail.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-keyword-priority",
+      "title": "Zen キーワード優先順位スキル",
+      "category_name": "キーワード調査",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "キーワード候補に着手順を付けるスキルです。データがなくても定性評価で判断できます。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-keyword-priority.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-keyword-seasonal-check",
+      "title": "Zen キーワード季節性チェックスキル",
+      "category_name": "キーワード調査",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "キーワード一覧を季節・行事・月ごとの需要変化で点検し、公開・更新を先回りする月と理由を出す。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-keyword-seasonal-check.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-llmo-answer-first-check",
+      "title": "Zen LLMO 結論先行点検スキル",
+      "category_name": "LLMO（AI検索対策）",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "LLMO対策として、FAQ・説明文の1文目に結論（金額・日数・可否）があるか点検し、AI検索に拾われる書き換え案を出す。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-llmo-answer-first-check.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-llmo-author-info-check",
+      "title": "Zen LLMO 著者・出典情報点検スキル",
+      "category_name": "LLMO（AI検索対策）",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "AI検索に引用されやすいよう、著者・更新日・出典の書き方がそろっているか点検する。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-llmo-author-info-check.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-llmo-citation-check",
+      "title": "Zen LLMO 引用されやすさ点検スキル",
+      "category_name": "LLMO（AI検索対策）",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "記事本文を「定義文・数値の出典・更新日・著者情報・結論の明示」で採点し、直す順番を出すスキルです。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-llmo-citation-check.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-llmo-contradiction-check",
+      "title": "Zen LLMO 記事内矛盾点検スキル / Zen LLMO In-Article Contradiction Check Skill",
+      "category_name": "LLMO（AI検索対策）",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "記事の中で数字・条件・結論が食い違っていないか点検し、AI検索に誤って引用される矛盾を先に潰す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-llmo-contradiction-check.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-llmo-definition",
+      "title": "Zen LLMO 定義文スキル",
+      "category_name": "LLMO（AI検索対策）",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "サービス・用語の定義文を、AIが引用しやすい一文形式で3案作るスキルです。LLMOの土台作りに使えます。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-llmo-definition.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-llmo-entity-check",
+      "title": "Zen LLMO 固有名詞表記ゆれ点検スキル",
+      "category_name": "LLMO（AI検索対策）",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "会社名・商品名・人名の表記ゆれを洗い出し、AI検索に同一対象と認識される正式表記への置換リストを出す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-llmo-entity-check.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-llmo-entity-name-check",
+      "title": "Zen LLMO 固有名詞表記ゆれ点検スキル / Zen LLMO Entity Name Consistency Check Skill",
+      "category_name": "LLMO（AI検索対策）",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "記事内の会社名・商品名・人名の表記ゆれ（略称・旧名・全角半角）を洗い出し、AI検索に同一物と伝わる統一表記へ直す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-llmo-entity-name-check.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-llmo-example-check",
+      "title": "Zen LLMO 具体例・数値根拠点検スキル / Zen LLMO Example & Evidence Check Skill",
+      "category_name": "LLMO（AI検索対策）",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "記事の主張に具体例・数値・条件が付いているか点検し、AI検索に引用されやすい根拠付きの文へ直す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-llmo-example-check.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-llmo-faq",
+      "title": "Zen LLMO FAQ生成スキル",
+      "category_name": "LLMO（AI検索対策）",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "サービスFAQを段階別に洗い出して生成するスキルです。不明点は要確認リストに分離するので、誤情報の公開を防げます。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-llmo-faq.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-llmo-freshness-check",
+      "title": "Zen LLMO 年末情報鮮度点検スキル",
+      "category_name": "LLMO（AI検索対策）",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "LLMO対策として、記事内の年号・数値・制度名の古さを点検し、AI検索に誤引用されない形に直す。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-llmo-freshness-check.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-llmo-heading-question-check",
+      "title": "Zen LLMO 見出し質問形点検スキル / Zen LLMO Question-Heading Check Skill",
+      "category_name": "LLMO（AI検索対策）",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "記事の見出しが、読者とAI検索の質問にそのまま答える形か点検し、質問形への書き換え案を出す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-llmo-heading-question-check.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-llmo-pricing-check",
+      "title": "Zen LLMO 料金・条件引用点検スキル",
+      "category_name": "LLMO（AI検索対策）",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "料金・無料範囲・返金条件がAI検索に誤引用されない書き方か点検し、1文で言い切る書き換え案を出す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-llmo-pricing-check.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-llmo-procedure-step-check",
+      "title": "Zen LLMO 手順ステップ点検スキル",
+      "category_name": "LLMO（AI検索対策）",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "手順文の前提・順番・完了条件の抜けを点検し、AI検索に引用されても通る形の追加文案を出す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-llmo-procedure-step-check.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-llmo-qa",
+      "title": "Zen LLMO Q&A形式化スキル",
+      "category_name": "LLMO（AI検索対策）",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "記事をAI検索に引用されやすいQ&A形式へ書き換えるスキルです。結論先行・自己完結の回答文を作ります。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-llmo-qa.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-llmo-source-list",
+      "title": "Zen LLMO 出典・根拠一覧スキル",
+      "category_name": "LLMO（AI検索対策）",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "LLMO対策として記事の主張ごとに出典・数値・根拠を一覧化し、引用されやすい形に整えるスキルです。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-llmo-source-list.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-llmo-summary",
+      "title": "Zen LLMO 要約文スキル",
+      "category_name": "LLMO（AI検索対策）",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "記事冒頭の結論ボックス（3行要約）を作るスキルです。AI検索の引用と読者の離脱防止を両立します。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-llmo-summary.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-llmo-table-check",
+      "title": "Zen LLMO 表・数値引用点検スキル",
+      "category_name": "LLMO（AI検索対策）",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "表や数値がAI検索に引用されやすい形か点検し、単位・時点・出典の抜けを直す順に出す。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-llmo-table-check.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-llmo-update-date-check",
+      "title": "Zen LLMO 更新日・情報時点点検スキル / Zen LLMO Update-Date Check Skill",
+      "category_name": "LLMO（AI検索対策）",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "記事の公開日・更新日・情報の時点が本文と食い違っていないか点検し、AI検索に古い情報と誤解されない直し方を出す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-llmo-update-date-check.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-meta-description",
+      "title": "Zen メタディスクリプション作成スキル",
+      "category_name": "SEO記事構成",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "検索結果で選ばれる説明文を3案作るスキルです。冒頭30文字の設計と文字数管理まで含みます。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-meta-description.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-minutes-amount-check",
+      "title": "Zen 議事録 金額・数値表記点検スキル / Zen Meeting Minutes Amount & Number Check Skill",
+      "category_name": "議事録",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "議事録内の金額・数量・割合の表記ゆれと単位の欠けを点検し、後から読み返しても誤解しない形へそろえる。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-minutes-amount-check.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-minutes-approval-status-check",
+      "title": "Zen 議事録 承認状態点検スキル / Zen Minutes Approval Status Check Skill",
+      "category_name": "議事録",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "議事録の決定事項が「承認済み／確認中／保留」のどれか曖昧な箇所を洗い出し、状態と確認者を明記する。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-minutes-approval-status-check.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-minutes-completion-check",
+      "title": "Zen 議事録 宿題の完了条件点検スキル / Zen Meeting Minutes Completion-Criteria Check Skill",
+      "category_name": "議事録",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "議事録の宿題が「何ができたら完了か」まで書けているか点検し、曖昧な宿題を完了条件付きに書き直す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-minutes-completion-check.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-minutes-date-format-check",
+      "title": "Zen 議事録 日付・期限表記点検スキル",
+      "category_name": "議事録",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "議事録の日付・期限の書き方がばらばらで誤読されないよう、表記をそろえる。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-minutes-date-format-check.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-minutes-deadline-check",
+      "title": "Zen 議事録 担当・期限抜け点検スキル",
+      "category_name": "議事録",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "議事録の宿題ごとに担当者と期限の抜けを点検し、そのまま送れる確認質問を1行ずつ作る。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-minutes-deadline-check.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-minutes-decision-reason",
+      "title": "Zen 議事録 決定理由抽出スキル",
+      "category_name": "議事録",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "議事録から決定事項と、その理由・前提・見直し条件をセットで抜き出し、後から蒸し返さない形にする。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-minutes-decision-reason.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-minutes-decisions",
+      "title": "Zen 議事録・決定事項抽出スキル",
+      "category_name": "議事録",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "会議メモから決定事項と未決事項を分けて抽出するスキルです。「言った言わない」を防ぐ議事録の核を作ります。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-minutes-decisions.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-minutes-due-time-check",
+      "title": "Zen 議事録 期限時刻点検スキル / Zen Meeting Minutes Due-Time Check Skill",
+      "category_name": "議事録",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "議事録の期限に日付だけで時刻がない・「午前中」等あいまいな宿題を洗い出し、確認文まで出す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-minutes-due-time-check.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-minutes-glossary",
+      "title": "Zen 議事録 用語・略語集スキル",
+      "category_name": "議事録",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "会議メモから用語・略語・固有名詞を拾い、文脈から分かる範囲で定義し、不明は要確認に分けるスキルです。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-minutes-glossary.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-minutes-handover-check",
+      "title": "Zen 議事録 引継ぎ漏れ点検スキル",
+      "category_name": "議事録",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "担当者が不在でも進められるか、議事録から引継ぎに足りない情報（経緯・置き場所・判断基準）を点検する。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-minutes-handover-check.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-minutes-next-agenda",
+      "title": "Zen 議事録 次回アジェンダ作成スキル",
+      "category_name": "議事録",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "議事録の未決事項・宿題から、次回会議のアジェンダ（議題・担当・持ち寄る資料・目安時間）を作成する。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-minutes-next-agenda.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-minutes-owner-name-check",
+      "title": "Zen 議事録 担当者名表記点検スキル",
+      "category_name": "議事録",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "議事録の担当者名の略称・役職・同姓の混在を点検し、統一表記への置換リストを出す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-minutes-owner-name-check.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-minutes-pending-list",
+      "title": "Zen 議事録 未決事項一覧スキル",
+      "category_name": "議事録",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "議事録から未決事項だけを抜き出し、決める人・期限・次回確認日で一覧化するスキルです。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-minutes-pending-list.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-minutes-quote-check",
+      "title": "Zen 議事録 発言引用・要約区別点検スキル / Zen Meeting Minutes Quote Check Skill",
+      "category_name": "議事録",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "議事録で発言そのままの引用と要約・解釈が混ざっていないか点検し、区別して書き直す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-minutes-quote-check.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-minutes-share",
+      "title": "Zen 議事録・共有文スキル",
+      "category_name": "議事録",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "議事録共有の添え文を作るスキルです。決定と宿題を先出しし、読まれる共有文にします。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-minutes-share.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-minutes-summary",
+      "title": "Zen 議事録・要約スキル",
+      "category_name": "議事録",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "会議メモを標準形式の議事録に要約するスキルです。概要3行＋議題別要点＋決定・宿題の型で統一します。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-minutes-summary.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-minutes-tasks",
+      "title": "Zen 議事録・宿題抽出スキル",
+      "category_name": "議事録",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "会議の宿題を担当・期限付きで抽出するスキルです。不明点は要確認に分離し、抜け漏れを防ぎます。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-minutes-tasks.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-minutes-yearend-review",
+      "title": "Zen 議事録 年末振り返り抽出スキル",
+      "category_name": "議事録",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "1年分の議事録から、決まったこと・続けること・やめること・年明けの宿題を抽出する。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-minutes-yearend-review.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-presentation-outline",
+      "title": "Zen プレゼン構成スキル",
+      "category_name": "プレゼン構成",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "プレゼンのスライド構成と時間配分を設計するスキルです。結論先行の型で迷わず作れます。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-presentation-outline.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-presentation-qa",
+      "title": "Zen 想定質問対策スキル",
+      "category_name": "プレゼン構成",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "想定質問と回答を事前に用意するスキルです。弱みへの質問まで含めて準備できます。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-presentation-qa.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-presentation-script",
+      "title": "Zen 発表原稿スキル",
+      "category_name": "プレゼン構成",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "発表原稿を作成するスキルです。時間換算と削り箇所の指定まで含みます。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-presentation-script.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-presentation-title",
+      "title": "Zen スライドタイトルスキル",
+      "category_name": "プレゼン構成",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "スライドタイトルをメッセージ型に書き換えるスキルです。タイトル一覧で資料の説得力が上がります。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-presentation-title.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-search-intent",
+      "title": "Zen 検索意図分類スキル",
+      "category_name": "SEO記事構成",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "キーワードから検索意図を分類し、作るべき記事タイプを即決できる単機能スキルです。構成作りの前に意図を固定することで、的外れな記事を防ぎます。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-search-intent.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-seo-anchor-text-check",
+      "title": "Zen SEO アンカーテキスト点検スキル / Zen SEO Anchor Text Check Skill",
+      "category_name": "SEO記事構成",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "内部リンクのアンカーテキストが「こちら」だらけで遷移先が伝わらない箇所を洗い出し、書き換え案を出す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-seo-anchor-text-check.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-seo-breadcrumb-check",
+      "title": "Zen SEO パンくずリスト点検スキル / Zen SEO Breadcrumb Check Skill",
+      "category_name": "SEO記事構成",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "記事のパンくずリストが階層・リンク先・構造化データと食い違っていないか点検し、直し方を出す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-seo-breadcrumb-check.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-seo-canonical-check",
+      "title": "Zen SEO canonical・重複URL点検スキル",
+      "category_name": "SEO記事構成",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "似たURLが複数ある記事で、canonical（正規URL）の向き先と重複の直し順を点検する。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-seo-canonical-check.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-seo-faq-schema",
+      "title": "Zen SEO FAQ構造化データ下書きスキル",
+      "category_name": "SEO記事構成",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "Q&A一覧から検索結果リッチリザルト向けJSON-LDを生成し、本文との一致をチェックするスキルです。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-seo-faq-schema.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-seo-heading-hierarchy-check",
+      "title": "Zen SEO 見出し階層点検スキル",
+      "category_name": "SEO記事構成",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "見出しの階層飛び・重複・中身とのずれを点検し、構造から直す順番まで示す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-seo-heading-hierarchy-check.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-seo-image-alttext",
+      "title": "Zen SEO 画像代替テキスト案スキル",
+      "category_name": "SEO記事構成",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "記事内の画像ごとに、内容と文脈が伝わる代替テキスト案を出し、装飾画像と要説明画像を分ける。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-seo-image-alttext.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-seo-image-filename-check",
+      "title": "Zen SEO 画像ファイル名点検スキル / Zen SEO Image Filename Check Skill",
+      "category_name": "SEO記事構成",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "記事の画像ファイル名がIMG_1234等の無意味な名前になっていないか点検し、内容が分かる英小文字名への置換案を出す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-seo-image-filename-check.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-seo-newyear-plan",
+      "title": "Zen SEO 年明け記事計画スキル",
+      "category_name": "SEO記事構成",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "年明け1か月の記事計画を、検索意図と鮮度で週ごとに並べ、見送り・統合候補まで示す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-seo-newyear-plan.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-seo-ogp-check",
+      "title": "Zen SEO OGP・シェア表示点検スキル",
+      "category_name": "SEO記事構成",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "記事をシェアしたときのタイトル・説明文・画像が崩れていないか、公開前に点検する。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-seo-ogp-check.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-seo-prepublish-check",
+      "title": "Zen SEO 公開前チェックスキル",
+      "category_name": "SEO記事構成",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "SEO記事を公開する前に、タイトル・見出し・内部リンク・メタ情報の抜けを3分で点検し、直す順に並べる。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-seo-prepublish-check.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-seo-redirect-check",
+      "title": "Zen SEO リダイレクト・移転点検スキル / Zen SEO Redirect Check Skill",
+      "category_name": "SEO記事構成",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "旧URL→新URLの対応表で、転送先の欠け・連鎖・トップ集約を洗い出し、移転で評価を落とさない対応表に直す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-seo-redirect-check.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-seo-refresh-check",
+      "title": "Zen SEO リライト優先順位スキル",
+      "category_name": "SEO記事構成",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "SEO記事のリライト優先順位を、検索順位・流入・鮮度の3軸で決めるスキルです。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-seo-refresh-check.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-seo-toc-anchor-check",
+      "title": "Zen SEO 目次・アンカー対応点検スキル / Zen SEO Table-of-Contents Anchor Check Skill",
+      "category_name": "SEO記事構成",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "記事の目次と見出し・アンカーリンクが対応しているか点検し、飛べない目次と表記ずれの直し方を出す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-seo-toc-anchor-check.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-seo-yearend-audit",
+      "title": "Zen SEO 年末コンテンツ棚卸しスキル",
+      "category_name": "SEO記事構成",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "SEO記事を年末に棚卸しし、残す・直す・統合する・下げるを流入と鮮度で仕分ける。AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-seo-yearend-audit.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-sns-hashtag",
+      "title": "Zen ハッシュタグ選定スキル",
+      "category_name": "SNS投稿",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "ハッシュタグを3層構造で選定するスキルです。媒体別の個数調整まで行います。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-sns-hashtag.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-sns-hook",
+      "title": "Zen SNS冒頭フックスキル",
+      "category_name": "SNS投稿",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "冒頭1行のフックを型違いで10案作るスキルです。投稿・記事の読まれ始めを改善します。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-sns-hook.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-sns-instagram",
+      "title": "Zen Instagramキャプションスキル",
+      "category_name": "SNS投稿",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "Instagramキャプションを作成するスキルです。冒頭設計からハッシュタグ整理まで行います。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-sns-instagram.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-sns-note",
+      "title": "Zen note記事構成スキル",
+      "category_name": "SNS投稿",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "note記事のタイトルと構成を作成するスキルです。記事タイプ別の流れ設計付きです。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-sns-note.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-sns-x",
+      "title": "Zen X投稿文スキル",
+      "category_name": "SNS投稿",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "X投稿文を型違いで3案作るスキルです。文字数管理とリンク配置まで含みます。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-sns-x.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-title-ideas",
+      "title": "Zen タイトル案作成スキル",
+      "category_name": "SEO記事構成",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "型の異なるタイトル案を10本作り、推奨案まで絞り込むスキルです。クリック率を意識したタイトル付けを短時間で終わらせます。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-title-ideas.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-seo-schema-date-check",
+      "title": "Zen SEO 構造化データ日付点検スキル / Zen SEO Structured-Data Date Check Skill",
+      "category_name": "SEO記事構成",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "記事の構造化データの公開日・更新日が本文表記と合っているか点検し、古い日付の直し方を出す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-seo-schema-date-check.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-llmo-audience-check",
+      "title": "Zen LLMO 対象者明記点検スキル / Zen LLMO Audience Clarity Check Skill",
+      "category_name": "LLMO（AI検索対策）",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "記事の冒頭で「誰向けか」がAI検索と読者に伝わるか点検し、対象者を明記する書き換え案を出す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-llmo-audience-check.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-excel-shape-margin-check",
+      "title": "Zen Excel図形 内側余白点検スキル / Zen Excel Shape Inner-Margin Check Skill",
+      "category_name": "Excel図形テキスト",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "Excel図形の文字と枠の内側余白がばらついていないか点検し、読みやすい統一案を出す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-excel-shape-margin-check.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-minutes-unit-check",
+      "title": "Zen 議事録 数値・単位点検スキル / Zen Meeting Minutes Number & Unit Check Skill",
+      "category_name": "議事録",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "議事録の数値に単位・期間・比較対象が付いているか点検し、誤解のない書き直し案を出す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-minutes-unit-check.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-chatwork-weekday-check",
+      "title": "Zen Chatwork 期限・曜日点検スキル / Zen Chatwork Deadline Weekday Check Skill",
+      "category_name": "Chatwork返信",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "Chatwork送信前に、期限の日付と曜日・時刻が合っているか点検し、取り違えを防ぐ直し方を出す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-chatwork-weekday-check.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    },
+    {
+      "slug": "zen-estimate-acceptance-check",
+      "title": "Zen 見積 検収条件点検スキル / Zen Estimate Acceptance-Criteria Check Skill",
+      "category_name": "見積書",
+      "price_jpy": 300,
+      "regular_price_jpy": 380,
+      "description": "見積書の検収条件（確認期間・合格基準・修正範囲）が書けているか点検し、揉めない明記案を出す。 AIエージェント用スキル（SKILL.md）／買い切り・自動更新なし。",
+      "detail_url": "https://hiroshi57.github.io/R-325-games-zen/skills/zen-estimate-acceptance-check.html",
+      "buy_url": "https://buy.stripe.com/fZudRaguOdvnaWLbk82ZO1E"
+    }
+  ]
 }
