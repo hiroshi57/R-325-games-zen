@@ -429,10 +429,10 @@ function refreshRecords(){const el=$('recordProg');if(!el)return;
  if(cur>=t.mission.target)recordPlatformerStreak(t.daily.date);
  el.innerHTML+='<br>🎯 今日のミッション: '+t.mission.label+'（'+cur+'/'+t.mission.target+'）'+(cur>=t.mission.target?' ✓達成！ソラ「今日の星、いただき！」':'')+platformerStreakText();}
 /* ミッション連続達成記録（2026-12-26追加） */
-let platformerStreak={lastDone:'',streak:0,total:0};
+let platformerStreak={lastDone:'',streak:0,total:0,best:0};
 try{const _ps=JSON.parse(localStorage.getItem('mg_streak_platformer')||'null');if(_ps)platformerStreak=_ps;}catch(e){}
-function platformerStreakText(){return platformerStreak.total>0?'　🔥連続'+platformerStreak.streak+'日・累計'+platformerStreak.total+'回達成':'';}
-function recordPlatformerStreak(key){if(platformerStreak.lastDone===key)return;const _y=new Date(Date.now()-86400000);const yKey=_y.getFullYear()+'-'+(_y.getMonth()+1)+'-'+_y.getDate();platformerStreak.streak=(platformerStreak.lastDone===yKey)?platformerStreak.streak+1:1;platformerStreak.lastDone=key;platformerStreak.total++;try{localStorage.setItem('mg_streak_platformer',JSON.stringify(platformerStreak));}catch(e){}}
+function platformerStreakText(){return platformerStreak.total>0?'　🔥連続'+platformerStreak.streak+'日・累計'+platformerStreak.total+'回達成'+((platformerStreak.best||0)>platformerStreak.streak?'（最高'+platformerStreak.best+'日）':''):'';}
+function recordPlatformerStreak(key){if(platformerStreak.lastDone===key)return;const _y=new Date(Date.now()-86400000);const yKey=_y.getFullYear()+'-'+(_y.getMonth()+1)+'-'+_y.getDate();platformerStreak.streak=(platformerStreak.lastDone===yKey)?platformerStreak.streak+1:1;if(platformerStreak.streak>(platformerStreak.best||0))platformerStreak.best=platformerStreak.streak;platformerStreak.lastDone=key;platformerStreak.total++;try{localStorage.setItem('mg_streak_platformer',JSON.stringify(platformerStreak));}catch(e){}}
 
 /* 今日のミッション（2026-12-21追加）: 日替わり目標を1日かけて達成（永続化） */
 function platformerDailyInit(){const d=new Date();const key=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
