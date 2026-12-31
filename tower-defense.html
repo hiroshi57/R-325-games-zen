@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Zen まもりの塔｜無料ブラウザゲーム</title>
+<title>Zen まもりの塔 / Zen Guardian Tower｜無料ブラウザゲーム</title>
 <link rel="canonical" href="https://hiroshi57.github.io/R-325-games-zen/tower-defense.html">
 <meta name="description" content="スマホで遊べる無料ブラウザゲーム。塔を建てて城を守る本格タワーディフェンス。ウェーブ30と新ボス、物語の章あり。">
-<meta property="og:title" content="Zen まもりの塔｜無料ブラウザゲーム">
+<meta property="og:title" content="Zen まもりの塔 / Zen Guardian Tower｜無料ブラウザゲーム">
 <meta property="og:description" content="スマホで遊べる無料ブラウザゲーム。塔を建てて城を守る本格タワーディフェンス。ウェーブ30と新ボス、物語の章あり。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hiroshi57.github.io/R-325-games-zen/tower-defense.html">
@@ -109,6 +109,7 @@ div[style*="left:10px;bottom:10px"]{bottom:calc(10px + env(safe-area-inset-botto
 #cast{grid-template-columns:1fr 1fr!important}
 #cast .castCard:first-child{display:none!important}
 .castCard svg{width:52px!important;height:52px!important}
+button{min-height:44px}html,body{overflow-x:hidden}
 </style></head><body>
 <div id="top"><a href="index.html">← トップ</a><div class="ttl">Zen まもりの塔</div><button id="soundBtn">音 ON</button></div>
 <div id="hud">
@@ -119,7 +120,7 @@ div[style*="left:10px;bottom:10px"]{bottom:calc(10px + env(safe-area-inset-botto
 <div><div class="lab">ベスト</div><div class="val" id="best">0</div></div>
 </div>
 <div id="wrap"><canvas id="cv"></canvas>
-<div id="overlay"><h1 id="ovTitle">Zen<br>まもりの塔</h1>
+<div id="overlay"><h1 id="ovTitle">Zen<br>まもりの塔<span style="display:block;font-size:13px;font-weight:700;opacity:.9;margin-top:6px">Zen Guardian Tower｜無料・インストール不要・ブラウザで即プレイ</span></h1>
 <div id="storyBox">
 <img id="keyVisual" alt="Zen まもりの塔 キービジュアル">
 <div id="synopsis">世界の端にある紫霧の魔界ヴェルノクスから、先兵のやみのもち軍団が空の国へ押し寄せてきた！<br>遠くの空には、黒尖城グリムスパイアの影が小さく浮かんでいる。<br>ルナ姫とほしぞら城を守るため、星の子ゼンは塔の指揮官として防衛戦に挑む。<br>大将ドン・モチーノの狙いは、魔界への門を開く秘宝「月の雫」だった。</div>
@@ -350,7 +351,7 @@ function burst(x,y,color,n,sp){for(var i=0;i<(n||10);i++){var a=Math.random()*6.
 function popup(x,y,text,color,size){popups.push({x:x,y:y,text:text,color:color||'#fff',life:1,size:size||15});}
 function start(){audio();tdStats.plays++;saveTdStats();bumpTdDaily('plays');reset();state='play';$('overlay').classList.add('hidden');
  $('storyBox').style.display='';
- $('ovTitle').innerHTML='Zen<br>まもりの塔';$('result').innerHTML='';$('newBest').textContent='';
+ $('ovTitle').innerHTML='Zen<br>まもりの塔'+'<span style="display:block;font-size:13px;font-weight:700;opacity:.9;margin-top:6px">Zen Guardian Tower｜無料・インストール不要・ブラウザで即プレイ</span>';$('result').innerHTML='';$('newBest').textContent='';
  popup(W/2,250,'塔を建てて「ウェーブ開始」！','#fde68a',19);
  bgmNext=AC?AC.currentTime+.05:0;bgmStep=0;}
 function gameOver(){if(state!=='play')return;state='over';shake=16;sOver();
