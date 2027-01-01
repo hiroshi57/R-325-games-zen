@@ -412,10 +412,10 @@ function refreshCardRecords(){const el=document.getElementById('records');if(!el
  if(cur>=t.mission.target)recordCardStreak(t.daily.date);
  el.innerHTML+='<br>🎯 今日のミッション: '+t.mission.label+'（'+cur+'/'+t.mission.target+'）'+(cur>=t.mission.target?' ✓達成！ミラ「今日の切り札、決まったね！」':'')+cardStreakText();}
 /* ミッション連続達成記録（2026-12-27追加） */
-let cardStreak={lastDone:'',streak:0,total:0};
+let cardStreak={lastDone:'',streak:0,total:0,best:0};
 try{const _cs=JSON.parse(localStorage.getItem('mg_streak_card')||'null');if(_cs)cardStreak=_cs;}catch(e){}
-function cardStreakText(){return cardStreak.total>0?'　🔥連続'+cardStreak.streak+'日・累計'+cardStreak.total+'回達成':'';}
-function recordCardStreak(key){if(cardStreak.lastDone===key)return;const _y=new Date(Date.now()-86400000);const yKey=_y.getFullYear()+'-'+(_y.getMonth()+1)+'-'+_y.getDate();cardStreak.streak=(cardStreak.lastDone===yKey)?cardStreak.streak+1:1;cardStreak.lastDone=key;cardStreak.total++;try{localStorage.setItem('mg_streak_card',JSON.stringify(cardStreak));}catch(e){}}
+function cardStreakText(){return cardStreak.total>0?'　🔥連続'+cardStreak.streak+'日・累計'+cardStreak.total+'回達成'+((cardStreak.best||0)>cardStreak.streak?'（最高'+cardStreak.best+'日）':''):'';}
+function recordCardStreak(key){if(cardStreak.lastDone===key)return;const _y=new Date(Date.now()-86400000);const yKey=_y.getFullYear()+'-'+(_y.getMonth()+1)+'-'+_y.getDate();cardStreak.streak=(cardStreak.lastDone===yKey)?cardStreak.streak+1:1;if(cardStreak.streak>(cardStreak.best||0))cardStreak.best=cardStreak.streak;cardStreak.lastDone=key;cardStreak.total++;try{localStorage.setItem('mg_streak_card',JSON.stringify(cardStreak));}catch(e){}}
 refreshCardRecords();
 function showBubble(head,who,line,sub,dur){bubble={head:head,who:who,line:line,sub:sub,t:dur||3.4,max:dur||3.4};}
 function storyWave(w){const c=CHAPTERS[w];if(!c)return;
