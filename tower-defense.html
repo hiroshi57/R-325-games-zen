@@ -306,10 +306,10 @@ function updateAchieveLine(){var el=$('achieveLine');if(!el)return;
  if(cur>=dm.mission.target)recordTdStreak(dm.daily.date);
  el.textContent+='　🎯 今日のミッション: '+dm.mission.label+'（'+cur+'/'+dm.mission.target+'）'+(cur>=dm.mission.target?' ✓達成！ルナ姫「今日の塔は、星明かりでいっぱいです！」':'')+tdStreakText();}
 /* ミッション連続達成記録（2026-12-28追加） */
-var tdStreak={lastDone:'',streak:0,total:0};
+var tdStreak={lastDone:'',streak:0,total:0,best:0};
 try{var _ts2=JSON.parse(localStorage.getItem('mg_streak_td')||'null');if(_ts2)tdStreak=_ts2;}catch(e){}
-function tdStreakText(){return tdStreak.total>0?'　🔥連続'+tdStreak.streak+'日・累計'+tdStreak.total+'回達成':'';}
-function recordTdStreak(key){if(tdStreak.lastDone===key)return;var _y=new Date(Date.now()-86400000);var yKey=_y.getFullYear()+'-'+(_y.getMonth()+1)+'-'+_y.getDate();tdStreak.streak=(tdStreak.lastDone===yKey)?tdStreak.streak+1:1;tdStreak.lastDone=key;tdStreak.total++;try{localStorage.setItem('mg_streak_td',JSON.stringify(tdStreak));}catch(e){}}
+function tdStreakText(){return tdStreak.total>0?'　🔥連続'+tdStreak.streak+'日・累計'+tdStreak.total+'回達成'+((tdStreak.best||0)>tdStreak.streak?'（最高'+tdStreak.best+'日）':''):'';}
+function recordTdStreak(key){if(tdStreak.lastDone===key)return;var _y=new Date(Date.now()-86400000);var yKey=_y.getFullYear()+'-'+(_y.getMonth()+1)+'-'+_y.getDate();tdStreak.streak=(tdStreak.lastDone===yKey)?tdStreak.streak+1:1;tdStreak.lastDone=key;tdStreak.total++;tdStreak.best=Math.max(tdStreak.best||0,tdStreak.streak);try{localStorage.setItem('mg_streak_td',JSON.stringify(tdStreak));}catch(e){}}
 function updateProgressLine(){var el=$('progressLine');if(!el)return;
  el.textContent=progress.bestWave>0?
   ('到達ウェーブ: '+progress.bestWave+(progress.cleared30?'　★ウェーブ30制覇！':'　（ウェーブ30に副将モルガーナ）')):

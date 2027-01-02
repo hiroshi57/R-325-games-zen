@@ -3,9 +3,9 @@
 > 個人開発（滝沢浩司）による、AIエージェント用単機能スキル（SKILL.md）と無料ブラウザゲームの販売・公開サイト。
 
 ## Zen Store
-- AIエージェント（Claude等）用SKILL.mdスキル158点、全点¥300・買い切り・自動更新なし。購入後メールでSKILL.md送付
-- 分野（11分野）: SEO記事構成24点、LLMO（AI検索対策）23点、議事録23点、Excel図形テキスト22点、Chatwork返信22点、見積書22点、メール返信6点、キーワード調査5点、SNS投稿5点、プレゼン構成4点、AI開発・検証2点
-- 分野別まとめパック各¥490、全158点コンプリートパック¥4,900（通常単品合計¥60,040）、生活お金・マナー実践パック（シート8点）¥490
+- AIエージェント（Claude等）用SKILL.mdスキル164点、全点¥300・買い切り・自動更新なし。購入後メールでSKILL.md送付
+- 分野（11分野）: SEO記事構成25点、LLMO（AI検索対策）24点、議事録24点、Excel図形テキスト23点、Chatwork返信23点、見積書23点、メール返信6点、キーワード調査5点、SNS投稿5点、プレゼン構成4点、AI開発・検証2点
+- 分野別まとめパック各¥490、全164点コンプリートパック¥4,900（通常単品合計¥62,320）、生活お金・マナー実践パック（シート8点）¥490
 - 無料サンプル5点（検索意図分類／議事録・要約／Chatwork返信／メール返信／SNSフック）: https://hiroshi57.github.io/R-325-games-zen/free-sample.md
 - 無料サンプル5点（HTML版・使い方つき）: https://hiroshi57.github.io/R-325-games-zen/free-sample.html
 - AI活用診断10問（仕事効率化AIを何から始めるか）: https://hiroshi57.github.io/R-325-games-zen/diagnosis.html
@@ -13,10 +13,10 @@
 - AI・SEO用語集（LLMO・SKILL.md・検索意図とは）: https://hiroshi57.github.io/R-325-games-zen/glossary.html
 - 困りごと別実演（議事録・Excel図形・Chatwork・SEO・LLMO・見積）: https://hiroshi57.github.io/R-325-games-zen/ai-work.html
 - イメージで選ぶガイド（10言語）: https://hiroshi57.github.io/R-325-games-zen/guide/ja/
-- 年末年始特集（セール残日数・仕事始めチェックリスト・おすすめ3点・初売り比較表・FAQ、2027/1/4まで単品¥300/まとめ¥490/全158点¥4,900）: https://hiroshi57.github.io/R-325-games-zen/newyear.html
+- 年末年始特集（セール残日数・仕事始めチェックリスト・おすすめ3点・初売り比較表・FAQ、2027/1/4まで単品¥300/まとめ¥490/全164点¥4,900）: https://hiroshi57.github.io/R-325-games-zen/newyear.html
 - Store: https://hiroshi57.github.io/R-325-games-zen/shop.html
-- 商品データ（全158点・価格・分野、機械可読）: https://hiroshi57.github.io/R-325-games-zen/products.json
-- AIスキル詳細一覧（全158点・分野別、使い方と出力イメージ）: https://hiroshi57.github.io/R-325-games-zen/skills.html
+- 商品データ（全164点・価格・分野、機械可読）: https://hiroshi57.github.io/R-325-games-zen/products.json
+- AIスキル詳細一覧（全164点・分野別、使い方と出力イメージ）: https://hiroshi57.github.io/R-325-games-zen/skills.html
 - 分野別: https://hiroshi57.github.io/R-325-games-zen/skills.html#seo / #llmo / #excel-shape / #minutes / #chatwork / #estimate / #keyword / #sns / #email / #presentation
 - 特定商取引法に基づく表記・返金ポリシー: https://hiroshi57.github.io/R-325-games-zen/tokushoho.html
 
